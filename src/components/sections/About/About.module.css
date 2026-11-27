@@ -124,7 +124,7 @@
 }
 
 .statsLabel {
-	color: var(--text-faint);
+	color: var(--text-muted);
 	font-size: var(--fs-label);
 	font-weight: 600;
 	letter-spacing: 0.16em;
@@ -182,7 +182,7 @@
 }
 
 .statLabel {
-	color: var(--text-faint);
+	color: var(--text-muted);
 	font-size: var(--fs-label);
 	font-weight: 600;
 	letter-spacing: 0.12em;

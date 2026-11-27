@@ -70,7 +70,8 @@ export function getSpecialists(locale: string): SpecialistView[] {
 
 /* Reviews ----------------------------------------------------------------- */
 
-export interface ReviewView extends Omit<ReviewSeed, 'text' | 'service'> {
+export interface ReviewView extends Omit<ReviewSeed, 'text' | 'service' | 'author'> {
+	author: string;
 	text: string;
 	service: string;
 }
@@ -81,6 +82,7 @@ export function getReviews(locale: string): ReviewView[] {
 		const override = content?.reviews[review.id];
 		return {
 			...review,
+			author: override?.author ?? review.author,
 			text: override?.text ?? review.text,
 			service: override?.service ?? review.service,
 		};

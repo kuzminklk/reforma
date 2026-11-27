@@ -16,6 +16,6 @@ export interface LocaleContent {
 		SpecialistId,
 		{name: string; role: string; bio: string; specialties: string[]}
 	>;
-	reviews: Record<ReviewId, {text: string; service: string}>;
+	reviews: Record<ReviewId, {text: string; service: string; author: string}>;
 	gallery: Record<GalleryId, {alt: string; caption: string}>;
 }

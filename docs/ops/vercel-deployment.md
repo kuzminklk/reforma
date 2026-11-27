@@ -11,12 +11,45 @@ values** — credentials live outside the repository (see
   `git@github.com:kuzminklk/reforma.git` (SSH)
 - **Vercel account:** `kuzminklk`, scope/team `kuzminklk-projects`
   (`team_eKHdlzyIpIXyna81thEhuUi0`)
+- **Production URL:** <https://reforma-salon.vercel.app> — canonical project
+  production domain
 - **App root:** the repository is the standalone Next.js application, so the
   Vercel project root directory is the repository root (`./`). The parent
   monorepo path `web/reforma` is _not_ used as the Vercel root directory (see
   [Root directory](#root-directory)).
 
-<!-- STATUS -->
+## Live deployment
+
+Production is deployed and verified (2026-11-28).
+
+| Item            | Value                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------------- |
+| Project         | `reforma-salon` — `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team `kuzminklk-projects`                           |
+| Deployment      | `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V` — **READY**, target `production`, source `git` (push to `main`)        |
+| Deployed commit | `f0d7854` — "feat: complete single-page Reforma website with RU/BE/EN content" (`main`)                   |
+| Canonical URL   | **<https://reforma-salon.vercel.app>**                                                                    |
+| Aliases         | `reforma-dun.vercel.app` (original generated domain), `reforma-6cckv7rt9-kuzminklk-projects.vercel.app`   |
+| Git integration | connected: GitHub `kuzminklk/reforma`, production branch `main`                                           |
+| Build           | Next.js preset, Node.js 24.x, `pnpm install` + `pnpm build`, build duration ~36 s                         |
+| Environment     | `NEXT_PUBLIC_SITE_URL=https://reforma-salon.vercel.app` (production + preview) pins canonical/hreflang/OG |
+| Static routes   | `/ru`, `/be`, `/en` prerendered; `/[locale]/[...rest]` rendered on demand for the localized 404           |
+
+Verified after `READY`:
+
+| URL                                                                                       | Result                                           |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| <https://reforma-salon.vercel.app/>                                                       | `307` to `/ru` (locale detection)                |
+| <https://reforma-salon.vercel.app/ru>                                                     | `200`; «Reforma — салон красоты в Волковыске»    |
+| <https://reforma-salon.vercel.app/be>                                                     | `200`; «Reforma — салон прыгажосці ў Ваўкавыску» |
+| <https://reforma-salon.vercel.app/en>                                                     | `200`; "Reforma — beauty salon in Volkovysk"     |
+| <https://reforma-salon.vercel.app/ru/…>                                                   | `404` with the localized not-found page          |
+| `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/og/reforma-og.jpg`, `/icon.svg` | `200`                                            |
+
+The rendered HTML uses `https://reforma-salon.vercel.app` for
+`<link rel="canonical">`, `hreflang` alternates and `og:url`: the project sets
+`NEXT_PUBLIC_SITE_URL` at build time, so canonical URLs are stable regardless of
+which deployment-specific Vercel hostname serves the request. Adding a custom
+domain later means updating that variable and rebuilding.
 
 ## Prerequisites
 
@@ -58,7 +91,7 @@ to `main` — no interactive 2FA step is needed for that path.
 - **Verified:**
   - `VERCEL_TOKEN="$(cat ~/.config/digital-belarus/vercel-token)" pnpm dlx vercel@latest whoami` → `kuzminklk`
   - `vercel teams ls` → `kuzminklk-projects`
-  - `vercel project inspect reforma --scope kuzminklk-projects` → project found
+  - `vercel project inspect reforma-salon --scope kuzminklk-projects` → project found
 - **Limitation:** production deploys created **from the CLI** can be rejected
   with `Challenge required`; use the Git integration (push to `main`) instead.
 - **Rotation:** create a durable dashboard token at
@@ -81,7 +114,7 @@ to `main` — no interactive 2FA step is needed for that path.
 | Production Branch     | `main`                                                           |
 | Environment Variables | **none required** — no backend, no forms, no cookies, no secrets |
 | Git integration       | connected: GitHub `kuzminklk/reforma`, production branch `main`  |
-| Domains               | `reforma.vercel.app` (canonical project production domain)       |
+| Domains               | `reforma-salon.vercel.app` (canonical), `reforma-dun.vercel.app` |
 
 ### Root directory
 
@@ -111,7 +144,7 @@ other branches create preview deployments. No token or CLI is involved.
 export VERCEL_TOKEN="$(cat ~/.config/digital-belarus/vercel-token)"
 
 vercel whoami                                   # expected: kuzminklk
-vercel project inspect reforma --scope kuzminklk-projects
+vercel project inspect reforma-salon --scope kuzminklk-projects
 vercel list --scope kuzminklk-projects          # deployment history
 vercel inspect <deployment-url>                 # build logs, aliases
 ```
@@ -133,15 +166,15 @@ state.
 
 ```bash
 for l in ru be en; do
-  curl -sS -o /dev/null -w "/$l -> %{http_code}\n" "https://reforma.vercel.app/$l"
+  curl -sS -o /dev/null -w "/$l -> %{http_code}\n" "https://reforma-salon.vercel.app/$l"
 done
-curl -sS https://reforma.vercel.app/ru | grep -oE '<title>[^<]+' | head -1
-curl -sS -o /dev/null -w "/ -> %{http_code} %{redirect_url}\n" https://reforma.vercel.app/
-curl -sS -o /dev/null -w "sitemap -> %{http_code}\n" https://reforma.vercel.app/sitemap.xml
-curl -sS -o /dev/null -w "og -> %{http_code}\n" https://reforma.vercel.app/og/reforma-og.jpg
+curl -sS https://reforma-salon.vercel.app/ru | grep -oE '<title>[^<]+' | head -1
+curl -sS -o /dev/null -w "/ -> %{http_code} %{redirect_url}\n" https://reforma-salon.vercel.app/
+curl -sS -o /dev/null -w "sitemap -> %{http_code}\n" https://reforma-salon.vercel.app/sitemap.xml
+curl -sS -o /dev/null -w "og -> %{http_code}\n" https://reforma-salon.vercel.app/og/reforma-og.jpg
 ```
 
-The rendered HTML uses `https://reforma.vercel.app` for `<link rel="canonical">`,
+The rendered HTML uses `https://reforma-salon.vercel.app` for `<link rel="canonical">`,
 `hreflang` alternates and `og:url`, because `VERCEL_PROJECT_PRODUCTION_URL`
 resolves to the project production domain at build time — no code change is
 needed for canonical URLs. Adding a custom domain later requires only a

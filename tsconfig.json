@@ -38,7 +38,9 @@
     ".next-build-lead/types/**/*.ts",
     ".next-build-lead/dev/types/**/*.ts",
     ".next-prod/types/**/*.ts",
-    ".next-prod/dev/types/**/*.ts"
+    ".next-prod/dev/types/**/*.ts",
+    ".next-prod2/types/**/*.ts",
+    ".next-prod2/dev/types/**/*.ts"
   ],
   "exclude": ["node_modules"]
 }

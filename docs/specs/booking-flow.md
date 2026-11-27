@@ -61,12 +61,12 @@ contact intent to the phone, maps or Instagram.
 
 ## Data sources
 
-| Fact                         | Source                                      |
-| ---------------------------- | ------------------------------------------- |
-| Booking URLs, shop id        | `src/content/salon.ts` (`dikidiShopId`, `getBookingUrl`) |
-| Master deep links            | `src/content/specialists.ts` (`bookingPath`) |
-| Phone, address, hours, socials | `src/content/salon.ts`                     |
-| Display labels               | `messages/*.json`: `common.*`, `contact.*`, `a11y.external` |
+| Fact                           | Source                                                      |
+| ------------------------------ | ----------------------------------------------------------- |
+| Booking URLs, shop id          | `src/content/salon.ts` (`dikidiShopId`, `getBookingUrl`)    |
+| Master deep links              | `src/content/specialists.ts` (`bookingPath`)                |
+| Phone, address, hours, socials | `src/content/salon.ts`                                      |
+| Display labels                 | `messages/*.json`: `common.*`, `contact.*`, `a11y.external` |
 
 ## Acceptance criteria
 

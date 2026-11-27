@@ -1,0 +1,226 @@
+/* Full-screen mobile navigation overlay. */
+
+.root {
+	position: fixed;
+	inset: 0;
+	z-index: 80;
+	display: grid;
+	padding: clamp(0.5rem, 2.5vw, 1.5rem);
+}
+
+.root[hidden] {
+	display: none;
+}
+
+.backdrop {
+	position: absolute;
+	inset: 0;
+	background: color-mix(in srgb, var(--ink-950) 52%, transparent);
+	-webkit-backdrop-filter: blur(7px);
+	backdrop-filter: blur(7px);
+	animation: backdrop-in var(--dur) var(--ease-out) both;
+	cursor: pointer;
+}
+
+.panel {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: clamp(0.9rem, 2.5vh, 1.5rem);
+	width: min(100%, 42rem);
+	height: 100%;
+	margin-inline: auto;
+	padding: clamp(1.15rem, 4vw, 2rem);
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--cream);
+	box-shadow: var(--shadow-soft);
+	animation: panel-in var(--dur-slow) var(--ease-out) both;
+}
+
+.top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.brand {
+	display: inline-flex;
+	border-radius: var(--radius-sm);
+	transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.brand:hover {
+	opacity: 0.78;
+}
+
+.close {
+	display: inline-grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 1px solid var(--border-strong);
+	border-radius: 50%;
+	color: var(--text);
+	transition:
+		background-color var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
+}
+
+.close:hover {
+	border-color: var(--ink-950);
+	background: var(--ink-950);
+	color: var(--cream);
+}
+
+/* Navigation -------------------------------------------------------------- */
+
+.nav {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	min-height: 0;
+}
+
+.navList {
+	width: 100%;
+	border-top: 1px solid var(--border);
+}
+
+.navLink {
+	display: flex;
+	align-items: center;
+	gap: clamp(0.75rem, 2.5vw, 1.1rem);
+	padding-block: clamp(0.65rem, 1.7vh, 0.95rem);
+	border-bottom: 1px solid var(--border);
+	color: var(--text);
+	font-family: var(--font-display);
+	font-size: clamp(1.45rem, 5.4vw, 2.05rem);
+	font-weight: 500;
+	line-height: 1.05;
+	letter-spacing: -0.025em;
+	transition: color var(--dur-fast) var(--ease-out);
+	animation: link-in 0.6s var(--ease-out) both;
+	animation-delay: calc(90ms + var(--i) * 45ms);
+}
+
+.navLink:hover {
+	color: var(--accent);
+}
+
+.navIndex {
+	flex: none;
+	color: var(--accent);
+	font-family: var(--font-body);
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.1em;
+}
+
+.navArrow {
+	flex: none;
+	margin-left: auto;
+	opacity: 0.35;
+	transition:
+		transform var(--dur-fast) var(--ease-out),
+		opacity var(--dur-fast) var(--ease-out);
+}
+
+.navLink:hover .navArrow {
+	transform: translate(2px, -2px);
+	opacity: 1;
+}
+
+/* Footer block ------------------------------------------------------------ */
+
+.aside {
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+	padding-top: clamp(0.5rem, 1.5vh, 0.75rem);
+	border-top: 1px solid var(--border);
+}
+
+.book {
+	width: 100%;
+}
+
+.hint {
+	color: var(--text-faint);
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	text-align: center;
+}
+
+.contacts {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+	margin-top: 0.25rem;
+	font-size: var(--fs-small);
+}
+
+.contact {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.55rem;
+	color: var(--text-muted);
+	transition: color var(--dur-fast) var(--ease-out);
+}
+
+.contact svg {
+	flex: none;
+	color: var(--accent);
+}
+
+a.contact:hover {
+	color: var(--text);
+}
+
+/* Motion ------------------------------------------------------------------ */
+
+@keyframes backdrop-in {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(1.25rem) scale(0.99);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@keyframes link-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.6rem);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.backdrop,
+	.panel,
+	.navLink {
+		animation: none;
+	}
+}

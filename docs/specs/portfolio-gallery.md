@@ -18,13 +18,13 @@ with a keyboard.
 
 ```ts
 interface GallerySeed {
-  id: string;                 // stable id, e.g. "short-haircut"
-  src: string;                // /images/works/work-NN.jpg
-  width: number;              // intrinsic pixel width, for aspect ratio
-  height: number;             // intrinsic pixel height
-  category: GalleryCategory;  // hair | color | nails | barber | kids
-  alt: string;                // Russian source accessible description
-  caption: string;            // Russian source visible caption
+  id: string; // stable id, e.g. "short-haircut"
+  src: string; // /images/works/work-NN.jpg
+  width: number; // intrinsic pixel width, for aspect ratio
+  height: number; // intrinsic pixel height
+  category: GalleryCategory; // hair | color | nails | barber | kids
+  alt: string; // Russian source accessible description
+  caption: string; // Russian source visible caption
 }
 ```
 
@@ -37,14 +37,14 @@ reserve space and avoid layout shift.
 
 12 works in five filters (the "All" view plus four categories):
 
-| Filter  | Service area     | Works | Seed ids                                        |
-| ------- | ---------------- | ----: | ----------------------------------------------- |
-| `all`   | everything       |    12 | —                                               |
-| `hair`  | haircuts/styling |     4 | `short-haircut`, `sleek-bob`, `medium-length`, `retro-waves` |
-| `color` | colouring        |     3 | `warm-blonde`, `beach-waves`, `highlights`      |
-| `nails` | manicure         |     2 | `pink-nails`, `nude-nails`                      |
-| `barber`| men's cuts/beard |     2 | `mens-cut`, `skin-fade`                         |
-| `kids`  | children's cuts  |     1 | `kids-cut`                                      |
+| Filter   | Service area     | Works | Seed ids                                                     |
+| -------- | ---------------- | ----: | ------------------------------------------------------------ |
+| `all`    | everything       |    12 | —                                                            |
+| `hair`   | haircuts/styling |     4 | `short-haircut`, `sleek-bob`, `medium-length`, `retro-waves` |
+| `color`  | colouring        |     3 | `warm-blonde`, `beach-waves`, `highlights`                   |
+| `nails`  | manicure         |     2 | `pink-nails`, `nude-nails`                                   |
+| `barber` | men's cuts/beard |     2 | `mens-cut`, `skin-fade`                                      |
+| `kids`   | children's cuts  |     1 | `kids-cut`                                                   |
 
 The same photography is reused editorially outside the gallery: `work-16.jpg`
 is the hero portrait, `work-06.jpg` and `work-09.jpg` form the About collage.
@@ -80,15 +80,15 @@ treatment.
 
 ## Content
 
-| namespace                         | What it holds                                   |
-| --------------------------------- | ----------------------------------------------- |
-| `gallery.label/title/lead/note`   | section copy and the consent note               |
-| `gallery.filters.*`               | filter labels (all/hair/color/nails/barber/kids)|
-| `gallery.open/close/prev/next`    | accessible action labels                        |
-| `gallery.counter`                 | ICU counter `{current} / {total}`               |
-| `a11y.galleryFilter`              | accessible name of the filter group             |
-| `src/content/gallery.ts`          | the 12 seeds with dimensions and categories     |
-| `src/content/locales/{be,en}.ts`  | translated `alt` and `caption`                  |
+| namespace                        | What it holds                                    |
+| -------------------------------- | ------------------------------------------------ |
+| `gallery.label/title/lead/note`  | section copy and the consent note                |
+| `gallery.filters.*`              | filter labels (all/hair/color/nails/barber/kids) |
+| `gallery.open/close/prev/next`   | accessible action labels                         |
+| `gallery.counter`                | ICU counter `{current} / {total}`                |
+| `a11y.galleryFilter`             | accessible name of the filter group              |
+| `src/content/gallery.ts`         | the 12 seeds with dimensions and categories      |
+| `src/content/locales/{be,en}.ts` | translated `alt` and `caption`                   |
 
 ## Acceptance criteria
 

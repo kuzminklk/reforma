@@ -1,0 +1,243 @@
+/* Reviews — rating summary and the eight real guest reviews. */
+
+.head {
+	display: grid;
+	gap: clamp(1.75rem, 4vw, 3rem);
+}
+
+@media (min-width: 960px) {
+	.head {
+		grid-template-columns: minmax(0, 1fr) minmax(19rem, 23rem);
+		align-items: start;
+	}
+}
+
+.scoreWrap {
+	min-width: 0;
+}
+
+.scoreCard {
+	position: relative;
+	display: grid;
+	gap: 0.8rem;
+	justify-items: start;
+	overflow: hidden;
+	padding: clamp(1.5rem, 3vw, 2.25rem);
+	border: 1px solid rgb(251 246 239 / 12%);
+	border-radius: var(--radius-lg);
+	background:
+		radial-gradient(circle at 88% 8%, rgb(177 81 47 / 26%), transparent 55%),
+		linear-gradient(155deg, var(--ink-900), var(--ink-950));
+	color: var(--text);
+	box-shadow: var(--shadow-card);
+}
+
+.score {
+	font-family: var(--font-display);
+	font-size: clamp(3.4rem, 5.4vw, 4.6rem);
+	font-weight: 500;
+	line-height: 0.82;
+	letter-spacing: -0.05em;
+	color: var(--text);
+	font-variant-numeric: tabular-nums;
+}
+
+.scoreStars {
+	margin-top: 0.15rem;
+}
+
+.scoreCard .scoreStars svg {
+	width: 1rem;
+	height: 1rem;
+}
+
+.scoreNote {
+	font-size: var(--fs-small);
+	line-height: 1.5;
+	color: var(--text-muted);
+}
+
+.scoreSource {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	padding: 0.3rem 0.7rem;
+	border: 1px solid rgb(251 246 239 / 22%);
+	border-radius: var(--radius-pill);
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: rgb(251 246 239 / 72%);
+}
+
+.more {
+	margin-top: 0.35rem;
+	color: var(--text);
+}
+
+.more:hover {
+	color: var(--accent);
+}
+
+/* Review cards ------------------------------------------------------------ */
+
+.cards {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(1rem, 1.6vw, 1.35rem);
+	margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+
+@media (min-width: 680px) {
+	.cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1100px) {
+	.cards {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.cell {
+	display: flex;
+}
+
+.reveal {
+	display: flex;
+	width: 100%;
+}
+
+.card {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 0.95rem;
+	padding: clamp(1.3rem, 2.2vw, 1.8rem);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-card);
+	background: var(--cream);
+	transition:
+		transform var(--dur) var(--ease-out),
+		box-shadow var(--dur) var(--ease-out),
+		border-color var(--dur) var(--ease-out);
+}
+
+.card:hover {
+	transform: translateY(-3px);
+	border-color: var(--border-strong);
+	box-shadow: var(--shadow-card);
+}
+
+.cardTop {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+}
+
+.badge {
+	padding: 0.28rem 0.65rem;
+	border-radius: var(--radius-pill);
+	font-size: var(--fs-label);
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.badge[data-source='dikidi'] {
+	background: var(--accent-wash);
+	color: var(--accent-deep);
+}
+
+.badge[data-source='google'] {
+	background: var(--sand-100);
+	color: var(--text-muted);
+}
+
+.quote {
+	margin: 0;
+	font-size: var(--fs-body);
+	line-height: 1.6;
+	color: var(--text);
+}
+
+.cardBottom {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-top: auto;
+	padding-top: 0.95rem;
+	border-top: 1px solid var(--border);
+}
+
+.author {
+	display: flex;
+	align-items: center;
+	gap: 0.65rem;
+	min-width: 0;
+}
+
+.avatar {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 2.4rem;
+	height: 2.4rem;
+	border-radius: 50%;
+	background: var(--accent-wash);
+	color: var(--accent-deep);
+	font-family: var(--font-display);
+	font-size: 0.95rem;
+	font-weight: 600;
+	text-transform: uppercase;
+}
+
+.authorInfo {
+	display: grid;
+	gap: 0.1rem;
+	min-width: 0;
+}
+
+.authorName {
+	overflow: hidden;
+	font-size: var(--fs-small);
+	font-weight: 600;
+	color: var(--text);
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.date {
+	font-size: var(--fs-label);
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
+}
+
+.service {
+	max-width: 100%;
+	padding: 0.3rem 0.65rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	font-size: var(--fs-label);
+	line-height: 1.45;
+	color: var(--text-muted);
+}
+
+@media (max-width: 560px) {
+	.cardBottom {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card:hover {
+		transform: none;
+	}
+}

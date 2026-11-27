@@ -38,14 +38,14 @@ build time from `routing.locales` in `src/i18n/routing.ts`.
 The page renders in this order. Anchor ids are language-independent and live in
 `src/lib/site.ts` (`sectionIds`).
 
-| #   | Section                                              | Anchor      | Surface                |
-| --- | ---------------------------------------------------- | ----------- | ---------------------- |
-| —   | SiteHeader — logo, 6 anchor links, locale switcher,  | —           | light sand pill, fixed |
+| #   | Section                                               | Anchor      | Surface                |
+| --- | ----------------------------------------------------- | ----------- | ---------------------- |
+| —   | SiteHeader — logo, 6 anchor links, locale switcher,   | —           | light sand pill, fixed |
 |     | phone and booking CTA; full-screen mobile menu        |             |                        |
-| 1   | Hero — label, one `h1`, lead, two CTAs, rating proof,| `#hero`     | warm sand gradient     |
+| 1   | Hero — label, one `h1`, lead, two CTAs, rating proof, | `#hero`     | warm sand gradient     |
 |     | portrait, circular booking CTA, scroll hint           |             |                        |
 | 2   | Ticker — infinite marquee of six services             | —           | dark ink               |
-| 3   | About — label, `h2`, lead, body, quote, three points,| `#about`    | sand (`section--alt`)  |
+| 3   | About — label, `h2`, lead, body, quote, three points, | `#about`    | sand (`section--alt`)  |
 |     | two-image collage and a floating stats card           |             |                        |
 | 4   | Services — five category tabs, price list, notes, CTA | `#services` | cream/sand             |
 | 5   | Specialists — six typographic master cards            | `#team`     | sand (`section--alt`)  |

@@ -12,7 +12,10 @@ import type {SpecialistId} from './specialists';
 export interface LocaleContent {
 	services: Record<ServiceId, string>;
 	categories: Record<ServiceCategoryId, {title: string; lead: string}>;
-	specialists: Record<SpecialistId, {name: string; role: string; bio: string; specialties: string[]}>;
+	specialists: Record<
+		SpecialistId,
+		{name: string; role: string; bio: string; specialties: string[]}
+	>;
 	reviews: Record<ReviewId, {text: string; service: string}>;
 	gallery: Record<GalleryId, {alt: string; caption: string}>;
 }

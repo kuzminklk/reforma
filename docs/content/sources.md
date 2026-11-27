@@ -10,19 +10,19 @@ snapshot of public sources, not a signed-off brand book.
 
 ## Capture summary
 
-| Item                       | Captured value                                                                 |
-| -------------------------- | ------------------------------------------------------------------------------ |
-| Salon name                 | Reforma (wordmark used in all locales)                                          |
-| Address                    | ул. Карла Маркса, 3, Волковыск, Беларусь                                        |
-| Phone                      | +375 29 265-55-58 (`tel:+375292655558`)                                         |
-| Opening hours              | Mon–Fri 10:00–19:00, Sat 10:00–15:00, Sun closed                                |
-| Services                   | 61 services in 5 categories, prices in BYN (see [services spec](../specs/services-pricing.md)) |
-| Masters                    | 6 specialists with role, bio, specialties, rating and review counts             |
-| Rating summary             | 5.0 — 179 ratings, 81 reviews (DIKIDI)                                          |
-| Portfolio                  | 12 published work photos in the repository; 17 JPEG files supplied              |
-| Reviews                    | 8 published reviews: 6 from DIKIDI, 2 from Google                              |
-| Booking                    | DIKIDI profile `reforma_salon_krasoty_1901941`                                  |
-| Instagram                  | <https://www.instagram.com/reforma_salon/> (`@reforma_salon`)                   |
+| Item           | Captured value                                                                                 |
+| -------------- | ---------------------------------------------------------------------------------------------- |
+| Salon name     | Reforma (wordmark used in all locales)                                                         |
+| Address        | ул. Карла Маркса, 3, Волковыск, Беларусь                                                       |
+| Phone          | +375 29 265-55-58 (`tel:+375292655558`)                                                        |
+| Opening hours  | Mon–Fri 10:00–19:00, Sat 10:00–15:00, Sun closed                                               |
+| Services       | 61 services in 5 categories, prices in BYN (see [services spec](../specs/services-pricing.md)) |
+| Masters        | 6 specialists with role, bio, specialties, rating and review counts                            |
+| Rating summary | 5.0 — 179 ratings, 81 reviews (DIKIDI)                                                         |
+| Portfolio      | 12 published work photos in the repository; 17 JPEG files supplied                             |
+| Reviews        | 8 published reviews: 6 from DIKIDI, 2 from Google                                              |
+| Booking        | DIKIDI profile `reforma_salon_krasoty_1901941`                                                 |
+| Instagram      | <https://www.instagram.com/reforma_salon/> (`@reforma_salon`)                                  |
 
 ## Sources
 

@@ -1,0 +1,302 @@
+/* Services — category tabs and the complete, real price list. */
+
+.head {
+	position: relative;
+	margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+/* Handwritten accent from the reference: floats beside the heading on
+   desktop, tucks under it on phones. */
+.script {
+	display: block;
+	width: fit-content;
+	margin-top: 0.35rem;
+	margin-left: auto;
+	font-size: clamp(2rem, 6vw, 2.5rem);
+	transform: rotate(-4deg);
+	pointer-events: none;
+	user-select: none;
+}
+
+@media (min-width: 1000px) {
+	.script {
+		position: absolute;
+		top: -0.9rem;
+		right: 0;
+		margin: 0;
+		font-size: clamp(2.5rem, 3.6vw, 3.6rem);
+		transform: rotate(-6deg);
+	}
+}
+
+/* Category tabs ----------------------------------------------------------- */
+
+.tabList {
+	display: flex;
+	gap: 0.5rem;
+	overflow-x: auto;
+	padding-block: 0.25rem 0.7rem;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+	scroll-snap-type: x proximity;
+	overscroll-behavior-x: contain;
+}
+
+.tabList::-webkit-scrollbar {
+	display: none;
+}
+
+/* On phones the strip scrolls edge to edge without leaking to the page. */
+@media (max-width: 899px) {
+	.tabList {
+		margin-inline: calc(var(--gutter) * -1);
+		padding-inline: var(--gutter);
+	}
+}
+
+.tab {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: 0.55rem;
+	min-height: 2.75rem;
+	padding: 0.6rem 1.15rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	color: var(--text-muted);
+	font-size: var(--fs-small);
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+	scroll-snap-align: start;
+	transition:
+		background-color var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out);
+}
+
+.tab:hover {
+	border-color: var(--border-strong);
+	color: var(--text);
+}
+
+.tab[aria-selected='true'] {
+	background: var(--ink-950);
+	border-color: var(--ink-950);
+	color: var(--cream);
+}
+
+.tabCount {
+	font-size: 0.68rem;
+	font-weight: 500;
+	letter-spacing: 0.06em;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.55;
+}
+
+.tab[aria-selected='true'] .tabCount {
+	opacity: 0.72;
+}
+
+/* Tabs panels ------------------------------------------------------------- */
+
+.panel[hidden] {
+	display: none;
+}
+
+.panel {
+	padding-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.panel:not([hidden]) {
+	animation: panel-in var(--dur) var(--ease-out);
+}
+
+@keyframes panel-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.6rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.panelInner {
+	display: grid;
+	gap: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.categoryLead {
+	max-width: 44rem;
+	font-size: clamp(1.1rem, 1.6vw, 1.4rem);
+	line-height: 1.45;
+	color: var(--text-muted);
+}
+
+/* Price rows -------------------------------------------------------------- */
+
+.list {
+	columns: 1;
+	column-gap: clamp(2rem, 5vw, 4.5rem);
+}
+
+@media (min-width: 960px) {
+	.list {
+		columns: 2;
+	}
+}
+
+.listItem {
+	break-inside: avoid;
+}
+
+.row {
+	display: flex;
+	align-items: center;
+	gap: clamp(0.65rem, 2vw, 1.4rem);
+	padding-block: clamp(0.78rem, 1.4vw, 0.98rem);
+	border-bottom: 1px solid var(--border);
+	color: var(--text);
+}
+
+.rowMain {
+	display: flex;
+	flex: 1 1 auto;
+	flex-direction: column;
+	gap: 0.22rem;
+	min-width: 0;
+}
+
+.name {
+	font-family: var(--font-display);
+	font-size: clamp(0.94rem, 1.1vw, 1.06rem);
+	font-weight: 500;
+	line-height: 1.3;
+	letter-spacing: -0.012em;
+	transition: color var(--dur-fast) var(--ease-out);
+}
+
+.row:hover .name {
+	color: var(--accent-deep);
+}
+
+.duration {
+	font-size: var(--fs-label);
+	font-weight: 500;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.rowPrice {
+	display: flex;
+	flex: none;
+	align-items: baseline;
+	gap: 0.35rem;
+	white-space: nowrap;
+}
+
+.from,
+.currency {
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.price {
+	font-family: var(--font-display);
+	font-size: clamp(0.98rem, 1.15vw, 1.1rem);
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	letter-spacing: -0.01em;
+}
+
+.free {
+	font-family: var(--font-display);
+	font-size: 0.98rem;
+	font-weight: 600;
+	color: var(--accent-deep);
+}
+
+.rowArrow {
+	flex: none;
+	width: 1rem;
+	height: 1rem;
+	color: var(--text-faint);
+	transition:
+		color var(--dur-fast) var(--ease-out),
+		transform var(--dur-fast) var(--ease-out);
+}
+
+.row:hover .rowArrow,
+.row:focus-visible .rowArrow {
+	color: var(--accent);
+	transform: translate(2px, -2px);
+}
+
+/* Notes and booking CTA ---------------------------------------------------- */
+
+.footer {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+	padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+	border-top: 1px solid var(--border);
+}
+
+.notes {
+	display: grid;
+	gap: 0.35rem;
+	max-width: 42rem;
+}
+
+.note {
+	font-size: var(--fs-small);
+	color: var(--text-muted);
+}
+
+.priceNote {
+	font-size: var(--fs-small);
+	color: var(--text-muted);
+}
+
+.actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: clamp(0.9rem, 2vw, 1.5rem);
+}
+
+.bookButton {
+	flex: none;
+}
+
+@media (max-width: 520px) {
+	.actions {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.bookButton {
+		width: 100%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.panel:not([hidden]) {
+		animation: none;
+	}
+
+	.row:hover .rowArrow,
+	.row:focus-visible .rowArrow {
+		transform: none;
+	}
+}

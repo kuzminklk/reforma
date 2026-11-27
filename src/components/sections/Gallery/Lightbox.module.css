@@ -1,0 +1,235 @@
+/* Accessible lightbox for the portfolio. */
+
+.backdrop {
+	--lightbox-inset: clamp(0.75rem, 2.5vw, 2rem);
+	position: fixed;
+	inset: 0;
+	z-index: 100;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--lightbox-inset);
+	background: rgb(22 17 16 / 88%);
+	backdrop-filter: blur(6px);
+	animation: backdrop-in var(--dur-fast) var(--ease-out);
+}
+
+.dialog {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	max-width: min(72rem, 100%);
+	max-height: calc(100dvh - var(--lightbox-inset) * 2);
+	overflow: hidden;
+	border: 1px solid rgb(251 246 239 / 14%);
+	border-radius: var(--radius-lg);
+	background: var(--ink-900);
+	color: var(--sand-50);
+	box-shadow: var(--shadow-soft);
+	animation: dialog-in var(--dur) var(--ease-out);
+}
+
+@keyframes backdrop-in {
+	from {
+		opacity: 0;
+	}
+}
+
+@keyframes dialog-in {
+	from {
+		opacity: 0;
+		transform: translateY(0.75rem) scale(0.985);
+	}
+}
+
+.close {
+	position: absolute;
+	top: clamp(0.6rem, 1.5vw, 1rem);
+	right: clamp(0.6rem, 1.5vw, 1rem);
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border: 1px solid rgb(251 246 239 / 24%);
+	border-radius: 50%;
+	background: rgb(22 17 16 / 55%);
+	color: var(--sand-50);
+	transition:
+		background-color var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out);
+}
+
+.close:hover {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--cream);
+}
+
+/* The stage flexes and never pushes the caption out of the dialog. */
+.stage {
+	position: relative;
+	display: flex;
+	flex: 1 1 auto;
+	align-items: center;
+	justify-content: center;
+	min-height: 0;
+	overflow: hidden;
+	padding: clamp(2.6rem, 5vw, 3.5rem) clamp(2.9rem, 6vw, 5rem);
+	background: var(--ink-950);
+}
+
+.figure {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 0;
+	max-width: 100%;
+}
+
+.image {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: calc(100dvh - var(--lightbox-inset) * 2 - 13rem);
+	border-radius: var(--radius-sm);
+	animation: image-in var(--dur) var(--ease-out);
+	object-fit: contain;
+}
+
+@keyframes image-in {
+	from {
+		opacity: 0;
+	}
+}
+
+.nav {
+	position: absolute;
+	top: 50%;
+	z-index: 2;
+	display: grid;
+	place-items: center;
+	width: 2.9rem;
+	height: 2.9rem;
+	border: 1px solid rgb(251 246 239 / 24%);
+	border-radius: 50%;
+	background: rgb(22 17 16 / 55%);
+	color: var(--sand-50);
+	transform: translateY(-50%);
+	transition:
+		background-color var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out),
+		color var(--dur-fast) var(--ease-out);
+}
+
+.nav:hover {
+	background: var(--accent);
+	border-color: var(--accent);
+	color: var(--cream);
+}
+
+.navPrev {
+	left: clamp(0.6rem, 1.5vw, 1.1rem);
+}
+
+.navNext {
+	right: clamp(0.6rem, 1.5vw, 1.1rem);
+}
+
+.navPrev svg {
+	transform: rotate(180deg);
+}
+
+.meta {
+	display: flex;
+	flex: none;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.5rem clamp(1rem, 2.5vw, 2rem);
+	padding: clamp(1rem, 2vw, 1.5rem) clamp(1.15rem, 2.5vw, 2rem);
+	border-top: 1px solid rgb(251 246 239 / 12%);
+}
+
+.counter {
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	font-variant-numeric: tabular-nums;
+	color: rgb(251 246 239 / 60%);
+}
+
+.caption {
+	flex: 1 1 16rem;
+	font-size: var(--fs-body);
+	line-height: 1.45;
+	color: var(--sand-50);
+}
+
+.category {
+	padding: 0.32rem 0.75rem;
+	border: 1px solid rgb(251 246 239 / 22%);
+	border-radius: var(--radius-pill);
+	font-size: var(--fs-label);
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: rgb(251 246 239 / 72%);
+}
+
+@media (max-width: 560px) {
+	.dialog {
+		border-radius: var(--radius-card);
+	}
+
+	.stage {
+		padding: 3rem 0.4rem 4.1rem;
+	}
+
+	.image {
+		max-height: calc(100dvh - var(--lightbox-inset) * 2 - 14rem);
+	}
+
+	.nav {
+		top: auto;
+		bottom: 0.55rem;
+		transform: none;
+	}
+
+	.navPrev {
+		left: calc(50% - 3.6rem);
+	}
+
+	.navNext {
+		right: calc(50% - 3.6rem);
+	}
+
+	.meta {
+		gap: 0.4rem;
+		padding-block: 0.9rem;
+	}
+
+	.caption {
+		flex-basis: 100%;
+		order: 2;
+	}
+
+	.counter {
+		order: 1;
+	}
+
+	.category {
+		order: 3;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.backdrop,
+	.dialog,
+	.image {
+		animation: none;
+	}
+}

@@ -1,12 +1,12 @@
 # Documentation
 
-| Folder                 | Contents                                                     |
-| ---------------------- | ------------------------------------------------------------ |
-| [specs](specs)         | Behaviour specifications and acceptance criteria             |
-| [decisions](decisions) | Architecture decision records                                |
-| [design](design)       | Design brief, visual language and typography                 |
-| [content](content)     | Content provenance and open questions for the salon          |
-| [qa](qa)               | Verification reports and screenshots                         |
+| Folder                 | Contents                                            |
+| ---------------------- | --------------------------------------------------- |
+| [specs](specs)         | Behaviour specifications and acceptance criteria    |
+| [decisions](decisions) | Architecture decision records                       |
+| [design](design)       | Design brief, visual language and typography        |
+| [content](content)     | Content provenance and open questions for the salon |
+| [qa](qa)               | Verification reports and screenshots                |
 
 Documentation is written in English. User-facing copy lives in
 [`messages`](../messages) and [`src/content`](../src/content). Start with

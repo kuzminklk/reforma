@@ -37,12 +37,7 @@ export function Button({
 	className,
 	ariaLabel,
 }: ButtonProps) {
-	const classes = [
-		'btn',
-		variantClass[variant],
-		size === 'sm' ? 'btn--sm' : '',
-		className,
-	]
+	const classes = ['btn', variantClass[variant], size === 'sm' ? 'btn--sm' : '', className]
 		.filter(Boolean)
 		.join(' ');
 

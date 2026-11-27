@@ -82,19 +82,19 @@ rather than silently ignored.
 20. Contrast targets: body and UI text at least 4.5:1, large text at least
     3:1. The token palette currently measures:
 
-| Pair                                   | Ratio   | Use                                 |
-| -------------------------------------- | ------- | ----------------------------------- |
-| `--ink-950` on `--sand-50`             | 17.41:1 | primary text on sand                |
-| `--ink-950` on `--sand-100`            | 16.28:1 | primary text on alt sections        |
-| `--ink-500` on `--sand-50`             | 5.92:1  | muted body/labels on sand           |
-| `--ink-500` on `--sand-100`            | 5.54:1  | muted text on alt sections          |
-| `--accent` (#b1512f) on `--sand-50`    | 4.78:1  | accent labels and links             |
-| `--cream` on `--accent`                | 5.05:1  | primary button text                 |
-| `--cream` on `--accent-deep`           | 7.22:1  | primary button hover                |
-| `--sand-50` on `--ink-950`             | 17.41:1 | text on dark sections/footer        |
-| `--ink-300` on `--ink-950`             | 8.23:1  | muted text on dark sections         |
-| dark accent (#d07a52) on `--ink-950`   | 5.87:1  | accent text on dark sections        |
-| `--ink-400` on `--sand-50`             | 3.41:1  | **faint** metadata only — large text or non-essential, never body copy |
+| Pair                                 | Ratio   | Use                                                                    |
+| ------------------------------------ | ------- | ---------------------------------------------------------------------- |
+| `--ink-950` on `--sand-50`           | 17.41:1 | primary text on sand                                                   |
+| `--ink-950` on `--sand-100`          | 16.28:1 | primary text on alt sections                                           |
+| `--ink-500` on `--sand-50`           | 5.92:1  | muted body/labels on sand                                              |
+| `--ink-500` on `--sand-100`          | 5.54:1  | muted text on alt sections                                             |
+| `--accent` (#b1512f) on `--sand-50`  | 4.78:1  | accent labels and links                                                |
+| `--cream` on `--accent`              | 5.05:1  | primary button text                                                    |
+| `--cream` on `--accent-deep`         | 7.22:1  | primary button hover                                                   |
+| `--sand-50` on `--ink-950`           | 17.41:1 | text on dark sections/footer                                           |
+| `--ink-300` on `--ink-950`           | 8.23:1  | muted text on dark sections                                            |
+| dark accent (#d07a52) on `--ink-950` | 5.87:1  | accent text on dark sections                                           |
+| `--ink-400` on `--sand-50`           | 3.41:1  | **faint** metadata only — large text or non-essential, never body copy |
 
 21. Disabled or secondary states are conveyed by more than colour alone.
 22. Touch targets are at least 44×44 px for primary controls on mobile

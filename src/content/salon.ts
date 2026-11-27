@@ -1,5 +1,5 @@
 /** Salon profile — contact details, hours and external links. */
-import type {LocaleCode} from './types';
+import {toLocaleCode} from './locale';
 
 export interface OpeningHours {
 	/** Stable day key, translated in the message catalogues. */
@@ -48,14 +48,14 @@ export const salon = {
 } as const;
 
 /** Public online booking (DIKIDI) link for the requested locale. */
-export function getBookingUrl(locale: LocaleCode): string {
-	const prefix = locale === 'en' ? 'en' : 'ru';
+export function getBookingUrl(locale: string): string {
+	const prefix = toLocaleCode(locale) === 'en' ? 'en' : 'ru';
 	return `https://dikidi.app/${prefix}/profile/reforma_salon_krasoty_${salon.dikidiShopId}/`;
 }
 
 /** Public online booking deep link for a single specialist. */
-export function getMasterBookingUrl(locale: LocaleCode, bookingPath: string): string {
-	if (locale === 'en') {
+export function getMasterBookingUrl(locale: string, bookingPath: string): string {
+	if (toLocaleCode(locale) === 'en') {
 		return bookingPath.replace('/ru/', '/en/');
 	}
 	return bookingPath;
@@ -67,7 +67,8 @@ export interface AddressParts {
 	country: string;
 }
 
-export function getAddressParts(locale: LocaleCode): AddressParts {
+export function getAddressParts(locale: string): AddressParts {
+	const code = toLocaleCode(locale);
 	const street = {
 		ru: salon.address.streetRu,
 		be: salon.address.streetBe,
@@ -79,5 +80,5 @@ export function getAddressParts(locale: LocaleCode): AddressParts {
 		be: salon.address.countryBe,
 		en: salon.address.countryEn,
 	};
-	return {street: street[locale], city: city[locale], country: country[locale]};
+	return {street: street[code], city: city[code], country: country[code]};
 }

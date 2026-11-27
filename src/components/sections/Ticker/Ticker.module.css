@@ -1,0 +1,68 @@
+/* Slow full-bleed marquee on the ink background. */
+
+.ticker {
+	position: relative;
+	overflow: clip;
+	border-block: 1px solid color-mix(in srgb, var(--sand-50) 10%, transparent);
+	background: var(--ink-950);
+	color: var(--sand-100);
+}
+
+.viewport {
+	display: flex;
+	overflow: hidden;
+}
+
+.track {
+	display: flex;
+	flex: none;
+	width: max-content;
+	animation: marquee 38s linear infinite;
+	will-change: transform;
+}
+
+.track:hover {
+	animation-play-state: paused;
+}
+
+.group {
+	display: flex;
+	flex: none;
+	align-items: center;
+}
+
+.item {
+	display: inline-flex;
+	flex: none;
+	align-items: center;
+	gap: clamp(1.4rem, 3vw, 2.6rem);
+	padding-right: clamp(1.4rem, 3vw, 2.6rem);
+	padding-block: clamp(0.95rem, 1.6vw, 1.25rem);
+	font-family: var(--font-display);
+	font-size: clamp(0.85rem, 1.15vw, 1.05rem);
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: 0.2em;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.sparkle {
+	flex: none;
+	color: var(--accent-soft);
+}
+
+@keyframes marquee {
+	from {
+		transform: translate3d(0, 0, 0);
+	}
+	to {
+		transform: translate3d(-50%, 0, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.track {
+		animation: none;
+	}
+}

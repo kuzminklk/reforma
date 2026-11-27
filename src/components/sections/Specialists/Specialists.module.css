@@ -1,0 +1,181 @@
+/* Specialists — six typographic master cards on warm tinted surfaces. */
+
+.cards {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(1rem, 1.6vw, 1.5rem);
+	margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+
+@media (min-width: 700px) {
+	.cards {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1100px) {
+	.cards {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.cell {
+	display: flex;
+}
+
+.reveal {
+	display: flex;
+	width: 100%;
+}
+
+.card {
+	position: relative;
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: clamp(0.85rem, 1.4vw, 1.1rem);
+	min-width: 0;
+	overflow: hidden;
+	padding: clamp(1.4rem, 2.3vw, 2rem);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-card);
+	transition:
+		transform var(--dur) var(--ease-out),
+		box-shadow var(--dur) var(--ease-out),
+		border-color var(--dur) var(--ease-out);
+}
+
+.card:hover {
+	transform: translateY(-4px);
+	border-color: var(--border-strong);
+	box-shadow: var(--shadow-card);
+}
+
+.tint0 {
+	background: var(--cream);
+}
+
+.tint1 {
+	background: var(--sand-50);
+}
+
+.tint2 {
+	background: var(--accent-wash);
+}
+
+.cardHead {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.role {
+	padding-top: 0.35rem;
+	font-size: var(--fs-label);
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.monogram {
+	flex: none;
+	font-family: var(--font-script);
+	font-size: clamp(2.9rem, 4.4vw, 3.9rem);
+	font-weight: 500;
+	line-height: 0.72;
+	letter-spacing: 0.01em;
+	color: var(--accent);
+	user-select: none;
+}
+
+.name {
+	font-size: var(--fs-h3);
+	font-weight: 500;
+	letter-spacing: -0.02em;
+}
+
+.bio {
+	flex: 1;
+	font-size: var(--fs-small);
+	line-height: 1.62;
+	color: var(--text-muted);
+}
+
+.specialties {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+}
+
+.specialty {
+	padding: 0.3rem 0.65rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-pill);
+	font-size: var(--fs-label);
+	font-weight: 500;
+	line-height: 1.4;
+	letter-spacing: 0.02em;
+	color: var(--text-muted);
+}
+
+.cardFooter {
+	display: flex;
+	flex-direction: column;
+	gap: 0.8rem;
+	padding-top: clamp(0.9rem, 1.6vw, 1.2rem);
+	border-top: 1px solid var(--border);
+}
+
+.rating {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.3rem 0.7rem;
+}
+
+.ratingText {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.3rem;
+	font-size: var(--fs-small);
+	color: var(--text-muted);
+}
+
+.ratingValue {
+	font-family: var(--font-display);
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--text);
+	font-variant-numeric: tabular-nums;
+}
+
+.ratingDivider {
+	color: var(--text-faint);
+}
+
+.book {
+	width: 100%;
+	margin-top: auto;
+}
+
+.note {
+	max-width: 46rem;
+	margin-top: clamp(1.75rem, 3vw, 2.5rem);
+	padding-top: clamp(1.1rem, 2vw, 1.5rem);
+	border-top: 1px solid var(--border);
+	font-size: var(--fs-label);
+	font-weight: 500;
+	letter-spacing: 0.1em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.card:hover {
+		transform: none;
+	}
+}

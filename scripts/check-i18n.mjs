@@ -71,4 +71,6 @@ if (failed) {
 	process.exit(1);
 }
 
-console.log(`✓ i18n catalogues in sync (${sourceKeys.length} leaf keys, ${locales.length} locales)`);
+console.log(
+	`✓ i18n catalogues in sync (${sourceKeys.length} leaf keys, ${locales.length} locales)`,
+);

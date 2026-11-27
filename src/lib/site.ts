@@ -5,7 +5,7 @@ export const site = {
 	name: 'Reforma',
 	url:
 		process.env.NEXT_PUBLIC_SITE_URL ??
-		(vercelHost ? `https://${vercelHost}` : 'https://reforma.vercel.app'),
+		(vercelHost ? `https://${vercelHost}` : 'https://reforma-salon.vercel.app'),
 	description:
 		'Beauty salon Reforma in Volkovysk, Belarus — haircuts, colouring, nails and massage.',
 	ogImage: '/og/reforma-og.jpg',

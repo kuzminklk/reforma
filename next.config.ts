@@ -4,6 +4,8 @@ import type {NextConfig} from 'next';
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
 
 const nextConfig: NextConfig = {
+	// Allows parallel dev/build processes in the shared workspace.
+	distDir: process.env.NEXT_DIST_DIR ?? '.next',
 	reactStrictMode: true,
 	poweredByHeader: false,
 	typedRoutes: false,

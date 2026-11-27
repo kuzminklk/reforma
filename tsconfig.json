@@ -22,25 +22,6 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": [
-    "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
-    ".next/types/**/*.ts",
-    ".next-lead/types/**/*.ts",
-    ".next-designer/types/**/*.ts",
-    ".next-builder/types/**/*.ts",
-    ".next-qa/types/**/*.ts",
-    ".next-lead/dev/types/**/*.ts",
-    ".next-designer/dev/types/**/*.ts",
-    ".next-builder/dev/types/**/*.ts",
-    ".next-qa/dev/types/**/*.ts",
-    ".next-build-lead/types/**/*.ts",
-    ".next-build-lead/dev/types/**/*.ts",
-    ".next-prod/types/**/*.ts",
-    ".next-prod/dev/types/**/*.ts",
-    ".next-prod2/types/**/*.ts",
-    ".next-prod2/dev/types/**/*.ts"
-  ],
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
   "exclude": ["node_modules"]
 }

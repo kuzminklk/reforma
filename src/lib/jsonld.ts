@@ -49,7 +49,8 @@ export function buildSalonJsonLd(locale: LocaleCode): Record<string, unknown> {
 		aggregateRating: {
 			'@type': 'AggregateRating',
 			ratingValue: salon.stats.rating,
-			reviewCount: salon.stats.ratingsCount,
+			ratingCount: salon.stats.ratingsCount,
+			reviewCount: salon.stats.reviewsCount,
 			bestRating: 5,
 			worstRating: 1,
 		},

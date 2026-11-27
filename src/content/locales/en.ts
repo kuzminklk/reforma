@@ -120,32 +120,43 @@ export const en: LocaleContent = {
 		},
 	},
 	reviews: {
-		'dmitry-haircut': {text: 'Top-notch as always. Thank you!', service: "Men's haircut"},
+		'dmitry-haircut': {
+			author: 'Dmitry',
+			text: 'Top-notch as always. Thank you!',
+			service: "Men's haircut",
+		},
 		'tatiana-endospheres': {
+			author: 'Tatiana Tarakhovich',
 			text: 'Wonderful. A lovely atmosphere and an attentive specialist.',
 			service: 'ENDOSPHERES · 40 minutes',
 		},
 		'yulia-bangs': {
+			author: 'Yulia',
 			text: 'Everything was simply unreal — beautifully done, divine, incredible. Only this specialist could make you fall in love at first sight.',
 			service: 'Fringe trim',
 		},
 		'oksana-haircut': {
+			author: 'Oksana',
 			text: "Everything was top-notch as always: excellent service, and Anastasia, our stylist-colourist, is so warm, polite and a true professional. I'm delighted with my haircut.",
 			service: "Women's haircut",
 		},
 		'marina-nails': {
+			author: 'Marina',
 			text: 'The work was done professionally and to a high standard. All my wishes were taken into account.',
 			service: 'Nail correction and coating',
 		},
 		'maria-nails': {
+			author: 'Maria',
 			text: 'Bozhena is a true professional. I loved it.',
 			service: 'Nail correction and coating',
 		},
 		'svetlana-styling': {
+			author: 'Svetlana',
 			text: 'I had my hair styled for a photo shoot. I loved it: quick, professional and very affordable. The result was a lovely surprise and the photos turned out beautifully. The atmosphere in the salon is lovely — cosy, clean, with quiet music. I left feeling rested and beautiful.',
 			service: 'Hair styling and updo',
 		},
 		'natka-kids': {
+			author: 'Natka',
 			text: "Thank you for cutting my 2.5-year-old's hair: the specialist was friendly and never ignored my child when they spoke to him or showed him something. Everything was quick and neat.",
 			service: "Children's haircut",
 		},

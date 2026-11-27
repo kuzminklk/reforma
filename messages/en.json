@@ -104,7 +104,8 @@
 		"reviews": "отзывов",
 		"noReviews": "Пока без отзывов",
 		"specialtiesLabel": "Специализация",
-		"note": "Рейтинги и отзывы — по данным DIKIDI."
+		"note": "Рейтинги и отзывы — по данным DIKIDI.",
+		"reviewsCount": "{count, plural, one {# review} other {# reviews}}"
 	},
 	"gallery": {
 		"label": "Портфолио",

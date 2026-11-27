@@ -1,0 +1,129 @@
+# Accessibility
+
+Status: implemented
+Owner: Lead
+Related: [site structure](site-structure.md) | [responsive layout](responsive-layout.md) |
+[design brief](../design/brief.md)
+
+## Problem
+
+The site must be usable by keyboard users, screen-reader users, people who
+prefer reduced motion and visitors on small screens — without compromising the
+editorial design. A salon website is used by a broad local audience, including
+older guests; clear focus, readable contrast and generous tap targets matter.
+
+## Target
+
+WCAG 2.2 level AA for the public page in all three locales, verified with a
+manual keyboard pass, Chrome accessibility inspection and axe-core (see
+[docs/qa](../qa)). Small, documented exceptions are listed in the QA report
+rather than silently ignored.
+
+## Behaviour
+
+### Structure and landmarks
+
+1. The first focusable element is a skip link to `#main`
+   (`a11y.skip`); it becomes visible on focus.
+2. One `header`, one `nav` per navigation region, one `main` and one `footer`.
+   Every section is a `<section>` with an accessible name
+   (`aria-labelledby` pointing at its heading) where it has a heading.
+3. Exactly one `h1` (the hero title). The hero is `h1`, section titles are `h2`
+   and card titles (master names, etc.) are `h3`; levels are not skipped. The
+   ticker has no heading — it is decorative.
+4. `<html lang>` matches the locale; the document title and description are
+   localized. `lang` attributes are not used to mark Russian proper names
+   inside English pages (names are transliterated in EN).
+5. Decorative SVG icons are `aria-hidden="true"` and `focusable="false"`; the
+   star rating exposes `role="img"` with an accessible `aria-label` such as
+   `5 / 5`.
+
+### Keyboard
+
+6. Tab order follows the visual order: skip link → header (logo, navigation,
+   locale switcher, phone, CTA) → main sections → footer.
+7. Focus is always visible: a 2 px accent outline with offset on
+   `:focus-visible`; focus styles are never removed.
+8. The mobile menu is a dialog-like overlay: it moves focus into it, traps
+   focus while open, closes on Escape / close button / backdrop / anchor
+   activation, and returns focus to the menu trigger. Background scroll is
+   locked while open.
+9. The locale switcher is a button with an `aria-expanded` popover listbox;
+   options are announced as selected; Escape and outside-click close it; focus
+   returns to the trigger.
+10. Service tabs are a tablist: `role="tab"`, `aria-selected`,
+    `aria-controls`; `←`/`→` (and Home/End) move the selection; `Tab` leaves the
+    tablist.
+11. Gallery filter chips are toggle buttons with an announced pressed state.
+12. The gallery lightbox is a native `<dialog>` (or equivalent): focus moves to
+    the close button, Escape closes, `←`/`→` navigate, Tab stays inside, focus
+    returns to the thumbnail that opened it, and body scroll is locked.
+13. No interactive element is reachable only by hover. Reveal animations never
+    gate access to content: without JavaScript and under reduced motion every
+    element is visible.
+
+### Content and images
+
+14. Every meaningful image has localized `alt` text (hero, about collage,
+    portfolio thumbnails and lightbox image). Purely decorative images (if any)
+    use empty `alt` and are hidden from assistive technology.
+15. Links that open a new tab are standard external anchors with
+    `rel="noopener noreferrer"`; the accessible name is the visible label.
+16. Buttons and links have descriptive accessible names; icon-only controls
+    (menu, close, prev/next) use the `a11y.*` labels.
+17. Forms: there are none. The page deliberately has no input fields.
+
+### Motion, zoom and contrast
+
+18. `prefers-reduced-motion: reduce` removes the reveal transitions, the
+    marquee animation, smooth scrolling and all non-essential motion.
+19. Text remains readable at 200% browser zoom and with reflow at 320 CSS px;
+    no content is clipped or overlapped.
+20. Contrast targets: body and UI text at least 4.5:1, large text at least
+    3:1. The token palette currently measures:
+
+| Pair                                   | Ratio   | Use                                 |
+| -------------------------------------- | ------- | ----------------------------------- |
+| `--ink-950` on `--sand-50`             | 17.41:1 | primary text on sand                |
+| `--ink-950` on `--sand-100`            | 16.28:1 | primary text on alt sections        |
+| `--ink-500` on `--sand-50`             | 5.92:1  | muted body/labels on sand           |
+| `--ink-500` on `--sand-100`            | 5.54:1  | muted text on alt sections          |
+| `--accent` (#b1512f) on `--sand-50`    | 4.78:1  | accent labels and links             |
+| `--cream` on `--accent`                | 5.05:1  | primary button text                 |
+| `--cream` on `--accent-deep`           | 7.22:1  | primary button hover                |
+| `--sand-50` on `--ink-950`             | 17.41:1 | text on dark sections/footer        |
+| `--ink-300` on `--ink-950`             | 8.23:1  | muted text on dark sections         |
+| dark accent (#d07a52) on `--ink-950`   | 5.87:1  | accent text on dark sections        |
+| `--ink-400` on `--sand-50`             | 3.41:1  | **faint** metadata only — large text or non-essential, never body copy |
+
+21. Disabled or secondary states are conveyed by more than colour alone.
+22. Touch targets are at least 44×44 px for primary controls on mobile
+    (implemented through the button min-heights and padded links).
+
+## Acceptance criteria
+
+- [x] Skip link, landmarks, one `h1` and ordered headings verified in the
+      rendered DOM of all three locales.
+- [x] Header navigation, mobile menu, locale switcher, tabs, gallery filter and
+      lightbox are fully operable from the keyboard.
+- [x] Escape closes the mobile menu and the lightbox; focus is restored.
+- [x] Every image has appropriate alt text (or is explicitly decorative).
+- [x] No contrast failure in normal text; the faint token is not used for body
+      copy.
+- [x] Reduced-motion emulation shows a static, complete page.
+- [x] No horizontal scrolling at 200% zoom / 320 px reflow.
+- [x] axe-core reports no serious or critical violations on the home page in all
+      locales (results in [docs/qa](../qa)).
+
+## Out of scope
+
+- WCAG AAA.
+- A separate high-contrast theme or text-size widget.
+- Screen-reader testing on physical devices (manual virtual-buffer checks only).
+
+## Verification
+
+Keyboard walkthrough, Chrome DevTools accessibility tree inspection, reduced
+motion emulation (`prefers-reduced-motion: reduce`), 200% zoom, and the automated
+checks recorded in the QA report. Re-run the pass after any new interactive
+component is added.

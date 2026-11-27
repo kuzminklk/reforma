@@ -22,18 +22,18 @@ values** — credentials live outside the repository (see
 
 Production is deployed and verified (2026-11-28).
 
-| Item            | Value                                                                                                       |
-| --------------- | ----------------------------------------------------------------------------------------------------------- |
-| Project         | `reforma-salon` — `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team `kuzminklk-projects`                             |
-| Deployment      | `dpl_8AmMFvwEzzUgqjpi8fyBnZomoMKE` — **READY**, target `production`, source `git` (push to `main`)          |
-| Deployed commit | `8a3ab85` — "fix(qa): localize review authors, fix stats contrast, Schema.org counts and apple icon"        |
-| Earlier builds  | `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V` (`f0d7854`, first launch), rebuilt from `50d08be` with the pinned domain |
-| Canonical URL   | **<https://reforma-salon.vercel.app>**                                                                      |
-| Aliases         | `reforma-dun.vercel.app` (original generated domain), `reforma-6cckv7rt9-kuzminklk-projects.vercel.app`     |
-| Git integration | connected: GitHub `kuzminklk/reforma`, production branch `main`                                             |
-| Build           | Next.js preset, Node.js 24.x, `pnpm install` + `pnpm build`, build duration 18–36 s                         |
-| Environment     | `NEXT_PUBLIC_SITE_URL=https://reforma-salon.vercel.app` (production + preview) pins canonical/hreflang/OG   |
-| Static routes   | `/ru`, `/be`, `/en` prerendered; `/[locale]/[...rest]` rendered on demand for the localized 404             |
+| Item            | Value                                                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Project         | `reforma-salon` — `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team `kuzminklk-projects`                                        |
+| Deployment      | `dpl_4oGSJcaMGXV1pKF4Mz7y9bcRzdjZ` — **READY**, target `production`, source `git` (push to `main`)                     |
+| Deployed commit | `d175e31` — "docs: finalize documentation and QA report for launch" (code at `8a3ab85`)                                |
+| Earlier builds  | `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V` (`f0d7854`, first launch), `dpl_8AmMFvwEzzUgqjpi8fyBnZomoMKE` (`8a3ab85`, QA fixes) |
+| Canonical URL   | **<https://reforma-salon.vercel.app>**                                                                                 |
+| Aliases         | `reforma-dun.vercel.app` (original generated domain), `reforma-6cckv7rt9-kuzminklk-projects.vercel.app`                |
+| Git integration | connected: GitHub `kuzminklk/reforma`, production branch `main`                                                        |
+| Build           | Next.js preset, Node.js 24.x, `pnpm install` + `pnpm build`, build duration 18–36 s                                    |
+| Environment     | `NEXT_PUBLIC_SITE_URL=https://reforma-salon.vercel.app` (production + preview) pins canonical/hreflang/OG              |
+| Static routes   | `/ru`, `/be`, `/en` prerendered; `/[locale]/[...rest]` rendered on demand for the localized 404                        |
 
 Verified after `READY`:
 

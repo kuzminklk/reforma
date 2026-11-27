@@ -15,7 +15,7 @@ export const services = [
 	{
 		id: 'hair-01',
 		category: 'hair',
-		name: "Женская стрижка",
+		name: 'Женская стрижка',
 		price: 35,
 		priceFrom: true,
 		free: false,
@@ -24,7 +24,7 @@ export const services = [
 	{
 		id: 'hair-02',
 		category: 'hair',
-		name: "Стрижка кончиков",
+		name: 'Стрижка кончиков',
 		price: 25,
 		priceFrom: true,
 		free: false,
@@ -33,7 +33,7 @@ export const services = [
 	{
 		id: 'hair-03',
 		category: 'hair',
-		name: "Стрижка челки",
+		name: 'Стрижка челки',
 		price: 20,
 		priceFrom: false,
 		free: false,
@@ -42,7 +42,7 @@ export const services = [
 	{
 		id: 'hair-04',
 		category: 'hair',
-		name: "Укладка волос и причёска",
+		name: 'Укладка волос и причёска',
 		price: 70,
 		priceFrom: true,
 		free: false,
@@ -51,7 +51,7 @@ export const services = [
 	{
 		id: 'hair-05',
 		category: 'hair',
-		name: "Мытьё головы и укладка феном",
+		name: 'Мытьё головы и укладка феном',
 		price: 30,
 		priceFrom: false,
 		free: false,
@@ -60,7 +60,7 @@ export const services = [
 	{
 		id: 'hair-06',
 		category: 'hair',
-		name: "Стрижка детская (девочки до 12 лет)",
+		name: 'Стрижка детская (девочки до 12 лет)',
 		price: 30,
 		priceFrom: true,
 		free: false,
@@ -69,7 +69,7 @@ export const services = [
 	{
 		id: 'hair-07',
 		category: 'hair',
-		name: "Мужская стрижка",
+		name: 'Мужская стрижка',
 		price: 30,
 		priceFrom: true,
 		free: false,
@@ -78,7 +78,7 @@ export const services = [
 	{
 		id: 'hair-08',
 		category: 'hair',
-		name: "Удлинённая стрижка",
+		name: 'Удлинённая стрижка',
 		price: 35,
 		priceFrom: true,
 		free: false,
@@ -87,7 +87,7 @@ export const services = [
 	{
 		id: 'hair-09',
 		category: 'hair',
-		name: "Стрижка детская (3–12 лет)",
+		name: 'Стрижка детская (3–12 лет)',
 		price: 25,
 		priceFrom: true,
 		free: false,
@@ -96,7 +96,7 @@ export const services = [
 	{
 		id: 'hair-10',
 		category: 'hair',
-		name: "Оформление бороды и усов",
+		name: 'Оформление бороды и усов',
 		price: 25,
 		priceFrom: true,
 		free: false,
@@ -105,7 +105,7 @@ export const services = [
 	{
 		id: 'hair-11',
 		category: 'hair',
-		name: "Стрижка женская слоями (длинные и густые волосы)",
+		name: 'Стрижка женская слоями (длинные и густые волосы)',
 		price: 50,
 		priceFrom: false,
 		free: false,
@@ -114,7 +114,7 @@ export const services = [
 	{
 		id: 'hair-12',
 		category: 'hair',
-		name: "Комплекс: борода и стрижка",
+		name: 'Комплекс: борода и стрижка',
 		price: 50,
 		priceFrom: false,
 		free: false,
@@ -123,7 +123,7 @@ export const services = [
 	{
 		id: 'coloring-01',
 		category: 'coloring',
-		name: "Консультация стилиста-колориста",
+		name: 'Консультация стилиста-колориста',
 		price: 0,
 		priceFrom: false,
 		free: true,
@@ -132,7 +132,7 @@ export const services = [
 	{
 		id: 'coloring-02',
 		category: 'coloring',
-		name: "Контуринг | контурное окрашивание",
+		name: 'Контуринг | контурное окрашивание',
 		price: 130,
 		priceFrom: true,
 		free: false,
@@ -141,7 +141,7 @@ export const services = [
 	{
 		id: 'coloring-03',
 		category: 'coloring',
-		name: "Мелирование и тонирование (короткие волосы)",
+		name: 'Мелирование и тонирование (короткие волосы)',
 		price: 180,
 		priceFrom: true,
 		free: false,
@@ -150,7 +150,7 @@ export const services = [
 	{
 		id: 'coloring-04',
 		category: 'coloring',
-		name: "Мелирование прикорневое и тонирование (по всей голове)",
+		name: 'Мелирование прикорневое и тонирование (по всей голове)',
 		price: 200,
 		priceFrom: true,
 		free: false,
@@ -159,7 +159,7 @@ export const services = [
 	{
 		id: 'coloring-05',
 		category: 'coloring',
-		name: "Мелирование прикорневое и тонирование (частичное)",
+		name: 'Мелирование прикорневое и тонирование (частичное)',
 		price: 150,
 		priceFrom: true,
 		free: false,
@@ -168,7 +168,7 @@ export const services = [
 	{
 		id: 'coloring-06',
 		category: 'coloring',
-		name: "Мелирование, шатуш, балаяж (длинные волосы)",
+		name: 'Мелирование, шатуш, балаяж (длинные волосы)',
 		price: 300,
 		priceFrom: true,
 		free: false,
@@ -177,7 +177,7 @@ export const services = [
 	{
 		id: 'coloring-07',
 		category: 'coloring',
-		name: "Мелирование, шатуш, балаяж (средние волосы)",
+		name: 'Мелирование, шатуш, балаяж (средние волосы)',
 		price: 250,
 		priceFrom: true,
 		free: false,
@@ -186,7 +186,7 @@ export const services = [
 	{
 		id: 'coloring-08',
 		category: 'coloring',
-		name: "Окрашивание в один тон (длинные волосы)",
+		name: 'Окрашивание в один тон (длинные волосы)',
 		price: 80,
 		priceFrom: true,
 		free: false,
@@ -195,7 +195,7 @@ export const services = [
 	{
 		id: 'coloring-09',
 		category: 'coloring',
-		name: "Окрашивание в один тон (средние волосы)",
+		name: 'Окрашивание в один тон (средние волосы)',
 		price: 70,
 		priceFrom: true,
 		free: false,
@@ -204,7 +204,7 @@ export const services = [
 	{
 		id: 'coloring-10',
 		category: 'coloring',
-		name: "Окрашивание в один тон (корни)",
+		name: 'Окрашивание в один тон (корни)',
 		price: 50,
 		priceFrom: true,
 		free: false,
@@ -213,7 +213,7 @@ export const services = [
 	{
 		id: 'coloring-11',
 		category: 'coloring',
-		name: "Окрашивание в один тон (короткие волосы)",
+		name: 'Окрашивание в один тон (короткие волосы)',
 		price: 60,
 		priceFrom: true,
 		free: false,
@@ -222,7 +222,7 @@ export const services = [
 	{
 		id: 'coloring-12',
 		category: 'coloring',
-		name: "Сложное окрашивание (длинные волосы)",
+		name: 'Сложное окрашивание (длинные волосы)',
 		price: 330,
 		priceFrom: true,
 		free: false,
@@ -231,7 +231,7 @@ export const services = [
 	{
 		id: 'coloring-13',
 		category: 'coloring',
-		name: "Сложное окрашивание (очень длинные волосы)",
+		name: 'Сложное окрашивание (очень длинные волосы)',
 		price: 380,
 		priceFrom: true,
 		free: false,
@@ -240,7 +240,7 @@ export const services = [
 	{
 		id: 'coloring-14',
 		category: 'coloring',
-		name: "Сложное окрашивание (средние волосы)",
+		name: 'Сложное окрашивание (средние волосы)',
 		price: 280,
 		priceFrom: true,
 		free: false,
@@ -249,7 +249,7 @@ export const services = [
 	{
 		id: 'coloring-15',
 		category: 'coloring',
-		name: "Тонировка волос",
+		name: 'Тонировка волос',
 		price: 60,
 		priceFrom: true,
 		free: false,
@@ -258,7 +258,7 @@ export const services = [
 	{
 		id: 'nails-01',
 		category: 'nails',
-		name: "Коррекция и покрытие ногтей",
+		name: 'Коррекция и покрытие ногтей',
 		price: 55,
 		priceFrom: false,
 		free: false,
@@ -267,7 +267,7 @@ export const services = [
 	{
 		id: 'nails-02',
 		category: 'nails',
-		name: "Маникюр классический",
+		name: 'Маникюр классический',
 		price: 35,
 		priceFrom: false,
 		free: false,
@@ -276,7 +276,7 @@ export const services = [
 	{
 		id: 'nails-03',
 		category: 'nails',
-		name: "Японский маникюр",
+		name: 'Японский маникюр',
 		price: 45,
 		priceFrom: false,
 		free: false,
@@ -285,7 +285,7 @@ export const services = [
 	{
 		id: 'nails-04',
 		category: 'nails',
-		name: "Коррекция или наращивание одного ногтя",
+		name: 'Коррекция или наращивание одного ногтя',
 		price: 5,
 		priceFrom: false,
 		free: false,
@@ -294,7 +294,7 @@ export const services = [
 	{
 		id: 'nails-05',
 		category: 'nails',
-		name: "Снятие покрытия и классический маникюр",
+		name: 'Снятие покрытия и классический маникюр',
 		price: 45,
 		priceFrom: false,
 		free: false,
@@ -303,7 +303,7 @@ export const services = [
 	{
 		id: 'nails-06',
 		category: 'nails',
-		name: "Коррекция и покрытие, длина 3",
+		name: 'Коррекция и покрытие, длина 3',
 		price: 60,
 		priceFrom: false,
 		free: false,
@@ -312,7 +312,7 @@ export const services = [
 	{
 		id: 'nails-07',
 		category: 'nails',
-		name: "Дизайн, френч, втирка",
+		name: 'Дизайн, френч, втирка',
 		price: 5,
 		priceFrom: false,
 		free: false,
@@ -321,7 +321,7 @@ export const services = [
 	{
 		id: 'massage-01',
 		category: 'massage',
-		name: "Антицеллюлитный массаж (одна зона)",
+		name: 'Антицеллюлитный массаж (одна зона)',
 		price: 55,
 		priceFrom: false,
 		free: false,
@@ -330,7 +330,7 @@ export const services = [
 	{
 		id: 'massage-02',
 		category: 'massage',
-		name: "Антицеллюлитный массаж (две зоны)",
+		name: 'Антицеллюлитный массаж (две зоны)',
 		price: 75,
 		priceFrom: false,
 		free: false,
@@ -339,7 +339,7 @@ export const services = [
 	{
 		id: 'massage-03',
 		category: 'massage',
-		name: "Массаж всего тела (общий)",
+		name: 'Массаж всего тела (общий)',
 		price: 80,
 		priceFrom: false,
 		free: false,
@@ -348,7 +348,7 @@ export const services = [
 	{
 		id: 'massage-04',
 		category: 'massage',
-		name: "Массаж одной зоны на выбор",
+		name: 'Массаж одной зоны на выбор',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -357,7 +357,7 @@ export const services = [
 	{
 		id: 'massage-05',
 		category: 'massage',
-		name: "Массаж двух зон на выбор",
+		name: 'Массаж двух зон на выбор',
 		price: 35,
 		priceFrom: false,
 		free: false,
@@ -366,7 +366,7 @@ export const services = [
 	{
 		id: 'massage-06',
 		category: 'massage',
-		name: "Массаж трёх зон на выбор",
+		name: 'Массаж трёх зон на выбор',
 		price: 45,
 		priceFrom: false,
 		free: false,
@@ -375,7 +375,7 @@ export const services = [
 	{
 		id: 'massage-07',
 		category: 'massage',
-		name: "Массаж груди и живота",
+		name: 'Массаж груди и живота',
 		price: 35,
 		priceFrom: false,
 		free: false,
@@ -384,7 +384,7 @@ export const services = [
 	{
 		id: 'massage-08',
 		category: 'massage',
-		name: "Массаж кистей",
+		name: 'Массаж кистей',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -393,7 +393,7 @@ export const services = [
 	{
 		id: 'massage-09',
 		category: 'massage',
-		name: "Массаж лица (буккальный)",
+		name: 'Массаж лица (буккальный)',
 		price: 60,
 		priceFrom: false,
 		free: false,
@@ -402,7 +402,7 @@ export const services = [
 	{
 		id: 'massage-10',
 		category: 'massage',
-		name: "Массаж стоп",
+		name: 'Массаж стоп',
 		price: 35,
 		priceFrom: false,
 		free: false,
@@ -411,7 +411,7 @@ export const services = [
 	{
 		id: 'massage-11',
 		category: 'massage',
-		name: "Массаж спины (шея, грудь, поясница)",
+		name: 'Массаж спины (шея, грудь, поясница)',
 		price: 45,
 		priceFrom: false,
 		free: false,
@@ -420,7 +420,7 @@ export const services = [
 	{
 		id: 'massage-12',
 		category: 'massage',
-		name: "Массаж шейно-воротниковой зоны",
+		name: 'Массаж шейно-воротниковой зоны',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -429,7 +429,7 @@ export const services = [
 	{
 		id: 'massage-13',
 		category: 'massage',
-		name: "Массаж верхних конечностей",
+		name: 'Массаж верхних конечностей',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -438,7 +438,7 @@ export const services = [
 	{
 		id: 'massage-14',
 		category: 'massage',
-		name: "Массаж голеней и стоп",
+		name: 'Массаж голеней и стоп',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -447,7 +447,7 @@ export const services = [
 	{
 		id: 'massage-15',
 		category: 'massage',
-		name: "Массаж передней поверхности бёдер",
+		name: 'Массаж передней поверхности бёдер',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -456,7 +456,7 @@ export const services = [
 	{
 		id: 'massage-16',
 		category: 'massage',
-		name: "Массаж задней поверхности бёдер",
+		name: 'Массаж задней поверхности бёдер',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -465,7 +465,7 @@ export const services = [
 	{
 		id: 'massage-17',
 		category: 'massage',
-		name: "Массаж ягодичных мышц",
+		name: 'Массаж ягодичных мышц',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -474,7 +474,7 @@ export const services = [
 	{
 		id: 'massage-18',
 		category: 'massage',
-		name: "Массаж пояснично-крестцовой зоны",
+		name: 'Массаж пояснично-крестцовой зоны',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -483,7 +483,7 @@ export const services = [
 	{
 		id: 'massage-19',
 		category: 'massage',
-		name: "Массаж грудного отдела",
+		name: 'Массаж грудного отдела',
 		price: 25,
 		priceFrom: false,
 		free: false,
@@ -492,7 +492,7 @@ export const services = [
 	{
 		id: 'endospheres-01',
 		category: 'endospheres',
-		name: "ENDOSPHERES · 30 минут",
+		name: 'ENDOSPHERES · 30 минут',
 		price: 40,
 		priceFrom: false,
 		free: false,
@@ -501,7 +501,7 @@ export const services = [
 	{
 		id: 'endospheres-02',
 		category: 'endospheres',
-		name: "ENDOSPHERES · 40 минут",
+		name: 'ENDOSPHERES · 40 минут',
 		price: 50,
 		priceFrom: false,
 		free: false,
@@ -510,7 +510,7 @@ export const services = [
 	{
 		id: 'endospheres-03',
 		category: 'endospheres',
-		name: "ENDOSPHERES · 50 минут",
+		name: 'ENDOSPHERES · 50 минут',
 		price: 60,
 		priceFrom: false,
 		free: false,
@@ -519,7 +519,7 @@ export const services = [
 	{
 		id: 'endospheres-04',
 		category: 'endospheres',
-		name: "ENDOSPHERES · 60 минут",
+		name: 'ENDOSPHERES · 60 минут',
 		price: 70,
 		priceFrom: false,
 		free: false,
@@ -528,7 +528,7 @@ export const services = [
 	{
 		id: 'endospheres-05',
 		category: 'endospheres',
-		name: "ENDOSPHERES · 70 минут",
+		name: 'ENDOSPHERES · 70 минут',
 		price: 80,
 		priceFrom: false,
 		free: false,
@@ -537,7 +537,7 @@ export const services = [
 	{
 		id: 'endospheres-06',
 		category: 'endospheres',
-		name: "ENDOSPHERES · 80 минут",
+		name: 'ENDOSPHERES · 80 минут',
 		price: 90,
 		priceFrom: false,
 		free: false,
@@ -546,7 +546,7 @@ export const services = [
 	{
 		id: 'endospheres-07',
 		category: 'endospheres',
-		name: "ENDOSPHERES · 90 минут",
+		name: 'ENDOSPHERES · 90 минут',
 		price: 100,
 		priceFrom: false,
 		free: false,
@@ -555,7 +555,7 @@ export const services = [
 	{
 		id: 'endospheres-08',
 		category: 'endospheres',
-		name: "Массаж лица (ручной + аппаратный)",
+		name: 'Массаж лица (ручной + аппаратный)',
 		price: 60,
 		priceFrom: false,
 		free: false,
@@ -572,30 +572,29 @@ export interface ServiceCategorySeed {
 export const serviceCategories = [
 	{
 		id: 'hair',
-		title: "Волосы",
-		lead: "Стрижки и укладки, которые держат форму каждый день.",
+		title: 'Волосы',
+		lead: 'Стрижки и укладки, которые держат форму каждый день.',
 	},
 	{
 		id: 'coloring',
-		title: "Окрашивание",
-		lead: "Блонд, тонирование, сложные техники и контуринг.",
+		title: 'Окрашивание',
+		lead: 'Блонд, тонирование, сложные техники и контуринг.',
 	},
 	{
 		id: 'nails',
-		title: "Ногти",
-		lead: "Маникюр, покрытие и дизайн без микротравм.",
+		title: 'Ногти',
+		lead: 'Маникюр, покрытие и дизайн без микротравм.',
 	},
 	{
 		id: 'massage',
-		title: "Массаж",
-		lead: "Классический массаж по зонам и антицеллюлитные программы.",
+		title: 'Массаж',
+		lead: 'Классический массаж по зонам и антицеллюлитные программы.',
 	},
 	{
 		id: 'endospheres',
-		title: "ENDOSPHERES",
-		lead: "Аппаратный массаж и уход для тела и лица.",
+		title: 'ENDOSPHERES',
+		lead: 'Аппаратный массаж и уход для тела и лица.',
 	},
 ] as const;
 
 export type ServiceId = (typeof services)[number]['id'];
-

@@ -21,8 +21,6 @@ oversized Manrope headlines, handwritten Caveat accents and Cormorant Garamond
 italic quotes. Master cards are deliberately typographic because no verified
 portrait photography of individual specialists exists.
 
-![Reforma home page](docs/qa/screenshots/desktop-hero.png)
-
 ### Technologies
 
 Development: Visual Studio Code, DeepSeek Harness and an Agent Team  
@@ -71,16 +69,16 @@ Belarusian and English translators, documents and QA).
 
 ### Pages
 
-| Route              | Contents                                                                                                                |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
-| `/`                | Redirects to the visitor's preferred locale, falling back to `/ru`                                                      |
-| `/{locale}`        | Home: hero, ticker, about, services, team, works, reviews, contacts and footer — `/{locale}/#about` etc. anchor targets |
-| `/{locale}/…`      | Unknown paths render the localized 404 page                                                                             |
-| `/robots.txt`      | Crawler rules and sitemap URL                                                                                           |
-| `/sitemap.xml`     | Three localized home URLs with `hreflang` alternates                                                                    |
-| `/manifest.webmanifest` | Web app manifest (name, theme colour, icons)                                                                       |
-| `/icon.svg`        | Favicon / app icon                                                                                                      |
-| `/og/reforma-og.jpg` | Open Graph share image (see [docs/qa](docs/qa) for verification status)                                              |
+| Route                   | Contents                                                                                                                |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `/`                     | Redirects to the visitor's preferred locale, falling back to `/ru`                                                      |
+| `/{locale}`             | Home: hero, ticker, about, services, team, works, reviews, contacts and footer — `/{locale}/#about` etc. anchor targets |
+| `/{locale}/…`           | Unknown paths render the localized 404 page                                                                             |
+| `/robots.txt`           | Crawler rules and sitemap URL                                                                                           |
+| `/sitemap.xml`          | Three localized home URLs with `hreflang` alternates                                                                    |
+| `/manifest.webmanifest` | Web app manifest (name, theme colour, icons)                                                                            |
+| `/icon.svg`             | Favicon / app icon                                                                                                      |
+| `/og/reforma-og.jpg`    | Open Graph share image (see [docs/qa](docs/qa) for verification status)                                                 |
 
 Sections carry stable anchor ids from `src/lib/site.ts`: `#hero`, `#about`,
 `#services`, `#team`, `#works`, `#reviews`, `#contacts`. There is no secondary
@@ -92,16 +90,14 @@ route structure — this is intentionally a single-page site (ADR 0003).
   the salon; the current values are a November 2026 snapshot of public profiles
 - Obtain the salon's written confirmation that the portfolio photography and
   client reviews may be published on the website
-- Add the 512×512 PNG app icon referenced by the web manifest
-  (`public/icon-512.png` is not in the repository yet; `/icon.svg` exists)
-- Add a production Open Graph image at `public/og/reforma-og.jpg` if the design
-  team wants a custom share card rather than a generated one
 - Request Instagram content through the salon's own account; Instagram was not
   retrievable from this environment (login wall)
 - Add real master portraits if the salon supplies them, and replace the
   typographic cards only after that
-- Publish to Vercel (Git integration) and record the production URL; add a
-  custom domain when the salon has one
+- Complete the first production deployment on Vercel and record the live URL
+  and deployment id (the project is created and linked; see
+  [docs/ops/vercel-deployment.md](docs/ops/vercel-deployment.md))
+- Add a custom domain when the salon has one
 - Consider Lighthouse/axe checks in CI and a visual-regression pass
 
 ## Usage
@@ -182,7 +178,8 @@ messages/            ru.json (source), be.json, en.json — every UI string
 public/
   fonts/             Cormorant Garamond italic WOFF2 (Latin + Cyrillic)
   images/works/      real salon work photography
-  og/                Open Graph image (see To-dos)
+  icon-512.png       PWA icon (the vector mark lives at src/app/icon.svg)
+  og/                Open Graph share image (1200×630)
 scripts/             i18n parity check
 src/app/[locale]/    locale layout, home page and localized 404
 src/app/             globals.css, icon.svg, manifest, robots, sitemap

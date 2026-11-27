@@ -10,8 +10,13 @@ import {be} from './locales/be';
 import {en} from './locales/en';
 import type {LocaleContent} from './locale-content';
 import type {GalleryCategory, LocaleCode, ServiceCategoryId} from './types';
+import {toLocaleCode} from './locale';
 
 const overrides: Record<LocaleCode, LocaleContent | null> = {ru: null, be, en};
+
+function resolve(locale: string): LocaleCode {
+	return toLocaleCode(locale);
+}
 
 /* Services ---------------------------------------------------------------- */
 
@@ -26,8 +31,8 @@ export interface ServiceCategoryView {
 	services: ServiceView[];
 }
 
-export function getServiceCategories(locale: LocaleCode): ServiceCategoryView[] {
-	const content = overrides[locale];
+export function getServiceCategories(locale: string): ServiceCategoryView[] {
+	const content = overrides[resolve(locale)];
 	return serviceCategories.map((category) => ({
 		id: category.id,
 		title: content?.categories[category.id].title ?? category.title,
@@ -49,8 +54,8 @@ export interface SpecialistView extends Omit<SpecialistSeed, 'role' | 'bio' | 's
 	specialties: readonly string[];
 }
 
-export function getSpecialists(locale: LocaleCode): SpecialistView[] {
-	const content = overrides[locale];
+export function getSpecialists(locale: string): SpecialistView[] {
+	const content = overrides[resolve(locale)];
 	return specialists.map((specialist) => {
 		const override = content?.specialists[specialist.id];
 		return {
@@ -70,8 +75,8 @@ export interface ReviewView extends Omit<ReviewSeed, 'text' | 'service'> {
 	service: string;
 }
 
-export function getReviews(locale: LocaleCode): ReviewView[] {
-	const content = overrides[locale];
+export function getReviews(locale: string): ReviewView[] {
+	const content = overrides[resolve(locale)];
 	return reviews.map((review) => {
 		const override = content?.reviews[review.id];
 		return {
@@ -90,8 +95,8 @@ export interface GalleryView extends Omit<GallerySeed, 'alt' | 'caption' | 'cate
 	category: GalleryCategory;
 }
 
-export function getGallery(locale: LocaleCode): GalleryView[] {
-	const content = overrides[locale];
+export function getGallery(locale: string): GalleryView[] {
+	const content = overrides[resolve(locale)];
 	return gallery.map((item) => {
 		const override = content?.gallery[item.id];
 		return {

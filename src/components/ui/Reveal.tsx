@@ -16,12 +16,8 @@ export function Reveal({children, className, delay = 0, style}: RevealProps) {
 	return (
 		<div
 			className={['reveal', className].filter(Boolean).join(' ')}
-			data-reveal={delay ? String(delay) : undefined}
-			style={
-				delay
-					? ({...style, '--reveal-delay': `${delay}ms`} as CSSProperties)
-					: style
-			}
+			data-reveal={String(delay)}
+			style={delay ? ({...style, '--reveal-delay': `${delay}ms`} as CSSProperties) : style}
 		>
 			{children}
 		</div>

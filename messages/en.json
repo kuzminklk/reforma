@@ -1,182 +1,175 @@
 {
-	"meta": {
-		"title": "Reforma — beauty salon in Volkovysk",
-		"description": "Haircuts, colouring, manicure and massage at Reforma beauty salon in Volkovysk. Rated 5.0 on DIKIDI, online booking, 3 Karla Marksa St.",
-		"ogAlt": "Reforma beauty salon in Volkovysk"
-	},
-	"nav": {
-		"about": "About",
-		"services": "Services",
-		"team": "Team",
-		"works": "Work",
-		"reviews": "Reviews",
-		"contacts": "Contact"
-	},
-	"common": {
-		"book": "Book now",
-		"bookOnline": "Online booking",
-		"call": "Call us",
-		"phone": "+375 29 265-55-58",
-		"address": "3 Karla Marksa St., Volkovysk",
-		"hoursShort": "Mon–Fri 10:00–19:00 · Sat 10:00–15:00",
-		"currency": "BYN",
-		"from": "from",
-		"free": "Free",
-		"rating": "5.0",
-		"ratingsCount": "179 ratings",
-		"reviewsCount": "81 reviews",
-		"servicesCount": "61 services",
-		"specialistsCount": "6 specialists",
-		"closed": "Closed",
-		"toTop": "Back to top",
-		"days": {
-			"mon": "Mon",
-			"tue": "Tue",
-			"wed": "Wed",
-			"thu": "Thu",
-			"fri": "Fri",
-			"sat": "Sat",
-			"sun": "Sun"
-		},
-		"minUnit": "min",
-		"hourUnit": "h"
-	},
-	"hero": {
-		"label": "Beauty salon · Volkovysk",
-		"titleLine1": "Style that",
-		"titleLine2": "feels like you",
-		"lead": "Haircuts, colouring, manicure and massage at a salon that looks after you from the very first minute.",
-		"cta": "Book online",
-		"secondary": "Explore services",
-		"script": "reforma",
-		"scroll": "Scroll down",
-		"ratingNote": "179 ratings on DIKIDI",
-		"imageAlt": "Reforma guest with retro waves and light blonde hair"
-	},
-	"ticker": {
-		"items": [
-			"Hair",
-			"Colouring",
-			"Manicure",
-			"Massage",
-			"ENDOSPHERES",
-			"Care"
-		]
-	},
-	"about": {
-		"label": "About the salon",
-		"title": "More than a beauty salon",
-		"lead": "Reforma is a creative laboratory where one-of-a-kind looks are created and every detail is considered with precision.",
-		"body": "We bring together the expertise of our specialists and a genuine love for what we do to set a new standard in care and service. Instead of standard treatments, we offer personalised beauty rituals that reveal your natural individuality.",
-		"quote": "Our goal is not simply an outward transformation, but your inner inspiration — a sense of harmony and confidence.",
-		"points": [
-			"Personal beauty rituals",
-			"Specialists rated 5.0",
-			"Online booking in a couple of clicks"
-		],
-		"imagePrimaryAlt": "Warm blonde with soft waves",
-		"imageSecondaryAlt": "Highlights on long hair",
-		"stats": {
-			"rating": "Rating",
-			"ratings": "ratings",
-			"services": "services",
-			"specialists": "specialists"
-		}
-	},
-	"services": {
-		"label": "Services and prices",
-		"title": "Everyday care",
-		"lead": "61 services across five categories — from a precise haircut to device-assisted massage.",
-		"script": "our services",
-		"note": "Prices are in Belarusian rubles and are current as of November 2026.",
-		"bookLabel": "Book",
-		"priceNote": "The final price will be confirmed by your specialist at the consultation.",
-		"tabsLabel": "Service categories",
-		"allServices": "All services and prices",
-		"duration": "Duration"
-	},
-	"specialists": {
-		"label": "The team",
-		"title": "Masters of their craft",
-		"lead": "Six specialists, each with their own speciality and signature.",
-		"bookLabel": "Book with a specialist",
-		"rating": "rating",
-		"reviews": "reviews",
-		"noReviews": "No reviews yet",
-		"specialtiesLabel": "Specialities",
-		"note": "Ratings and reviews are based on DIKIDI data.",
-		"reviewsCount": "{count, plural, one {# review} other {# reviews}}"
-	},
-	"gallery": {
-		"label": "Portfolio",
-		"title": "Work by our specialists",
-		"lead": "Real looks from our guests: haircuts, colouring and manicure.",
-		"filters": {
-			"all": "All",
-			"hair": "Hair",
-			"color": "Colour",
-			"nails": "Nails",
-			"barber": "Barber",
-			"kids": "Kids"
-		},
-		"open": "View photo",
-		"close": "Close gallery",
-		"prev": "Previous photo",
-		"next": "Next photo",
-		"counter": "{current} / {total}",
-		"note": "Work photos are published with our guests' consent."
-	},
-	"reviews": {
-		"label": "Reviews",
-		"title": "What our guests say",
-		"lead": "An average rating of 5.0 from 179 ratings and 81 reviews on DIKIDI.",
-		"rating": "5.0",
-		"basedOn": "179 ratings · 81 reviews",
-		"sourceDikidi": "DIKIDI",
-		"sourceGoogle": "Google",
-		"more": "All reviews on DIKIDI",
-		"serviceLabel": "Service"
-	},
-	"contact": {
-		"label": "Contact",
-		"title": "See you in Volkovysk",
-		"lead": "Book online or give us a call — we'll help you choose a service and a time that suits you.",
-		"addressLabel": "Address",
-		"hoursLabel": "Opening hours",
-		"phoneLabel": "Phone",
-		"bookingLabel": "Online booking",
-		"bookingText": "The current schedule and available time slots are on DIKIDI.",
-		"map": "Open on the map",
-		"instagramLabel": "Instagram",
-		"cta": "Book online"
-	},
-	"footer": {
-		"tagline": "A place where beauty becomes a ritual.",
-		"nav": "Navigation",
-		"services": "Services",
-		"contacts": "Contact",
-		"social": "Follow us",
-		"rights": "© {year} Reforma. All rights reserved.",
-		"credits": "Website of Reforma beauty salon in Volkovysk.",
-		"toTop": "Back to top"
-	},
-	"a11y": {
-		"skip": "Skip to content",
-		"openMenu": "Open menu",
-		"closeMenu": "Close menu",
-		"language": "Site language",
-		"currentLanguage": "Current language",
-		"toHome": "Reforma — go to homepage",
-		"external": "Opens on another site",
-		"scrollDown": "Scroll down",
-		"galleryFilter": "Filter the gallery",
-		"close": "Close",
-		"nextSlide": "Next slide",
-		"previousSlide": "Previous slide"
-	},
-	"notFound": {
-		"title": "Page not found",
-		"text": "It looks like this page has moved. Head back to the homepage and keep getting to know Reforma.",
-		"home": "Back to homepage"
-	}
+  "meta": {
+    "title": "Reforma — beauty salon in Volkovysk",
+    "description": "Haircuts, colouring, manicure and massage at Reforma beauty salon in Volkovysk. Rated 5.0 on DIKIDI, online booking, 3 Karla Marksa St.",
+    "ogAlt": "Reforma beauty salon in Volkovysk"
+  },
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "team": "Team",
+    "works": "Work",
+    "reviews": "Reviews",
+    "contacts": "Contact"
+  },
+  "common": {
+    "book": "Book now",
+    "bookOnline": "Online booking",
+    "call": "Call us",
+    "phone": "+375 29 265-55-58",
+    "address": "3 Karla Marksa St., Volkovysk",
+    "hoursShort": "Mon–Fri 10:00–19:00 · Sat 10:00–15:00",
+    "currency": "BYN",
+    "from": "from",
+    "free": "Free",
+    "rating": "5.0",
+    "ratingsCount": "179 ratings",
+    "reviewsCount": "81 reviews",
+    "servicesCount": "61 services",
+    "specialistsCount": "6 specialists",
+    "closed": "Closed",
+    "toTop": "Back to top",
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "minUnit": "min",
+    "hourUnit": "h"
+  },
+  "hero": {
+    "label": "Beauty salon · Volkovysk",
+    "titleLine1": "Style that",
+    "titleLine2": "feels like you",
+    "lead": "Haircuts, colouring, manicure and massage at a salon that looks after you from the very first minute.",
+    "cta": "Book online",
+    "secondary": "Explore services",
+    "script": "reforma",
+    "scroll": "Scroll down",
+    "ratingNote": "179 ratings on DIKIDI",
+    "imageAlt": "Reforma guest with retro waves and light blonde hair"
+  },
+  "ticker": {
+    "items": ["Hair", "Colouring", "Manicure", "Massage", "ENDOSPHERES", "Care"]
+  },
+  "about": {
+    "label": "About the salon",
+    "title": "More than a beauty salon",
+    "lead": "Reforma is a creative laboratory where one-of-a-kind looks are created and every detail is considered with precision.",
+    "body": "We bring together the expertise of our specialists and a genuine love for what we do to set a new standard in care and service. Instead of standard treatments, we offer personalised beauty rituals that reveal your natural individuality.",
+    "quote": "Our goal is not simply an outward transformation, but your inner inspiration — a sense of harmony and confidence.",
+    "points": [
+      "Personal beauty rituals",
+      "Specialists rated 5.0",
+      "Online booking in a couple of clicks"
+    ],
+    "imagePrimaryAlt": "Warm blonde with soft waves",
+    "imageSecondaryAlt": "Highlights on long hair",
+    "stats": {
+      "rating": "Rating",
+      "ratings": "ratings",
+      "services": "services",
+      "specialists": "specialists"
+    }
+  },
+  "services": {
+    "label": "Services and prices",
+    "title": "Everyday care",
+    "lead": "61 services across five categories — from a precise haircut to device-assisted massage.",
+    "script": "our services",
+    "note": "Prices are in Belarusian rubles and are current as of November 2026.",
+    "bookLabel": "Book",
+    "priceNote": "The final price will be confirmed by your specialist at the consultation.",
+    "tabsLabel": "Service categories",
+    "allServices": "All services and prices",
+    "duration": "Duration"
+  },
+  "specialists": {
+    "label": "The team",
+    "title": "Masters of their craft",
+    "lead": "Six specialists, each with their own speciality and signature.",
+    "bookLabel": "Book with a specialist",
+    "rating": "rating",
+    "reviews": "reviews",
+    "noReviews": "No reviews yet",
+    "specialtiesLabel": "Specialities",
+    "note": "Ratings and reviews are based on DIKIDI data.",
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}}"
+  },
+  "gallery": {
+    "label": "Portfolio",
+    "title": "Work by our specialists",
+    "lead": "Real looks from our guests: haircuts, colouring and manicure.",
+    "filters": {
+      "all": "All",
+      "hair": "Hair",
+      "color": "Colour",
+      "nails": "Nails",
+      "barber": "Barber",
+      "kids": "Kids"
+    },
+    "open": "View photo",
+    "close": "Close gallery",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "counter": "{current} / {total}",
+    "note": "Work photos are published with our guests' consent."
+  },
+  "reviews": {
+    "label": "Reviews",
+    "title": "What our guests say",
+    "lead": "An average rating of 5.0 from 179 ratings and 81 reviews on DIKIDI.",
+    "rating": "5.0",
+    "basedOn": "179 ratings · 81 reviews",
+    "sourceDikidi": "DIKIDI",
+    "sourceGoogle": "Google",
+    "more": "All reviews on DIKIDI",
+    "serviceLabel": "Service"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "See you in Volkovysk",
+    "lead": "Book online or give us a call — we'll help you choose a service and a time that suits you.",
+    "addressLabel": "Address",
+    "hoursLabel": "Opening hours",
+    "phoneLabel": "Phone",
+    "bookingLabel": "Online booking",
+    "bookingText": "The current schedule and available time slots are on DIKIDI.",
+    "map": "Open on the map",
+    "instagramLabel": "Instagram",
+    "cta": "Book online"
+  },
+  "footer": {
+    "tagline": "A place where beauty becomes a ritual.",
+    "nav": "Navigation",
+    "services": "Services",
+    "contacts": "Contact",
+    "social": "Follow us",
+    "rights": "© {year} Reforma. All rights reserved.",
+    "credits": "Website of Reforma beauty salon in Volkovysk.",
+    "toTop": "Back to top"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Site language",
+    "currentLanguage": "Current language",
+    "toHome": "Reforma — go to homepage",
+    "external": "Opens on another site",
+    "scrollDown": "Scroll down",
+    "galleryFilter": "Filter the gallery",
+    "close": "Close",
+    "nextSlide": "Next slide",
+    "previousSlide": "Previous slide"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It looks like this page has moved. Head back to the homepage and keep getting to know Reforma.",
+    "home": "Back to homepage"
+  }
 }

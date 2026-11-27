@@ -21,37 +21,37 @@ pixel widths for content containers and no JavaScript layout measurement.
 
 ### Fluid tokens
 
-| Token                 | Value                                  | Role                          |
-| --------------------- | -------------------------------------- | ----------------------------- |
-| `--container`         | `84rem` (1344 px)                      | content max width             |
-| `--container-narrow`  | `58rem` (928 px)                       | long-form measure             |
-| `--gutter`            | `clamp(1.15rem, 4vw, 3.5rem)`          | horizontal page padding       |
-| `--section-y`         | `clamp(4.5rem, 9vw, 8.5rem)`           | vertical section rhythm       |
-| `--header-h`          | `4.75rem`                              | fixed header height           |
-| `--header-offset`     | `clamp(0.6rem, 1.6vw, 1.1rem)`         | inset of the floating header  |
-| `--fs-hero`           | `clamp(2.9rem, 8vw, 6.9rem)`           | hero `h1`                     |
-| `--fs-display`        | `clamp(2.3rem, 5.2vw, 4.5rem)`         | section titles                |
-| `--fs-h2`             | `clamp(1.85rem, 3.4vw, 3rem)`          | secondary headings            |
-| `--fs-h3`             | `clamp(1.2rem, 1.7vw, 1.55rem)`        | card titles                   |
-| `--fs-lead`           | `clamp(1.02rem, 1.3vw, 1.22rem)`       | leads/intros                  |
-| `--fs-body`           | `clamp(0.98rem, 1.05vw, 1.06rem)`      | body copy                     |
-| `--fs-small`          | `clamp(0.83rem, 0.9vw, 0.9rem)`        | secondary text                |
-| `--fs-label`          | `clamp(0.66rem, 0.72vw, 0.74rem)`      | uppercase tracking labels     |
-| `--section-y`         | see above                              | section padding block         |
+| Token                | Value                             | Role                         |
+| -------------------- | --------------------------------- | ---------------------------- |
+| `--container`        | `84rem` (1344 px)                 | content max width            |
+| `--container-narrow` | `58rem` (928 px)                  | long-form measure            |
+| `--gutter`           | `clamp(1.15rem, 4vw, 3.5rem)`     | horizontal page padding      |
+| `--section-y`        | `clamp(4.5rem, 9vw, 8.5rem)`      | vertical section rhythm      |
+| `--header-h`         | `4.75rem`                         | fixed header height          |
+| `--header-offset`    | `clamp(0.6rem, 1.6vw, 1.1rem)`    | inset of the floating header |
+| `--fs-hero`          | `clamp(2.9rem, 8vw, 6.9rem)`      | hero `h1`                    |
+| `--fs-display`       | `clamp(2.3rem, 5.2vw, 4.5rem)`    | section titles               |
+| `--fs-h2`            | `clamp(1.85rem, 3.4vw, 3rem)`     | secondary headings           |
+| `--fs-h3`            | `clamp(1.2rem, 1.7vw, 1.55rem)`   | card titles                  |
+| `--fs-lead`          | `clamp(1.02rem, 1.3vw, 1.22rem)`  | leads/intros                 |
+| `--fs-body`          | `clamp(0.98rem, 1.05vw, 1.06rem)` | body copy                    |
+| `--fs-small`         | `clamp(0.83rem, 0.9vw, 0.9rem)`   | secondary text               |
+| `--fs-label`         | `clamp(0.66rem, 0.72vw, 0.74rem)` | uppercase tracking labels    |
+| `--section-y`        | see above                         | section padding block        |
 
 Radii (`--radius-xs` 0.5rem → `--radius-lg` 2rem, `--radius-pill` 999px) and
 shadows are shared too; sections do not invent their own.
 
 ### Layout matrix
 
-| Viewport          | Expected composition                                                                 |
-| ----------------- | ------------------------------------------------------------------------------------ |
-| 360–389 px        | single column everywhere; stacked hero (type first, portrait after the lead); header shows logo + locale + menu trigger; horizontal tab strip for services; 1-column grids |
-| 390–767 px        | single column with more generous gutters; masonry gallery gains a 2-column rhythm where the aspect ratios allow it; footer stacks into short columns |
-| 768–1023 px       | two-column editorial blocks start (About text/imagery, Contact info/booking card); master cards and gallery expand; navigation can appear in the header bar |
-| 1024–1279 px      | full desktop header with centred navigation and CTA; 3-column card grids; gallery spans; wider hero composition |
-| 1280–1919 px      | content settles into the 84rem container; section rhythm reaches its max padding |
-| 1920 px+          | container stays capped at 84rem, centred, extra space becomes breathing room  |
+| Viewport     | Expected composition                                                                                                                                                       |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 360–389 px   | single column everywhere; stacked hero (type first, portrait after the lead); header shows logo + locale + menu trigger; horizontal tab strip for services; 1-column grids |
+| 390–767 px   | single column with more generous gutters; masonry gallery gains a 2-column rhythm where the aspect ratios allow it; footer stacks into short columns                       |
+| 768–1023 px  | two-column editorial blocks start (About text/imagery, Contact info/booking card); master cards and gallery expand; navigation can appear in the header bar                |
+| 1024–1279 px | full desktop header with centred navigation and CTA; 3-column card grids; gallery spans; wider hero composition                                                            |
+| 1280–1919 px | content settles into the 84rem container; section rhythm reaches its max padding                                                                                           |
+| 1920 px+     | container stays capped at 84rem, centred, extra space becomes breathing room                                                                                               |
 
 The exact per-section breakpoints live in each `Component.module.css`; the list
 above is the intent the QA matrix checks at 360, 390, 768, 1024, 1280, 1440 and

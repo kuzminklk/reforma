@@ -55,11 +55,7 @@ export function LocaleSwitcher({light = false, className}: LocaleSwitcherProps) 
 	return (
 		<div
 			ref={rootRef}
-			className={[
-				'locale-switcher',
-				light ? 'locale-switcher--light' : '',
-				className,
-			]
+			className={['locale-switcher', light ? 'locale-switcher--light' : '', className]
 				.filter(Boolean)
 				.join(' ')}
 		>
@@ -93,7 +89,9 @@ export function LocaleSwitcher({light = false, className}: LocaleSwitcherProps) 
 								onClick={() => selectLocale(item)}
 							>
 								<span>{localeNames[item].native}</span>
-								<span className="locale-switcher__short">{localeNames[item].short}</span>
+								<span className="locale-switcher__short">
+									{localeNames[item].short}
+								</span>
 							</button>
 						</li>
 					))}

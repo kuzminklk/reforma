@@ -1,8 +1,8 @@
-import type {LocaleCode} from '@/content/types';
+import {toLocaleCode} from '@/content/locale';
 
 /** Price formatting shared by the services and specialist sections. */
-export function formatPriceValue(price: number, locale: LocaleCode): string {
-	return new Intl.NumberFormat(locale === 'be' ? 'be' : locale).format(price);
+export function formatPriceValue(price: number, locale: string): string {
+	return new Intl.NumberFormat(toLocaleCode(locale)).format(price);
 }
 
 /**
@@ -24,9 +24,9 @@ export function formatDuration(
 }
 
 /** Locale-aware date formatting for client review dates. */
-export function formatReviewDate(isoDate: string, locale: LocaleCode): string {
+export function formatReviewDate(isoDate: string, locale: string): string {
 	const date = new Date(`${isoDate}T12:00:00Z`);
-	return new Intl.DateTimeFormat(locale === 'be' ? 'be' : locale, {
+	return new Intl.DateTimeFormat(toLocaleCode(locale), {
 		month: 'long',
 		year: 'numeric',
 		timeZone: 'Europe/Minsk',

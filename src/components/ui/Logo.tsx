@@ -14,9 +14,7 @@ interface LogoProps {
  */
 export function Logo({light = false, compact = false, className}: LogoProps) {
 	return (
-		<span
-			className={['logo', light ? 'logo--light' : '', className].filter(Boolean).join(' ')}
-		>
+		<span className={['logo', light ? 'logo--light' : '', className].filter(Boolean).join(' ')}>
 			<span className="logo__word">Reforma</span>
 			{compact ? null : <span className="logo__tagline">beauty salon</span>}
 		</span>

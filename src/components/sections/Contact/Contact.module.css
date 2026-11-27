@@ -1,0 +1,249 @@
+/* Contact — the dark closing block with booking card, hours and channels. */
+
+.top {
+	display: grid;
+	gap: clamp(2rem, 5vw, 3.5rem);
+}
+
+@media (min-width: 900px) {
+	.top {
+		grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 23rem);
+		align-items: start;
+	}
+}
+
+.intro {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: clamp(0.9rem, 1.6vw, 1.25rem);
+	min-width: 0;
+}
+
+.title {
+	max-width: 22ch;
+	font-size: clamp(2.4rem, 5.4vw, 4.6rem);
+	font-weight: 500;
+	line-height: 0.96;
+	letter-spacing: -0.035em;
+}
+
+.lead {
+	max-width: 36rem;
+	font-size: var(--fs-lead);
+	line-height: 1.6;
+	color: var(--text-muted);
+}
+
+.ctaRow {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.7rem;
+	margin-top: 0.4rem;
+}
+
+.script {
+	display: block;
+	margin-top: clamp(1.25rem, 3vw, 2.25rem);
+	font-size: clamp(2.8rem, 6.5vw, 5rem);
+	transform: rotate(-6deg);
+	transform-origin: left center;
+	user-select: none;
+	pointer-events: none;
+}
+
+/* Booking card ------------------------------------------------------------ */
+
+.bookingCard {
+	display: grid;
+	gap: 0.9rem;
+	justify-items: start;
+	overflow: hidden;
+	padding: clamp(1.4rem, 2.8vw, 2rem);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-lg);
+	background: var(--surface);
+	box-shadow: var(--shadow-soft);
+}
+
+.bookingLabel {
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.16em;
+	text-transform: uppercase;
+	color: var(--accent);
+}
+
+.bookingText {
+	font-size: var(--fs-small);
+	line-height: 1.6;
+	color: var(--text-muted);
+}
+
+.bookingButton {
+	width: 100%;
+	margin-top: 0.25rem;
+}
+
+.bookingHours {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	font-size: var(--fs-label);
+	letter-spacing: 0.04em;
+	color: var(--text-muted);
+}
+
+.bookingHours svg {
+	flex: none;
+}
+
+/* Contact facts ----------------------------------------------------------- */
+
+.facts {
+	display: grid;
+	gap: clamp(1rem, 1.6vw, 1.35rem);
+	margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+@media (min-width: 820px) {
+	.facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.hoursCard {
+		grid-column: 1 / -1;
+	}
+}
+
+.fact {
+	display: grid;
+	gap: 0.85rem;
+	align-content: start;
+	padding: clamp(1.25rem, 2.4vw, 1.75rem);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-card);
+	background: var(--bg-alt);
+}
+
+.factHead {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	color: var(--accent);
+}
+
+.factLabel {
+	font-size: var(--fs-label);
+	font-weight: 600;
+	line-height: 1.4;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.factValue {
+	font-family: var(--font-display);
+	font-size: clamp(1rem, 1.3vw, 1.15rem);
+	font-weight: 500;
+	line-height: 1.45;
+	letter-spacing: -0.01em;
+	color: var(--text);
+}
+
+.factLink {
+	margin-top: 0.1rem;
+	color: var(--text-muted);
+}
+
+.factLink:hover {
+	color: var(--accent);
+}
+
+.phone {
+	font-family: var(--font-display);
+	font-size: clamp(1.15rem, 1.7vw, 1.4rem);
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: var(--text);
+	transition: color var(--dur-fast) var(--ease-out);
+}
+
+.phone:hover {
+	color: var(--accent);
+}
+
+.factDivider {
+	height: 1px;
+	border: 0;
+	background: var(--border);
+}
+
+.socialLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: var(--fs-small);
+	font-weight: 500;
+	color: var(--text);
+	transition: color var(--dur-fast) var(--ease-out);
+}
+
+.socialLink:hover {
+	color: var(--accent);
+}
+
+.socialLink svg {
+	flex: none;
+	color: var(--accent);
+}
+
+/* Week schedule ----------------------------------------------------------- */
+
+.week {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.35rem clamp(1rem, 2.5vw, 1.75rem);
+}
+
+@media (min-width: 620px) {
+	.week {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 1000px) {
+	.week {
+		grid-template-columns: repeat(7, minmax(0, 1fr));
+	}
+}
+
+.day {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	padding-top: 0.6rem;
+	border-top: 1px solid var(--border);
+}
+
+.dayName {
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+}
+
+.dayTime {
+	font-family: var(--font-display);
+	font-size: var(--fs-small);
+	font-weight: 500;
+	font-variant-numeric: tabular-nums;
+	color: var(--text);
+}
+
+.dayTime[data-closed='true'] {
+	font-family: var(--font-body);
+	color: var(--text-muted);
+}

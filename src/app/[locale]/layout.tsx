@@ -72,7 +72,9 @@ export async function generateMetadata({
 			description,
 			url: `/${locale}`,
 			locale: ogLocales[locale],
-			alternateLocale: routing.locales.filter((item) => item !== locale).map((item) => ogLocales[item]),
+			alternateLocale: routing.locales
+				.filter((item) => item !== locale)
+				.map((item) => ogLocales[item]),
 			images: [
 				{
 					url: site.ogImage,
@@ -106,16 +108,8 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 	const jsonLd = buildSalonJsonLd(locale);
 
 	return (
-		<html
-			lang={locale}
-			className={`${manrope.variable} ${caveat.variable}`}
-		>
+		<html lang={locale} className={`${manrope.variable} ${caveat.variable}`}>
 			<body>
-				<script
-					dangerouslySetInnerHTML={{
-						__html: "document.documentElement.classList.add('js');",
-					}}
-				/>
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<a className="skip-link" href="#main">
 						{t('skip')}

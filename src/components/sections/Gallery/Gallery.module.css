@@ -1,0 +1,12 @@
+/* Gallery — section shell around the filterable portfolio grid. */
+
+.gridReveal {
+	margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.note {
+	max-width: 48rem;
+	margin-top: clamp(1.5rem, 3vw, 2.25rem);
+	font-size: var(--fs-small);
+	color: var(--text-muted);
+}

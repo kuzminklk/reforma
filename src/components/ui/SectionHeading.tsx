@@ -30,7 +30,11 @@ export function SectionHeading({
 				.filter(Boolean)
 				.join(' ')}
 		>
-			<p className={['label', 'section-label', light ? 'label--light' : ''].filter(Boolean).join(' ')}>
+			<p
+				className={['label', 'section-label', light ? 'label--light' : '']
+					.filter(Boolean)
+					.join(' ')}
+			>
 				{label}
 			</p>
 			<h2 className="section-heading__title" id={id}>

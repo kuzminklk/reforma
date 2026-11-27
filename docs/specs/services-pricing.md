@@ -20,12 +20,12 @@ rows at once.
 
 ```ts
 interface ServiceSeed {
-  id: string;            // stable id, e.g. "hair-01"
+  id: string; // stable id, e.g. "hair-01"
   category: ServiceCategoryId; // hair | coloring | nails | massage | endospheres
-  name: string;          // Russian source name
-  price: number;         // whole BYN, 0 for free services
-  priceFrom: boolean;    // shows the "from" prefix
-  free: boolean;         // renders «Бесплатно» / "Free" instead of a price
+  name: string; // Russian source name
+  price: number; // whole BYN, 0 for free services
+  priceFrom: boolean; // shows the "from" prefix
+  free: boolean; // renders «Бесплатно» / "Free" instead of a price
   durationMin: number | null; // reserved slot in minutes
 }
 ```
@@ -42,14 +42,14 @@ non-negative prices, positive durations and complete localization.
 November 2026 snapshot (many rows are "from" prices — the master confirms the
 final amount after a consultation):
 
-| Category id   | Messages key     | Services | Price range, BYN | Duration range, min |
-| ------------- | ---------------- | -------: | ---------------- | ------------------: |
-| `hair`        | `services` tab   |       12 | 20–70            | 15–90               |
-| `coloring`    | `services` tab   |       15 | 0 (free consult)–380 | 30–480          |
-| `nails`       | `services` tab   |        7 | 5–60             | 20–180              |
-| `massage`     | `services` tab   |       19 | 25–80            | 20–60               |
-| `endospheres` | `services` tab   |        8 | 40–100           | 35–100              |
-| **Total**     |                  |  **61**  |                  |                     |
+| Category id   | Messages key   | Services | Price range, BYN     | Duration range, min |
+| ------------- | -------------- | -------: | -------------------- | ------------------: |
+| `hair`        | `services` tab |       12 | 20–70                |               15–90 |
+| `coloring`    | `services` tab |       15 | 0 (free consult)–380 |              30–480 |
+| `nails`       | `services` tab |        7 | 5–60                 |              20–180 |
+| `massage`     | `services` tab |       19 | 25–80                |               20–60 |
+| `endospheres` | `services` tab |        8 | 40–100               |              35–100 |
+| **Total**     |                |   **61** |                      |                     |
 
 Rows worth knowing about:
 
@@ -92,14 +92,14 @@ Rows worth knowing about:
 
 ## Content
 
-| namespace                      | What it holds                                                |
-| ------------------------------ | ------------------------------------------------------------ |
-| `services.*`                   | label, title, lead, script accent, notes, CTA labels          |
-| `common.from`, `common.free`, `common.currency`, `common.minUnit`, `common.hourUnit` | price/duration formatting words |
-| `common.servicesCount`         | «61 услуга» proof point used by the About stats               |
-| `services.tabsLabel`           | accessible name for the tabs group                            |
-| `src/content/services.ts`      | the Russian catalogue (source)                                |
-| `src/content/locales/*.ts`     | translated service names, category titles and leads           |
+| namespace                                                                            | What it holds                                        |
+| ------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| `services.*`                                                                         | label, title, lead, script accent, notes, CTA labels |
+| `common.from`, `common.free`, `common.currency`, `common.minUnit`, `common.hourUnit` | price/duration formatting words                      |
+| `common.servicesCount`                                                               | «61 услуга» proof point used by the About stats      |
+| `services.tabsLabel`                                                                 | accessible name for the tabs group                   |
+| `src/content/services.ts`                                                            | the Russian catalogue (source)                       |
+| `src/content/locales/*.ts`                                                           | translated service names, category titles and leads  |
 
 ## Acceptance criteria
 

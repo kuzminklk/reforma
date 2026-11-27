@@ -46,7 +46,7 @@ export function getServiceCategories(locale: LocaleCode): ServiceCategoryView[] 
 export interface SpecialistView extends Omit<SpecialistSeed, 'role' | 'bio' | 'specialties'> {
 	role: string;
 	bio: string;
-	specialties: string[];
+	specialties: readonly string[];
 }
 
 export function getSpecialists(locale: LocaleCode): SpecialistView[] {

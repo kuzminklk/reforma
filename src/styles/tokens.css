@@ -1,0 +1,94 @@
+/* Design tokens — warm sand, ink and terracotta editorial palette. */
+
+:root {
+	/* Surface */
+	--sand-50: #fbf6ef;
+	--sand-100: #f6eee3;
+	--sand-200: #efe3d3;
+	--sand-300: #e4d3be;
+	--sand-400: #d3bca3;
+	--cream: #fffdf8;
+
+	/* Ink */
+	--ink-950: #161110;
+	--ink-900: #221b18;
+	--ink-800: #2f2622;
+	--ink-700: #3d322c;
+	--ink-500: #6d5c50;
+	--ink-400: #94827a;
+	--ink-300: #b9a99e;
+
+	/* Accent */
+	--accent: #b1512f;
+	--accent-deep: #8e3e22;
+	--accent-soft: #d98a66;
+	--accent-wash: #f0d9c9;
+
+	/* Semantic */
+	--bg: var(--sand-50);
+	--bg-alt: var(--sand-100);
+	--surface: var(--cream);
+	--text: var(--ink-950);
+	--text-muted: var(--ink-500);
+	--text-faint: var(--ink-400);
+	--border: rgb(22 17 16 / 12%);
+	--border-strong: rgb(22 17 16 / 22%);
+
+	/* Typography */
+	--font-display: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+	--font-body: var(--font-manrope), 'Manrope', system-ui, sans-serif;
+	--font-script: var(--font-caveat), 'Caveat', cursive;
+	--font-serif: 'Cormorant Garamond', Georgia, serif;
+
+	--fs-hero: clamp(2.9rem, 8vw, 6.9rem);
+	--fs-display: clamp(2.3rem, 5.2vw, 4.5rem);
+	--fs-h2: clamp(1.85rem, 3.4vw, 3rem);
+	--fs-h3: clamp(1.2rem, 1.7vw, 1.55rem);
+	--fs-lead: clamp(1.02rem, 1.3vw, 1.22rem);
+	--fs-body: clamp(0.98rem, 1.05vw, 1.06rem);
+	--fs-small: clamp(0.83rem, 0.9vw, 0.9rem);
+	--fs-label: clamp(0.66rem, 0.72vw, 0.74rem);
+
+	/* Layout */
+	--container: 84rem;
+	--container-narrow: 58rem;
+	--gutter: clamp(1.15rem, 4vw, 3.5rem);
+	--section-y: clamp(4.5rem, 9vw, 8.5rem);
+	--header-h: 4.75rem;
+	--header-offset: clamp(0.6rem, 1.6vw, 1.1rem);
+
+	/* Shape */
+	--radius-xs: 0.5rem;
+	--radius-sm: 0.85rem;
+	--radius-card: 1.4rem;
+	--radius-lg: 2rem;
+	--radius-pill: 999px;
+
+	/* Elevation */
+	--shadow-soft: 0 30px 70px -38px rgb(57 36 22 / 45%);
+	--shadow-card: 0 18px 44px -30px rgb(57 36 22 / 38%);
+	--shadow-header: 0 18px 40px -30px rgb(57 36 22 / 60%);
+
+	/* Motion */
+	--ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--ease-in-out: cubic-bezier(0.65, 0.05, 0.36, 1);
+	--dur-fast: 0.22s;
+	--dur: 0.42s;
+	--dur-slow: 0.9s;
+}
+
+/* Dark section scope ------------------------------------------------------ */
+
+[data-theme='dark'] {
+	--bg: var(--ink-950);
+	--bg-alt: var(--ink-900);
+	--surface: var(--ink-900);
+	--text: var(--sand-50);
+	--text-muted: var(--ink-300);
+	--text-faint: var(--ink-400);
+	--border: rgb(251 246 239 / 14%);
+	--border-strong: rgb(251 246 239 / 26%);
+	--accent: #d07a52;
+	--accent-deep: #e39a74;
+	--shadow-soft: 0 30px 70px -40px rgb(0 0 0 / 70%);
+}

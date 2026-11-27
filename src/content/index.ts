@@ -1,0 +1,103 @@
+import {services, serviceCategories} from './services';
+import type {ServiceSeed} from './services';
+import {specialists} from './specialists';
+import type {SpecialistSeed} from './specialists';
+import {reviews} from './reviews';
+import type {ReviewSeed} from './reviews';
+import {gallery} from './gallery';
+import type {GallerySeed} from './gallery';
+import {be} from './locales/be';
+import {en} from './locales/en';
+import type {LocaleContent} from './locale-content';
+import type {GalleryCategory, LocaleCode, ServiceCategoryId} from './types';
+
+const overrides: Record<LocaleCode, LocaleContent | null> = {ru: null, be, en};
+
+/* Services ---------------------------------------------------------------- */
+
+export interface ServiceView extends ServiceSeed {
+	name: string;
+}
+
+export interface ServiceCategoryView {
+	id: ServiceCategoryId;
+	title: string;
+	lead: string;
+	services: ServiceView[];
+}
+
+export function getServiceCategories(locale: LocaleCode): ServiceCategoryView[] {
+	const content = overrides[locale];
+	return serviceCategories.map((category) => ({
+		id: category.id,
+		title: content?.categories[category.id].title ?? category.title,
+		lead: content?.categories[category.id].lead ?? category.lead,
+		services: services
+			.filter((service) => service.category === category.id)
+			.map((service) => ({
+				...service,
+				name: content?.services[service.id] ?? service.name,
+			})),
+	}));
+}
+
+/* Specialists ------------------------------------------------------------- */
+
+export interface SpecialistView extends Omit<SpecialistSeed, 'role' | 'bio' | 'specialties'> {
+	role: string;
+	bio: string;
+	specialties: string[];
+}
+
+export function getSpecialists(locale: LocaleCode): SpecialistView[] {
+	const content = overrides[locale];
+	return specialists.map((specialist) => {
+		const override = content?.specialists[specialist.id];
+		return {
+			...specialist,
+			name: override?.name ?? specialist.name,
+			role: override?.role ?? specialist.role,
+			bio: override?.bio ?? specialist.bio,
+			specialties: override?.specialties ?? specialist.specialties,
+		};
+	});
+}
+
+/* Reviews ----------------------------------------------------------------- */
+
+export interface ReviewView extends Omit<ReviewSeed, 'text' | 'service'> {
+	text: string;
+	service: string;
+}
+
+export function getReviews(locale: LocaleCode): ReviewView[] {
+	const content = overrides[locale];
+	return reviews.map((review) => {
+		const override = content?.reviews[review.id];
+		return {
+			...review,
+			text: override?.text ?? review.text,
+			service: override?.service ?? review.service,
+		};
+	});
+}
+
+/* Gallery ----------------------------------------------------------------- */
+
+export interface GalleryView extends Omit<GallerySeed, 'alt' | 'caption' | 'category'> {
+	alt: string;
+	caption: string;
+	category: GalleryCategory;
+}
+
+export function getGallery(locale: LocaleCode): GalleryView[] {
+	const content = overrides[locale];
+	return gallery.map((item) => {
+		const override = content?.gallery[item.id];
+		return {
+			...item,
+			alt: override?.alt ?? item.alt,
+			caption: override?.caption ?? item.caption,
+		};
+	});
+}

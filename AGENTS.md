@@ -132,6 +132,15 @@ open in a new tab with `rel="noopener noreferrer"`. No cookies are set (the
 locale is in the URL only); no personal data is collected or stored. Never add
 forms that post to a server without a privacy review and an ADR.
 
+**Routing and 404.** There is exactly one content route, `/{locale}` (ADR 0003).
+Unknown paths inside a locale fall through
+`src/app/[locale]/[...rest]/page.tsx` to the localized `not-found` page; keep it
+that way instead of adding catch-all content. `/` is redirected to a locale by
+the next-intl middleware in `src/proxy.ts`.
+
+**Licence.** Code is MIT (`LICENSE`); site copy and photography belong to the
+salon and may not be reused. Keep the MIT copyright line when copying code.
+
 **Git.** Small, descriptive English commits. Do not commit `.next*`,
 `node_modules`, `.pnpm-store`, `.env*`, local screenshots or generated test
 output. The repository is a submodule of `kuzminklk/artificial-intelligence` at
@@ -146,6 +155,7 @@ output. The repository is a submodule of `kuzminklk/artificial-intelligence` at
   consequences, alternatives).
 - `docs/design` — design brief, visual language and typography.
 - `docs/content` — content provenance, capture date and open client questions.
+- `docs/ops` — Vercel project, deployment runbook, rollback and troubleshooting.
 - `docs/qa` — verification reports and screenshots.
 
 Update the relevant spec and add an ADR when changing behaviour, content policy,

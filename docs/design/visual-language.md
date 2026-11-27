@@ -223,6 +223,10 @@ Don't:
 
 ## Known limitations
 
+- `--text-faint` / `--ink-400` measures 3.41:1 on `--sand-50` and 3.6:1 on the
+  cream card surface — below WCAG AA for normal text. It must not be used for
+  readable text; a previous use in the About stats card failed AA (defect D2)
+  and was fixed after QA with `--text-muted` (6.27:1 on cream).
 - The reference uses a romantic display serif; the implementation substitutes
   Manrope with handwritten accents to keep the site unisex and legible.
 - The palette has no "disabled" grey by design; disabled/inactive states must be

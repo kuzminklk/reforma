@@ -21,6 +21,8 @@ oversized Manrope headlines, handwritten Caveat accents and Cormorant Garamond
 italic quotes. Master cards are deliberately typographic because no verified
 portrait photography of individual specialists exists.
 
+![Reforma home page](docs/qa/screenshots/desktop-hero.jpg)
+
 ### Technologies
 
 Development: Visual Studio Code, DeepSeek Harness and an Agent Team  
@@ -43,6 +45,7 @@ runtime dependencies)
 - [docs/decisions](docs/decisions) — architecture decision records
 - [docs/design](docs/design) — visual language, typography and the design brief
 - [docs/content](docs/content) — content provenance and open client questions
+- [docs/ops](docs/ops) — Vercel deployment runbook
 - [docs/qa](docs/qa) — verification reports and production screenshots
 
 ## State
@@ -66,6 +69,13 @@ Belarusian and English translators, documents and QA).
 6. Prepared the static build for Vercel — per-locale prerendering, canonical and
    `hreflang` alternates, JSON-LD, sitemap, robots, manifest and security
    headers
+7. Verified the production build with headless Chrome: three locales, metadata,
+   responsive layout, keyboard interactions, console/network health and real
+   screenshots ([docs/qa/2026-11-28-launch.md](docs/qa/2026-11-28-launch.md))
+8. Published to Vercel and verified production — project `reforma-salon`,
+   initial deployment `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V` (commit `f0d7854`),
+   canonical-pin rebuild `50d08be` and the final QA-fix build `8a3ab85`; live at
+   <https://reforma-salon.vercel.app>
 
 ### Pages
 
@@ -78,7 +88,7 @@ Belarusian and English translators, documents and QA).
 | `/sitemap.xml`          | Three localized home URLs with `hreflang` alternates                                                                    |
 | `/manifest.webmanifest` | Web app manifest (name, theme colour, icons)                                                                            |
 | `/icon.svg`             | Favicon / app icon                                                                                                      |
-| `/og/reforma-og.jpg`    | Open Graph share image (see [docs/qa](docs/qa) for verification status)                                                 |
+| `/og/reforma-og.jpg`    | Open Graph share image (1200×630)                                                                                       |
 
 Sections carry stable anchor ids from `src/lib/site.ts`: `#hero`, `#about`,
 `#services`, `#team`, `#works`, `#reviews`, `#contacts`. There is no secondary
@@ -94,11 +104,12 @@ route structure — this is intentionally a single-page site (ADR 0003).
   retrievable from this environment (login wall)
 - Add real master portraits if the salon supplies them, and replace the
   typographic cards only after that
-- Complete the first production deployment on Vercel and record the live URL
-  and deployment id (the project is created and linked; see
-  [docs/ops/vercel-deployment.md](docs/ops/vercel-deployment.md))
-- Add a custom domain when the salon has one
-- Consider Lighthouse/axe checks in CI and a visual-regression pass
+- Add a custom domain when the salon has one (canonical URLs follow
+  `NEXT_PUBLIC_SITE_URL` on the next build)
+- Run axe-core/Lighthouse and add visual-regression checks to CI; the pre-launch
+  QA findings D1–D4 were fixed and re-verified (D5/D6 are documented accepted
+  limitations) — see
+  [docs/qa/2026-11-28-launch.md](docs/qa/2026-11-28-launch.md)
 
 ## Usage
 
@@ -155,12 +166,17 @@ pnpm format:check # prettier --check .
 
 ### Visit
 
-Production is intended to run on Vercel. The canonical site URL is resolved at
-build time in this order: `NEXT_PUBLIC_SITE_URL`, then
-`VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`, then the fallback
-`https://reforma.vercel.app`. No environment variables are required for a
-successful build; they only change the absolute URLs used for canonical,
-`hreflang`, Open Graph and JSON-LD. See [Deployment](#deployment).
+Production: **<https://reforma-salon.vercel.app>** (Vercel project
+`reforma-salon`, team `kuzminklk-projects`; `/` redirects to a locale).
+
+The canonical base URL is pinned in the Vercel project with
+`NEXT_PUBLIC_SITE_URL=https://reforma-salon.vercel.app` (production and
+preview), so canonical, `hreflang`, Open Graph, JSON-LD, sitemap and robots URLs
+are stable across deployments. Locally the code resolves
+`NEXT_PUBLIC_SITE_URL`, then `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`,
+then the fallback `https://reforma-salon.vercel.app`; those are only build-time
+defaults and no environment variable is required for a successful local build.
+See [Deployment](#deployment).
 
 ### Clone
 
@@ -181,8 +197,8 @@ public/
   icon-512.png       PWA icon (the vector mark lives at src/app/icon.svg)
   og/                Open Graph share image (1200×630)
 scripts/             i18n parity check
-src/app/[locale]/    locale layout, home page and localized 404
-src/app/             globals.css, icon.svg, manifest, robots, sitemap
+src/app/[locale]/    locale layout, home page, localized 404 and catch-all
+src/app/             globals.css, app icons, manifest, robots, sitemap
 src/components/
   layout/            SiteHeader (+ mobile menu), SiteFooter
   sections/          Hero, Ticker, About, Services, Specialists, Gallery,
@@ -195,7 +211,8 @@ src/i18n/            routing, request config, navigation helpers
 src/lib/             site constants, anchors, formatters, JSON-LD
 src/styles/          tokens, fonts, base layer, shared component primitives
 tests/               Vitest contract and formatting tests
-docs/                specs, decisions, design, content, qa
+docs/                specs, decisions, design, content, ops, qa
+LICENSE              MIT licence for the code
 ```
 
 ## Content & language policy
@@ -205,8 +222,9 @@ documentation are English. Russian is the source: `messages/ru.json` for
 interface copy and the Russian seeds in `src/content/*.ts` for domain data.
 Belarusian and English are complete adaptations — `messages/{be,en}.json` mirror
 the Russian key tree exactly, and `src/content/locales/{be,en}.ts` translate
-every service, master, review and gallery caption. `pnpm check:i18n` and the
-Vitest content contract keep the three locales in sync.
+every service, master, review, review author name and gallery caption.
+`pnpm check:i18n` and the Vitest content contract keep the three locales in
+sync.
 
 Brand handling: the wordmark is **Reforma** in all three languages (the Cyrillic
 mixed-script spelling «Reформа» appears in directory listings but is not used as
@@ -218,15 +236,26 @@ rules.
 
 ## Deployment
 
-The site is built for Vercel with a static prerender per locale
-(`generateStaticParams` over `ru`, `be`, `en`), no environment variables
-required, no server functions, no database. Recommended project settings are the
-defaults Next.js detects: build command `pnpm build`, install `pnpm install`,
-output `.next`, Node.js 24.x, production branch `main`. Set the canonical domain
-by connecting it to the Vercel project (or `NEXT_PUBLIC_SITE_URL`); canonical,
-`hreflang`, Open Graph and JSON-LD URLs follow on the next build. See
+The site is live on Vercel at **<https://reforma-salon.vercel.app>**: project
+`reforma-salon` (id `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team
+`kuzminklk-projects`), git-connected to `kuzminklk/reforma` with production
+branch `main`. The first production deployment
+`dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V` is READY (commit `f0d7854`); it was rebuilt
+from `50d08be` for the pinned canonical URL and then from `8a3ab85`, which
+carries the post-QA fixes (localized review authors, About stats contrast,
+Schema.org `ratingCount`/`reviewCount`, apple-touch-icon). Later pushes to
+`main` rebuild production. Each locale is statically prerendered
+(`generateStaticParams` over `ru`, `be`, `en`); there is no server function, no
+database and no required environment variable. Settings use the Next.js defaults
+detected by Vercel: build command `pnpm build`, install `pnpm install`, output
+`.next`, Node.js 24.x. The only environment variable is the pinned
+`NEXT_PUBLIC_SITE_URL=https://reforma-salon.vercel.app` (production + preview)
+which fixes the canonical/hreflang/Open Graph/sitemap URLs. Adding a custom
+domain later only needs the domain in the project plus an updated
+`NEXT_PUBLIC_SITE_URL`. See the operation runbook
+[docs/ops/vercel-deployment.md](docs/ops/vercel-deployment.md),
 [ADR 0007](docs/decisions/0007-vercel-deployment.md) and the QA report in
-[docs/qa](docs/qa) for verification status.
+[docs/qa](docs/qa) for the live verification.
 
 Security headers are declared in `next.config.ts`: `X-Content-Type-Options`,
 `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy`, plus immutable
@@ -244,10 +273,10 @@ Font License 1.1. Maps links point to Google Maps; reviews and booking data come
 from DIKIDI and public review aggregators. Built with DeepSeek Harness and an
 Agent Team.
 
-## Rights
+## License
 
-This repository has no open-source licence: it is a private client project. Site
-copy and photography belong to the Reforma salon; the photography is published
+The code is released under the MIT licence — see [LICENSE](LICENSE). Site copy
+and photography belong to the Reforma salon: the portfolio photos are published
 with the consent of the guests and must not be reused elsewhere without
 permission. Third-party brand names (DIKIDI, ENDOSPHERES, Instagram) remain the
 property of their owners.

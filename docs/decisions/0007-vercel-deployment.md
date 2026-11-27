@@ -21,12 +21,15 @@ Deploy on Vercel as a Next.js project built from the repository:
 - Locales are prerendered at build time by `generateStaticParams`; there is no
   API route, server action or edge function, so every page is static HTML plus
   client islands.
-- **No environment variables are required.** The canonical base URL resolves in
-  this order: `NEXT_PUBLIC_SITE_URL`, then `VERCEL_PROJECT_PRODUCTION_URL`, then
-  `VERCEL_URL`, then the fallback `https://reforma.vercel.app`
-  (`src/lib/site.ts`). Canonical URLs, `hreflang`, Open Graph URLs, sitemap,
-  robots and JSON-LD all use that base, so pointing the project at a custom
-  domain (or setting `NEXT_PUBLIC_SITE_URL`) updates them on the next build.
+- **The canonical base URL is pinned** in the Vercel project with
+  `NEXT_PUBLIC_SITE_URL=https://reforma-salon.vercel.app` (production and
+  preview). Locally the code resolves `NEXT_PUBLIC_SITE_URL`, then
+  `VERCEL_PROJECT_PRODUCTION_URL`, then `VERCEL_URL`, then the code fallback
+  `https://reforma-salon.vercel.app` (`src/lib/site.ts`); the fallback is a
+  build-time default only and is never used once the env var is set. Canonical URLs, `hreflang`,
+  Open Graph URLs, sitemap, robots and JSON-LD all use the pinned base, so
+  moving to a custom domain only requires updating the environment variable and
+  rebuilding.
 - Response headers are declared in `next.config.ts` (`X-Content-Type-Options`,
   `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`) plus
   immutable caching for `/fonts/**` and a week of caching with
@@ -44,8 +47,13 @@ Deploy on Vercel as a Next.js project built from the repository:
 - `next/image` optimisation is handled by the host (sharp-backed), so local
   `pnpm start` must also have `sharp` installed — it is a regular dependency.
 - Preview deployments make design review easy and keep production stable.
-- The canonical host follows Vercel unless configured; adding a custom domain in
-  the dashboard is enough for a correct build.
+- The canonical host is pinned deliberately (not environment-dependent).
+  Production history: initial deployment `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V`
+  (commit `f0d7854`), canonical-pin rebuild `50d08be`, and the final QA-fix
+  build `8a3ab85` (localized review authors, About stats contrast, Schema.org
+  `ratingCount`/`reviewCount`, apple-touch-icon) — all READY at
+  <https://reforma-salon.vercel.app>. Adding a custom domain later means
+  updating `NEXT_PUBLIC_SITE_URL` and deploying again.
 - No server-side logic means no server-side personalisation, analytics or
   A/B testing without revisiting this ADR.
 - The repository is a submodule of `kuzminklk/artificial-intelligence`; the

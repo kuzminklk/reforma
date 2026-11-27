@@ -47,6 +47,12 @@ snapshot of public sources, not a signed-off brand book.
 - Reviews included: 6 DIKIDI reviews with authors and ISO dates, 2 Google
   reviews (Светлана, Натка). Text is reproduced as published; only formatting
   was normalised.
+- Review **author names** are stored in the Russian seeds and, since the
+  post-QA fix, also translated in the per-locale overrides
+  (`src/content/locales/{be,en}.ts`): EN uses transliterations and BE uses
+  Belarusian forms. The earlier EN Cyrillic / BE Russian-form issue was defect
+  D1 from the QA pass and is fixed. The salon should still confirm the preferred
+  spelling/transliteration of names as part of the content sign-off.
 - The rating shown on the page is the rounded 5.0 with the counts above; it is a
   moving target on the source platform.
 

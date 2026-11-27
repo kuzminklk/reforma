@@ -26,7 +26,7 @@ function flatten(value, prefix = '', out = new Map()) {
 			out.set(path, `not a string (${typeof entry})`);
 			continue;
 		}
-		if (entry.trim() === '') out.set(path, 'empty string');
+		out.set(path, entry.trim() === '' ? 'empty string' : null);
 	}
 	return out;
 }
@@ -48,6 +48,7 @@ for (const locale of locales) {
 	if (locale === 'ru') {
 		const invalid = flatten(catalogues.ru);
 		for (const [key, reason] of invalid) {
+			if (!reason) continue;
 			console.error(`✖ ru.${key}: ${reason}`);
 			failed = true;
 		}

@@ -3,7 +3,7 @@
 import {useEffect, useRef, useState} from 'react';
 import {useLocale, useTranslations} from 'next-intl';
 import {usePathname, useRouter} from '@/i18n/navigation';
-import {localeNames, locales} from '@/i18n/routing';
+import {localeNames, locales, type Locale} from '@/i18n/routing';
 import {ChevronDown, Globe} from './Icons';
 
 interface LocaleSwitcherProps {
@@ -16,7 +16,7 @@ interface LocaleSwitcherProps {
  * site languages. Keeps the current pathname and switches only the locale.
  */
 export function LocaleSwitcher({light = false, className}: LocaleSwitcherProps) {
-	const locale = useLocale();
+	const locale = useLocale() as Locale;
 	const t = useTranslations('a11y');
 	const pathname = usePathname();
 	const router = useRouter();

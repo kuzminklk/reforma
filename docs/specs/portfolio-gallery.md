@@ -1,6 +1,6 @@
 # Portfolio and gallery
 
-Status: implemented
+Status: implemented (QA-verified 2026-11-28)
 Owner: Lead / builder
 Related: [booking flow](booking-flow.md) | [responsive layout](responsive-layout.md) |
 [ADR 0005](../decisions/0005-image-sourcing-and-processing.md)
@@ -64,11 +64,14 @@ treatment.
 3. The grid is a masonry-style layout with varied image spans; each image uses
    `next/image` with its real `width`/`height`, a `sizes` hint matching the
    responsive columns and lazy loading below the fold. The hero image is the
-   only `priority` image in the page.
-4. Clicking or activating a work opens an accessible lightbox (native
-   `<dialog>` or an equivalent `role="dialog"` with `<dialog>` semantics):
-   large image, caption, category, counter `{current} / {total}`, previous/next
-   controls.
+   only `priority` image in the page. Filter chips also display their counts
+   (All 12, Hair 4, Colour 3, Nails 2, Barber 2, Kids 1) and the chip row scrolls
+   horizontally on narrow screens instead of wrapping the page.
+4. Clicking or activating a work opens an accessible lightbox rendered through
+   a React portal above the fixed header (`role="dialog"`, `aria-modal="true"`,
+   `aria-labelledby` = caption, `aria-describedby` = counter): large image,
+   caption, category, counter `{current} / {total}` as an `aria-live` region,
+   and previous/next controls.
 5. Lightbox keyboard contract: `←`/`→` move between works, `Escape` closes, the
    close button closes, focus returns to the thumbnail that opened it, and the
    background scroll is locked while it is open.
@@ -111,6 +114,10 @@ treatment.
 
 ## Verification
 
-Headless-Chrome screenshots of the grid, an open lightbox and each filter at
-390 px and 1440 px, a keyboard pass (`Tab`, `Enter`, `←`, `→`, `Escape`) and the
-QA report in [docs/qa](../qa).
+Headless-Chrome screenshots of the grid and an open lightbox at desktop, tablet
+and mobile widths; a keyboard pass (`Tab`, `Enter`, `←`, `→`, `Escape`).
+2026-11-28 results: 12 tiles in "All"; colour filter yields 3; lightbox opens
+with "1 / 12", `→` advances to "2 / 12", `Escape` closes and returns focus to
+the opening thumbnail; `aria-labelledby`/`aria-describedby` resolve to the
+caption and counter; scroll is locked while open. Evidence:
+[docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md).

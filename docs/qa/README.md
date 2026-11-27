@@ -2,9 +2,9 @@
 
 Visual, functional and accessibility verification of «Reforma».
 
-| Report          | Scope                                                                                                          |
-| --------------- | -------------------------------------------------------------------------------------------------------------- |
-| _No report yet_ | The pre-launch QA report (`2026-11-28-launch.md`) will be added after the build, visual and cross-locale pass. |
+| Report                                       | Scope                                                                                                      |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| [2026-11-28-launch.md](2026-11-28-launch.md) | Pre-launch audit: build, three locales, screenshots, accessibility, interactions, live Vercel verification |
 
 ## How the QA is run
 
@@ -21,19 +21,22 @@ curl -sI http://localhost:3103/ru
 Automated commands that back the report:
 
 ```bash
-pnpm typecheck
-pnpm lint
-pnpm check:i18n
-pnpm test
+pnpm check                     # typecheck + lint + i18n parity + content contract + tests
 NEXT_DIST_DIR=.next-qa pnpm build
+NEXT_DIST_DIR=.next-qa pnpm start -p 3103
 ```
 
-Browser checks use headless Google Chrome. Screenshots are captured with:
+Browser checks use headless Google Chrome driven over the Chrome DevTools
+Protocol: viewports are scrolled section by section (waits reveal transitions),
+viewport captures are stitched into a full-page image, and the per-section
+screenshots are cropped from it. `desktop-hero.jpg` is a viewport capture.
+Screenshots are committed as JPEG to keep the repository small. A single
+viewport capture can also be taken with:
 
 ```bash
-google-chrome --headless --disable-gpu --hide-scrollbars \
-  --window-size=1440,2400 \
-  --screenshot=docs/qa/screenshots/desktop-hero.png \
+google-chrome --headless --no-sandbox --disable-gpu --hide-scrollbars \
+  --window-size=1440,1000 \
+  --screenshot=/tmp/desktop-hero.png \
   http://localhost:3103/ru
 ```
 
@@ -41,16 +44,20 @@ google-chrome --headless --disable-gpu --hide-scrollbars \
 
 `docs/qa/screenshots/` holds real captures (never mock-ups) at:
 
-| Name prefix | Viewport    |
-| ----------- | ----------- |
-| `desktop-`  | 1440 × 2400 |
-| `tablet-`   | 834 × 2200  |
-| `mobile-`   | 390 × 2200  |
+| Name prefix | Viewport               |
+| ----------- | ---------------------- |
+| `desktop-`  | 1440 px viewport width |
+| `tablet-`   | 834 px viewport width  |
+| `mobile-`   | 390 px viewport width  |
+| `live-`     | production URL         |
 
 Sections captured: hero, about, services, team, gallery, reviews, contact,
 footer, plus the mobile menu and the gallery lightbox where the interaction can
-be captured. File names are lower-case kebab-case (`desktop-hero.png`,
-`mobile-menu.png`, `desktop-lightbox.png`).
+be captured. File names are lower-case kebab-case (`desktop-hero.jpg`,
+`mobile-menu.jpg`, `desktop-lightbox.jpg`). Files are JPEG (quality 82–84) to
+keep the repository small; section images are cropped from stitched full-page
+captures taken after scrolling every section into view and waiting for the
+reveal transitions.
 
 ## Report checklist
 

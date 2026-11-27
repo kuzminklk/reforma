@@ -1,6 +1,6 @@
 # Services catalogue and pricing
 
-Status: implemented
+Status: implemented (QA-verified 2026-11-28)
 Owner: Lead / builder
 Related:
 [booking flow](booking-flow.md) |
@@ -58,9 +58,9 @@ Rows worth knowing about:
 - `nails-04` and `nails-07` are 5 BYN single add-ons (one nail correction,
   design/french/foil), not full appointments.
 - The ENDOSPHERES sessions are named by the session length (30–90 minutes) but
-  their `durationMin` is five minutes longer, covering setup and change-over.
-  This difference is intentional: `durationMin` is the reserved slot, not a
-  restatement of the name.
+  their `durationMin` reserves extra change-over time: 35 / 45 / 55 / 65 / 75 /
+  85 / 100 minutes for the 30/40/50/60/70/80/90 sessions. This difference is
+  intentional: `durationMin` is the reserved slot, not a restatement of the name.
 - `formatDuration` returns an empty string for `null`/`0` durations, so a
   service without a known duration renders without a duration column value.
 
@@ -89,6 +89,19 @@ Rows worth knowing about:
    change the URL.
 8. Prices are not formatted with fractional digits — the current catalogue is
    whole BYN.
+9. Each tab label carries its service count (12, 15, 7, 19, 8); the counts are
+   hidden from assistive technology because the panel content conveys them, and
+   the tablist has an accessible name (`services.tabsLabel`).
+10. The section footer repeats the price note, the "final price confirmed by the
+    master" note, a link to the full DIKIDI catalogue (`services.allServices`)
+    and a booking CTA; all DIKIDI links open in a new tab with
+    `rel="noopener noreferrer"`.
+
+Verified in the 2026-11-28 QA pass on all three locales: 61 rows total
+(12/15/7/19/8 per tab), localized duration units and prices (`от` / `ад` /
+"from", «Бесплатно» / «Бясплатна» / "Free"), five tabs, click and ArrowRight
+navigation, 22 DIKIDI booking links on the page — see
+[docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md).
 
 ## Content
 

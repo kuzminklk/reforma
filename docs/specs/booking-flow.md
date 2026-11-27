@@ -1,6 +1,6 @@
 # Booking flow and contact channels
 
-Status: implemented
+Status: implemented (QA-verified 2026-11-28)
 Owner: Lead
 Related:
 [ADR 0006](../decisions/0006-no-runtime-dependencies.md) |
@@ -98,6 +98,11 @@ Inspect the built HTML for every `href` in the page:
 curl -s http://localhost:3103/ru | grep -oE 'href="[^"]+"' | sort -u
 ```
 
-Then click each booking CTA in a browser, confirm it opens the DIKIDI profile in
-a new tab, and record the result in [docs/qa](../qa). Client-side links are also
-checked with the rest of the QA pass.
+2026-11-28 results (all locales): the DIKIDI profile, all six DIKIDI master deep
+links, Instagram and Google Maps returned HTTP 200 when checked; every booking
+link is an absolute `https://dikidi.app/...` URL opened with
+`rel="noopener noreferrer"`; `/be` resolves to the `/ru/` DIKIDI interface and
+`/en` to `/en/`; `tel:+375292655558` appears five times; the full weekly hours
+render with Sunday marked closed; no cookie is set and the page makes no
+third-party requests. Evidence:
+[docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md).

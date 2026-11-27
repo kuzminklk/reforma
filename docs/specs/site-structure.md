@@ -1,6 +1,6 @@
 # Site structure and page sections
 
-Status: implemented
+Status: implemented (QA-verified 2026-11-28)
 Owner: Lead
 Related:
 [ADR 0003](../decisions/0003-single-page-anchor-structure.md) |
@@ -17,17 +17,19 @@ site.
 
 ## Routes
 
-| Route                   | Contents                                                                  |
-| ----------------------- | ------------------------------------------------------------------------- |
-| `/`                     | Redirects to the visitor's preferred locale from `Accept-Language`, `/ru` |
-| `/{locale}`             | The one-page site: hero, ticker, about, services, team, works, reviews,   |
-|                         | contacts and footer                                                       |
-| `/{locale}/…`           | Unknown paths render the localized 404 page                               |
-| `/robots.txt`           | Crawler rules plus the sitemap URL                                        |
-| `/sitemap.xml`          | The three localized home URLs with `hreflang` alternates                  |
-| `/manifest.webmanifest` | Web app manifest (name, theme colour, icons)                              |
-| `/icon.svg`             | Favicon / app icon                                                        |
-| `/og/reforma-og.jpg`    | Open Graph share image referenced by every locale's metadata              |
+| Route                   | Contents                                                                               |
+| ----------------------- | -------------------------------------------------------------------------------------- |
+| `/`                     | Redirects to the visitor's preferred locale from `Accept-Language`, `/ru`              |
+| `/{locale}`             | The one-page site: hero, ticker, about, services, team, works, reviews,                |
+|                         | contacts and footer                                                                    |
+| `/{locale}/…`           | Catch-all route (`src/app/[locale]/[...rest]/page.tsx`) renders the localized 404 page |
+| `/robots.txt`           | Crawler rules plus the sitemap URL                                                     |
+| `/sitemap.xml`          | The three localized home URLs with `hreflang` alternates                               |
+| `/manifest.webmanifest` | Web app manifest (name, theme colour, icons)                                           |
+| `/icon.svg`             | Favicon / app icon                                                                     |
+| `/icon-512.png`         | 512×512 PWA icon referenced by the manifest                                            |
+| `/apple-icon.png`       | 180×180 iOS icon (route exists; see the QA report for the link tag note)               |
+| `/og/reforma-og.jpg`    | Open Graph share image referenced by every locale's metadata                           |
 
 There are no secondary content routes: the services, masters, works and reviews
 are in-page content, not detail pages (ADR 0003). Locale routes are generated at
@@ -60,8 +62,16 @@ The Ticker and the page shell are the only blocks without anchors; the header
 navigation, footer navigation and mobile menu all link to the seven anchored
 targets. Hero itself contains the page's only `h1`; every other section title is
 an `h2` owned by `SectionHeading`, and inner cards use `h3` where they have a
-title (master names, service list headings, etc. — see the corresponding
-component).
+title (the six master names). Service rows are list links without headings.
+
+Verified page structure (2026-11-28): one `h1`, 13 headings total
+(`h1`, six `h2`, six `h3`), one `main`, one top-level `header`, one `footer`,
+three `nav` landmarks (site header, footer navigation, footer services), all
+seven section anchors present. The header utility strip (phone + short hours) is
+desktop-only; on mobile the header keeps the logo, locale switcher, booking CTA
+and menu trigger, and the full-screen menu carries the seven anchors, booking
+CTA, phone, hours and Instagram — no locale switcher is duplicated inside the
+menu because it stays visible in the header.
 
 ## Behaviour
 
@@ -125,5 +135,8 @@ Section copy comes from `messages/ru.json` (mirrored in `be` and `en`) under
 ## Verification
 
 `pnpm build`, `pnpm start` then `curl` each locale; headless-Chrome screenshots
-per section; keyboard pass; the evidence is recorded in
-[docs/qa](../qa) — see the QA report for the exact results.
+per section; keyboard pass. Results: `/ru`, `/be`, `/en` return 200; `/` returns
+307 to a locale; unknown locale paths return 404 with the localized designed
+not-found page (verified in the browser after hydration; the pre-hydration
+error-shell behaviour is tracked as a low-priority note in the QA report).
+Evidence: [docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md).

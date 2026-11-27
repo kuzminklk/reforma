@@ -1,6 +1,6 @@
 # Accessibility
 
-Status: implemented
+Status: implemented (QA-verified 2026-11-28; contrast defect fixed post-QA)
 Owner: Lead
 Related: [site structure](site-structure.md) | [responsive layout](responsive-layout.md) |
 [design brief](../design/brief.md)
@@ -15,9 +15,11 @@ older guests; clear focus, readable contrast and generous tap targets matter.
 ## Target
 
 WCAG 2.2 level AA for the public page in all three locales, verified with a
-manual keyboard pass, Chrome accessibility inspection and axe-core (see
-[docs/qa](../qa)). Small, documented exceptions are listed in the QA report
-rather than silently ignored.
+manual keyboard pass, the Chrome accessibility tree and a computed-contrast
+sweep (see [docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md)). axe-core
+and Lighthouse are not installed in this environment and were not run — that is
+recorded as a QA gap, not as a pass. Small, documented exceptions are listed in
+the QA report rather than silently ignored.
 
 ## Behaviour
 
@@ -103,17 +105,24 @@ rather than silently ignored.
 ## Acceptance criteria
 
 - [x] Skip link, landmarks, one `h1` and ordered headings verified in the
-      rendered DOM of all three locales.
+      rendered DOM of all three locales (1 h1, 6 h2, 6 h3; 15 images with alt).
 - [x] Header navigation, mobile menu, locale switcher, tabs, gallery filter and
-      lightbox are fully operable from the keyboard.
+      lightbox are fully operable from the keyboard (verified: first Tab =
+      skip link; menu Escape + focus return; tabs ArrowRight; lightbox
+      arrows/Escape/focus restore).
 - [x] Escape closes the mobile menu and the lightbox; focus is restored.
-- [x] Every image has appropriate alt text (or is explicitly decorative).
-- [x] No contrast failure in normal text; the faint token is not used for body
-      copy.
-- [x] Reduced-motion emulation shows a static, complete page.
-- [x] No horizontal scrolling at 200% zoom / 320 px reflow.
-- [x] axe-core reports no serious or critical violations on the home page in all
-      locales (results in [docs/qa](../qa)).
+- [x] Every image has appropriate localized alt text (15/15, 0 broken).
+- [x] No contrast failure in normal text. The QA sweep initially found two AA
+      failures in the About stats card (3.6:1 on the cream card, defect D2);
+      fixed after the pass by switching those labels to `--text-muted`
+      (6.27:1 on cream) and re-verified.
+- [x] The faint token is not used for body copy.
+- [x] Reduced-motion emulation shows a static, complete page (reveals visible,
+      ticker animation off, scroll-behavior auto).
+- [ ] 200% zoom / 320 px reflow — **not tested** in this pass; the 360 px
+      overflow matrix passed with no horizontal scrolling.
+- [ ] axe-core/Lighthouse: not available in the environment; not run. A
+      Lighthouse pass is recommended before the marketing launch.
 
 ## Out of scope
 
@@ -123,7 +132,8 @@ rather than silently ignored.
 
 ## Verification
 
-Keyboard walkthrough, Chrome DevTools accessibility tree inspection, reduced
-motion emulation (`prefers-reduced-motion: reduce`), 200% zoom, and the automated
-checks recorded in the QA report. Re-run the pass after any new interactive
-component is added.
+Keyboard walkthrough, Chrome accessibility tree inspection (`Accessibility.
+getPartialAXTree` for the h1 and main controls), reduced motion emulation
+(`prefers-reduced-motion: reduce`), a computed-contrast sweep of visible text,
+and the DOM/overflow matrix recorded in the QA report. Re-run the pass after any
+new interactive component is added.

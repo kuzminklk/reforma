@@ -1,178 +1,164 @@
 # Typography
 
-Status: implemented
+Status: implemented (v2 — Manrope + Cormorant Garamond + Caveat)
 Owner: designer / Lead
-Related: [visual language](visual-language.md) | [design brief](brief.md) |
-[tokens](../../src/styles/tokens.css) | [fonts](../../src/styles/fonts.css)
+Related: [visual language](visual-language.md) | [v2 redesign brief](redesign-v2.md) |
+[ADR 0008](../decisions/0008-v2-photography-led-redesign.md) |
+[tokens](../../src/styles/tokens.css)
 
-The type system has three voices, each with one job:
+The v2 type system has three voices, each with one job:
 
-1. **Manrope** — the editorial voice: oversized headings, leads, body copy,
-   navigation, buttons and labels.
-2. **Caveat** — the human hand: short handwritten accents (`reforma`,
-   «наши услуги», «с любовью» style labels).
-3. **Cormorant Garamond italic** — the quote voice: the About section quote and
-   other editorial pull-quotes.
+1. **Manrope** — the editorial display and UI voice: oversized headlines, leads,
+   body copy, navigation, buttons, labels, kickers.
+2. **Cormorant Garamond** — the magazine voice: serif statements, quote passages,
+   large numbers (rating, stats) in normal and italic.
+3. **Caveat** — the human hand: short handwritten accents (`с любовью`,
+   `наши услуги`, `5 лет вместе`).
 
-No fourth family is introduced. Icons are SVG, not fonts.
+No fourth family is introduced. Icons are inline SVG, not fonts.
 
 ## Families
 
-| Role            | Family                 | Style                     | Loading                                                                                               | Usage                                                            |
-| --------------- | ---------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Display + body  | **Manrope**            | variable, weights 300–800 | `next/font/google`, `subsets: ['latin','cyrillic']`, `display: swap`, CSS variable `--font-manrope`   | headings, leads, body, navigation, buttons, labels, form-free UI |
-| Script accent   | **Caveat**             | variable, weights 400–700 | `next/font/google`, `subsets: ['latin','cyrillic']`, `display: swap`, CSS variable `--font-caveat`    | handwritten words near headings and hero (`.script`)             |
-| Editorial quote | **Cormorant Garamond** | italic, weights 400–600   | vendored WOFF2 (`public/fonts/`), two `@font-face` declarations with `unicode-range`, `display: swap` | `.serif` quotes and italic editorial fragments                   |
+| Role                | Family                 | Style                                | Loading                                                                                               | Usage                                                  |
+| ------------------- | ---------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| Display + UI + body | **Manrope**            | variable 300–800                     | `next/font/google`, `subsets: ['latin','cyrillic']`, `display: swap`, CSS variable `--font-manrope`   | headlines, body, navigation, buttons, kickers, labels  |
+| Magazine serif      | **Cormorant Garamond** | weights 400/500/600, normal + italic | `next/font/google`, `subsets: ['latin','cyrillic']`, `display: swap`, CSS variable `--font-cormorant` | statements, quotes, big numbers, promotion card titles |
+| Script accent       | **Caveat**             | variable 400–700                     | `next/font/google`, `subsets: ['latin','cyrillic']`, `display: swap`, CSS variable `--font-caveat`    | one-to-three-word handwritten accents (`.script`)      |
 
-Fallbacks: `system-ui, sans-serif` for Manrope, `cursive` for Caveat,
-`Georgia, serif` for Cormorant Garamond. The fallback metrics are close enough
-to avoid large layout shifts; `display: swap` means text is always readable
-before the webfont arrives.
+Fallbacks: `system-ui, sans-serif` (Manrope), `Georgia, serif` (Cormorant),
+`cursive` (Caveat). `display: swap` keeps text readable before the webfonts
+arrive; all three are self-hosted by `next/font` at build time — there are no
+runtime font requests (the v1 vendored `public/fonts/` WOFF2 files were removed).
 
 ### Licences
 
 All three families are licensed under the **SIL Open Font License, Version
-1.1**:
-
-| Family             | Upstream                                                                | Notes                                                            |
-| ------------------ | ----------------------------------------------------------------------- | ---------------------------------------------------------------- |
-| Manrope            | [Google Fonts — Manrope](https://fonts.google.com/specimen/Manrope)     | self-hosted by `next/font` at build time                         |
-| Caveat             | [Google Fonts — Caveat](https://fonts.google.com/specimen/Caveat)       | self-hosted by `next/font` at build time                         |
-| Cormorant Garamond | [CatharsisFonts/Cormorant](https://github.com/CatharsisFonts/Cormorant) | italic subsets vendored in `public/fonts/`, served from the site |
-
-OFL notices must travel with any redistributed font files. Re-subsetting a
-font means following the OFL (including reserved-name rules). Attribution is
-not required in the UI.
+1.1**: [Manrope](https://fonts.google.com/specimen/Manrope),
+[Caveat](https://fonts.google.com/specimen/Caveat) and
+[Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant). OFL notices
+travel with any redistributed files; attribution is not required in the UI.
 
 ## Type scale
 
-All sizes are fluid clamps defined in
-[`tokens.css`](../../src/styles/tokens.css); components must use the tokens, not
-raw `rem`/`px` values.
+All sizes are fluid clamps in [`tokens.css`](../../src/styles/tokens.css);
+components use the tokens, never raw `rem`/`px` values.
 
-| Token          | Value                             | Typical use                              |
-| -------------- | --------------------------------- | ---------------------------------------- |
-| `--fs-hero`    | `clamp(2.9rem, 8vw, 6.9rem)`      | hero `h1`                                |
-| `--fs-display` | `clamp(2.3rem, 5.2vw, 4.5rem)`    | section titles (`h2` via SectionHeading) |
-| `--fs-h2`      | `clamp(1.85rem, 3.4vw, 3rem)`     | secondary headings                       |
-| `--fs-h3`      | `clamp(1.2rem, 1.7vw, 1.55rem)`   | card titles (master names, etc.)         |
-| `--fs-lead`    | `clamp(1.02rem, 1.3vw, 1.22rem)`  | section leads and intro paragraphs       |
-| `--fs-body`    | `clamp(0.98rem, 1.05vw, 1.06rem)` | body copy                                |
-| `--fs-small`   | `clamp(0.83rem, 0.9vw, 0.9rem)`   | secondary text, captions, footer         |
-| `--fs-label`   | `clamp(0.66rem, 0.72vw, 0.74rem)` | uppercase tracked labels                 |
+| Token            | Value                             | Typical use                         |
+| ---------------- | --------------------------------- | ----------------------------------- |
+| `--fs-hero`      | `clamp(3.2rem, 8.6vw, 7.6rem)`    | hero `h1`                           |
+| `--fs-display`   | `clamp(2.5rem, 5.6vw, 5rem)`      | large display statements            |
+| `--fs-statement` | `clamp(2rem, 4.3vw, 3.9rem)`      | serif statements (About, Interlude) |
+| `--fs-h2`        | `clamp(1.9rem, 3.4vw, 3.1rem)`    | numbered section titles             |
+| `--fs-h3`        | `clamp(1.2rem, 1.7vw, 1.6rem)`    | card titles, contact facts          |
+| `--fs-lead`      | `clamp(1.05rem, 1.35vw, 1.28rem)` | section leads                       |
+| `--fs-body`      | `clamp(0.98rem, 1.05vw, 1.06rem)` | body copy                           |
+| `--fs-small`     | `clamp(0.83rem, 0.9vw, 0.9rem)`   | captions, meta, footer              |
+| `--fs-label`     | `clamp(0.66rem, 0.72vw, 0.74rem)` | uppercase tracked labels / kickers  |
+| `--fs-mono`      | `clamp(0.7rem, 0.78vw, 0.8rem)`   | instrument-like metadata            |
 
-At the default 16 px root: body ~15.7–17 px, lead ~16.3–19.5 px, section title
-up to 72 px, hero up to 110 px. Hero and display sizes are intentionally
-oversized; the layout is tested at 360 px so long translated lines wrap instead
-of clipping.
+At the default 16 px root: hero up to ~122 px, numbered titles up to ~80 px,
+statements up to ~62 px, body ~16–17 px.
 
 ## Setting rules
 
-### Headings
+### Headlines and section titles
 
-- `font-family: var(--font-display)` (Manrope), `font-weight: 500`.
-- `line-height: 1.02` for `h1`–`h6`; letter-spacing `-0.022em` (tighter on
-  hero/display through the component styles).
-- `text-wrap: balance` so short headings do not leave orphan words.
-- Headings are sentence-case sentences or fragments; no trailing full stop.
-- The hero title is split into two lines from `hero.titleLine1` /
-  `hero.titleLine2`; a handwritten Caveat accent may sit alongside, never inside
-  the `h1` text.
+- Manrope 500, `line-height: 1.02`, letter-spacing `-0.022em`, `text-wrap: balance`.
+- Section headings are `h2` rendered by `SectionHeading` as
+  `.section-head__title`; the numbered kicker (`01` + label) sits above.
+- Titles may contain one serif-italic rose word: `<em>` inside the heading is
+  styled `.section-head__title em` (Cormorant, italic, `--accent`). Sections
+  generate this accent from the localized title (last word) so translators keep
+  control of the phrase.
+- The hero `h1` is two lines: Manrope line 1 + `accent` word + `line2`; the
+  accent word is `<em>` in Cormorant italic rosewood.
+- Headings are sentence-case fragments without trailing full stops.
 
-### Body and leads
+### Cormorant statements and quotes
 
-- Manrope 400, `line-height: 1.6`, letter-spacing `0.004em`.
-- Body copy is sentence case, full sentences with full stops.
-- Leads are larger, softer (`--text-muted`), max ~38rem measure.
-- `text-wrap: pretty` avoids orphan words in paragraphs.
+- `--font-serif`, normal and italic, 400–600; `.statement` uses
+  `--fs-statement`, line-height ~1.1–1.3, `text-wrap: balance`.
+- Used for the About statement/quote, the Interlude statement, big review
+  quotes, rating/stat numbers and the promotion card titles (`.serif-italic`).
+- Never use Cormorant for long body copy or UI labels.
 
-### Labels and eyebrows
+### Caveat script accents
 
-- Manrope 600, `--fs-label`, uppercase, letter-spacing `0.16em`,
-  `line-height: 1`.
-- A short terracotta rule `1.4rem × 1px` precedes the label (`.label::before`);
-  `.label--plain` removes it; `.label--light` is for dark surfaces.
-- Labels are short fragments without punctuation.
+- `--font-script`, `--accent`, `line-height: 0.9`, `white-space: nowrap`.
+- One to three words only: `с любовью` (hero), `наши услуги` (services),
+  `5 лет вместе` (interlude), `Reforma` (contact). Decorative where it repeats a
+  real label; otherwise it is the label.
 
-### Script accents
+### Body, leads, labels
 
-- Caveat 500, `--accent` (or a light accent on dark), `line-height: 0.9`,
-  `white-space: nowrap`.
-- Used for 1–3 words only (e.g. «reforma», «наши услуги»); never for body copy,
-  never for the only label of a control.
+- Manrope 400, `line-height: 1.6`, letter-spacing `0.004em`; paragraph
+  `text-wrap: pretty`.
+- Leads: `--fs-lead`, muted colour, max ~38 rem measure.
+- Kickers and labels: Manrope 600, uppercase, letter-spacing ~0.16–0.19em, short
+  fragments without punctuation; the kicker shows a chapter number in
+  `--fs-label` mono-ish style followed by the label.
+- Metadata/stat labels use `.stat-label` (uppercase, tracked, muted).
 
-### Editorial quotes
+### Numbers and currency
 
-- Cormorant Garamond italic 500, `--fs-lead`-to-`--fs-h3` sizes, tighter
-  tracking `-0.01em`.
-- Used for the About quote; quotation marks are part of the copy in the
-  catalogue.
-
-### Numbers and prices
-
-- Use Manrope tabular-ish numerals at label/body sizes; prices print as
-  `от 130 BYN` / `130 BYN` / «Бесплатно».
-- Prices and durations keep the localized spacing rules (space thousands
-  separator in ru/be, comma in en if ever needed; current catalogue has no
-  thousands).
-- Times use the 24-hour clock with an en dash: `10:00–19:00`.
+- Prices print as `от 130 BYN`, `130 BYN` or «Бесплатно»; ratings as `5,0`
+  (ru/be) / `5.0` (en); large signature numbers use Cormorant.
+- The count-up `StatCounter` renders the final value on the server and animates
+  in the browser. Known v2 defect: it formats with a hardcoded `ru-RU` locale, so
+  the EN page shows `1 918` / `5,0` instead of `1,918` / `5.0` (D1 in the v2 QA
+  report).
+- Times use the 24-hour clock with an en dash (`10:00–19:00`); dates are
+  month + year per locale (`октябрь 2026 г.`, `кастрычнік 2026`, `October 2026`).
 
 ## Locale coverage
 
-- **Russian and Belarusian** rely on the `cyrillic` subsets of Manrope and
-  Caveat. Belarusian needs `ў` (U+045E), `і` (U+0456) and `ё` (U+0451) — all
-  inside the covered Cyrillic ranges. The Cormorant Garamond italic Cyrillic
-  subset declares `U+0400–045F` and therefore covers the same letters.
-- **English** uses the `latin` subsets; the Cormorant Latin subset also includes
-  general punctuation (`U+2000–206F`) for curly quotes and dashes.
+- Russian and Belarusian use the `cyrillic` subsets of all three families;
+  Belarusian needs `ў`, `і`, `ё` (inside the covered Cyrillic ranges) and the
+  typographic apostrophe `’`.
+- English uses the `latin` subsets; Cormorant and Manrope cover the Latin
+  punctuation needed for curly quotes and dashes.
 - Typographic punctuation: «ёлочки» in ru/be, curly “double” quotes in en,
   typographic apostrophe `’`, spaced em dash, en dash for ranges.
-- Belarusian must render `ў`, `і`, `ё`; this is checked in the QA screenshot
-  pass and in the i18n catalogue review.
+- Transliterations: proper names use Belarusian forms on `/be` and Latin
+  transliteration on `/en` (including review authors) — see the content locales.
 
 ## Loading and performance
 
-- `next/font/google` downloads Manrope and Caveat at build time and serves them
-  from the site's own origin; the runtime never calls Google Fonts.
-- Both font variables are attached to `<html>` in the locale layout, so every
-  component can use `var(--font-display)` / `var(--font-body)` /
-  `var(--font-script)` without importing fonts again.
-- Cormorant Garamond is loaded via `@font-face` from `/fonts/**`, which is served
-  with `Cache-Control: public, max-age=31536000, immutable` (see
-  `next.config.ts`). Only the italic faces are shipped.
-- `display: swap` everywhere: text is visible immediately in the fallback and
-  swaps in without blocking rendering.
-- Only the two italic Cormorant subsets (Cyrillic, Latin) are downloaded; no
-  roman face, no extra weights.
+- `next/font/google` downloads all three families at build time and serves them
+  from the site's own origin; no Google Fonts request happens at runtime.
+- Font variables are attached to `<html>` in `src/app/[locale]/layout.tsx`
+  (`--font-manrope`, `--font-caveat`, `--font-cormorant`), so components use
+  `var(--font-*)` without importing fonts again.
+- The layout preloads the font files emitted for the top-of-fold text; fonts use
+  `display: swap`, so first paint is never blocked.
+- No additional weights beyond the ones declared (Manrope/Caveat variable;
+  Cormorant 400/500/600 normal + italic).
 
 ## Do / Don't
 
 Do:
 
-- Use the tokens; if a size is missing, add a token rather than a magic number.
-- Keep labels uppercase and body sentence case.
-- Keep headings to 1–3 lines; if a translated heading runs long, adjust the
-  copy, not the tracking.
-- Put the script accent next to a heading, not inside the `h1` text node.
-- Check the longest Belarusian/English heading at 360 px.
+- Use the tokens; add a token rather than a magic size when the scale grows.
+- Keep one serif-italic accent word per heading, generated from the copy.
+- Use `--accent` for accent words and script; keep the rest ink/sand.
+- Check the longest EN/BE heading and the hero at 360 px.
+- Keep headings 1–3 lines; adjust copy rather than tracking.
 
 Don't:
 
-- Use Cormorant or Caveat for running text.
-- Add new font weights or families without an ADR and a licence check.
+- Use Cormorant or Caveat for running text or controls.
+- Add font families/weights without an ADR and a licence check.
 - Letter-space body copy (Manrope is already open).
-- Use straight quotes, `е` instead of `ё` in Russian/Belarusian, or a Latin
-  apostrophe in a Belarusian word.
-- Turn the label rule into a thick bar or a second accent colour.
+- Substitution with `е` instead of `ё` in ru/be, or straight quotes/apostrophes.
+- Put a second accent colour inside a heading.
 
 ## Known limitations
 
-- The reference design pairs the editorial headline with a display serif; the
-  implementation uses Manrope for a unisex, legible result and reserves a serif
-  (Cormorant italic) for quotes only.
-- Manrope and Caveat are fetched from Google Fonts during the build; in a fully
-  offline environment the build falls back to the system stacks (the variable is
-  unavailable) and typography will look different in screenshots. Builds are
-  expected to run with network access.
-- The Cormorant Garamond italic file is only used for short quotes; no long
-  italic passages are shipped on purpose.
+- The hero `h1` accessible name currently loses the space after the accent
+  `<em>` in Chrome's accessibility tree (`Стиль, в котором выузнаёте себя`,
+  `Style that feelslike you`) — tracked as v2 QA defect D2.
+- `StatCounter` uses a fixed `ru-RU` formatter (v2 QA defect D1), so EN number
+  formatting in the FactStrip/About stats is inconsistent with the rest of the
+  page (hero and Instagram use locale-aware formatting).
+- No italic Cyrillic display variants beyond Cormorant's italics; long italic
+  Cyrillic statements are limited to one-page quotes by design.

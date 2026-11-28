@@ -1,6 +1,6 @@
 # Booking flow and contact channels
 
-Status: implemented (QA-verified 2026-11-28)
+Status: implemented (v2 — QA-verified 2026-11-28)
 Owner: Lead
 Related:
 [ADR 0006](../decisions/0006-no-runtime-dependencies.md) |
@@ -37,6 +37,19 @@ contact intent to the phone, maps or Instagram.
    is keyboard and screen-reader friendly out of the box.
 5. The site does not know about appointments: no availability, no calendar, no
    price calculation and no confirmation page exists on the website.
+
+### Promotions, transfer and the sticky pill (v2)
+
+12. The Promotions chapter (`#promotions`, numbered `07`) shows the two
+    signature offers: the free taxi transfer for bookings from 200 BYN (CTA →
+    the DIKIDI profile) and the gift certificate (CTA → the salon's Instagram
+    DM/profile). The Contact chapter repeats both as short perks.
+13. A sticky booking pill appears once the visitor scrolls past the hero and
+    hides while the contact block is in view or when it would cover another
+    booking/Instagram CTA; it leaves the tab order when hidden. It always links
+    to the DIKIDI profile in a new tab.
+14. The Instagram feed links to the real `@reforma_salon` posts and the profile;
+    this is the only social channel.
 
 ### Other contact channels
 
@@ -98,11 +111,13 @@ Inspect the built HTML for every `href` in the page:
 curl -s http://localhost:3103/ru | grep -oE 'href="[^"]+"' | sort -u
 ```
 
-2026-11-28 results (all locales): the DIKIDI profile, all six DIKIDI master deep
-links, Instagram and Google Maps returned HTTP 200 when checked; every booking
-link is an absolute `https://dikidi.app/...` URL opened with
-`rel="noopener noreferrer"`; `/be` resolves to the `/ru/` DIKIDI interface and
-`/en` to `/en/`; `tel:+375292655558` appears five times; the full weekly hours
-render with Sunday marked closed; no cookie is set and the page makes no
-third-party requests. Evidence:
-[docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md).
+2026-11-28 v2 results (all locales): the DIKIDI profile, the six DIKIDI master
+deep links, the ten Instagram post permalinks, Instagram and Google Maps returned
+HTTP 200 when checked; every booking link is an absolute `https://dikidi.app/...`
+URL opened with `rel="noopener noreferrer"`; `/be` resolves to the `/ru/` DIKIDI
+interface and `/en` to `/en/`; `tel:+375292655558` is present; the full weekly
+hours render with Sunday marked closed; the sticky pill appears past the hero,
+is removed from the tab order when hidden and is hidden over the contact
+chapter; no cookie is set and the page makes no third-party requests. There are
+19 external links per locale in total. Evidence:
+[docs/qa/2026-11-28-v2-redesign.md](../qa/2026-11-28-v2-redesign.md).

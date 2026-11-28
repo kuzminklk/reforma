@@ -40,8 +40,12 @@ export default async function Hero() {
 					</Reveal>
 
 					<Reveal delay={70}>
-						<h1 id="hero-title" className={styles.title}>
-							<span className={styles.titleLine}>{t('titleLine1')}</span>
+						<h1
+							id="hero-title"
+							className={styles.title}
+							aria-label={`${t('titleLine1')} ${t('titleAccent')} ${t('titleLine2')}`}
+						>
+							<span className={styles.titleLine}>{t('titleLine1')}</span>{' '}
 							<span className={styles.titleLine}>
 								<em className={styles.titleAccent}>{t('titleAccent')}</em>{' '}
 								{t('titleLine2')}

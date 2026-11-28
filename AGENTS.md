@@ -4,9 +4,16 @@
 
 Maintain and extend «Reforma» — a trilingual (ru, be, en) one-page marketing
 site for a full-service beauty salon in Volkovysk, Belarus. The page sells the
-salon's services, masters, portfolio and reviews, and converts visitors into
-online bookings on the external DIKIDI profile. It is statically rendered: no
-backend, no form, no database, no analytics and no stored personal data.
+salon's services, masters, portfolio, Instagram life and reviews, and converts
+visitors into online bookings on the external DIKIDI profile. It is statically
+rendered: no backend, no form, no database, no analytics and no stored personal
+data.
+
+v2 is the current art direction: photography-led, magazine-like, with the
+salon's real Instagram material and a rosewood signature. The v1 warm-sand page
+is documented for history in
+[docs/qa/2026-11-28-launch.md](docs/qa/2026-11-28-launch.md); the v2 brief is
+[docs/design/redesign-v2.md](docs/design/redesign-v2.md) (Lead-owned).
 
 ## Stack
 
@@ -15,15 +22,19 @@ backend, no form, no database, no analytics and no stored personal data.
   `ru` (default), `be`, `en`; `localePrefix: 'always'`; no locale cookie.
 - Hand-written CSS Modules and CSS custom properties. No Tailwind, no UI kit, no
   animation library.
-- Manrope (display/body) and Caveat (script accents) loaded through
-  `next/font/google`; Cormorant Garamond italic vendored as two WOFF2 subsets in
-  `public/fonts/` for editorial quotes.
-- `next/image` over real salon photography in `public/images/works/`; `sharp` is
-  installed for image optimisation. No stock imagery, no CDN fonts, no
-  third-party scripts.
-- `src/content/` holds typed domain data (salon, services, specialists, reviews,
-  gallery, images) with Russian seeds and per-locale overrides in
-  `src/content/locales/{be,en}.ts`.
+- Manrope (display/body), Caveat (script accents) and Cormorant Garamond
+  (statements and numbers, normal + italic) loaded through `next/font/google` at
+  build time; no runtime font requests.
+- `next/image` over the salon's own photography in `public/images/v2/` plus a
+  small set of licensed Unsplash atmosphere photographs (`sharp` is installed
+  for image optimisation). Never commit remote image URLs, hotlink Instagram CDN
+  files or add stock photos of people presented as clients or masters.
+- `src/content/` holds typed domain data: `salon.ts` (contact details plus
+  `salon.signature` facts), `services.ts` (61 priced services + 5 categories +
+  2 additional services), `specialists.ts` (6 masters with a real `workImage`),
+  `reviews.ts` (8 reviews), `gallery.ts` (16 works), `instagram.ts` (10 posts),
+  `promotions.ts` (transfer + certificate) and `images.ts` (v2 image refs);
+  per-locale overrides live in `src/content/locales/{be,en}.ts`.
 - Vitest for pure logic and content contracts. No end-to-end framework.
 - Deployment: Vercel, static prerender per locale.
 
@@ -35,7 +46,7 @@ pnpm build            # production build for all locales
 pnpm start            # serve the production build
 pnpm typecheck        # tsc --noEmit
 pnpm lint             # eslint .
-pnpm check:i18n       # message parity across ru/be/en
+pnpm check:i18n       # message parity across ru/be/en (188 leaf keys)
 pnpm check:content    # content contract (counts, prices, locale completeness)
 pnpm test             # vitest run
 pnpm check            # all of the above
@@ -43,12 +54,12 @@ pnpm format           # prettier --write .
 pnpm format:check     # prettier --check .
 
 NEXT_DIST_DIR=.next-qa pnpm build   # private build dir for parallel work
-NEXT_DIST_DIR=.next-qa pnpm start -p 3103
+NEXT_DIST_DIR=.next-qa pnpm start -p 3205
 ```
 
-Use a private `NEXT_DIST_DIR` whenever several agents or builds share the
-workspace. The default dist directory is `.next`; every `.next-*/` directory is
-git-ignored.
+Use a private `NEXT_DIST_DIR` and a private port whenever several agents or
+builds share the workspace (the Lead uses `:3000`). The default dist directory is
+`.next`; every `.next-*/` directory is git-ignored.
 
 ## Conventions
 
@@ -56,81 +67,113 @@ git-ignored.
 comments, commits, README, AGENTS and all documentation are English. Russian is
 the source: `messages/ru.json` for UI strings and the Russian seeds in
 `src/content/*.ts` for domain data. `messages/{be,en}.json` must mirror the
-Russian key tree exactly; `src/content/locales/{be,en}.ts` must translate every
-seed value. Never ship a partially translated locale.
+Russian key tree exactly (188 leaf keys); `src/content/locales/{be,en}.ts` must
+translate every seed value — including review authors, gallery alt/caption,
+Instagram captions, additional services and promotions. Never ship a partially
+translated locale.
 
-**Where content lives.** Interface copy (labels, headings, leads, CTAs, notes,
-aria labels) goes into the message catalogues under namespaces such as
-`hero`, `about`, `services`, `specialists`, `gallery`, `reviews`, `contact`,
-`footer`, `a11y`, `common`. Structured domain data (services, prices,
-durations, master profiles, review authors and dates, gallery images,
-dimensions and categories) goes into `src/content/`; components read it through
-the `getServiceCategories`, `getSpecialists`, `getReviews`, `getGallery`,
-`getAddressParts` and `getBookingUrl` getters with the active locale. Do not
-hardcode user-facing copy in components and do not duplicate facts between the
-catalogues and the content modules.
+**Where content lives.** Interface copy goes into the message catalogues under
+namespaces `meta`, `nav`, `common`, `hero`, `ribbon`, `facts`, `about`,
+`services`, `interlude`, `specialists`, `gallery`, `instagram`, `promotions`,
+`reviews`, `contact`, `footer`, `sticky`, `a11y`, `notFound`. Structured domain
+data (services and prices, master profiles and work images, review authors and
+dates, gallery items and dimensions, Instagram posts, promotions, signature
+facts, image refs) goes into `src/content/` and is read through the getters in
+`src/content/index.ts` with the active locale: `getServiceCategories`,
+`getAdditionalServices`, `getSpecialists`, `getReviews`, `getGallery`,
+`getInstagramPosts`, `getPromotions`, plus `getAddressParts`, `getBookingUrl`
+and `getMasterBookingUrl` from `salon.ts`. Do not hardcode user-facing copy in
+components and do not duplicate facts between the catalogues and the content
+modules.
 
-**Facts are not invented.** Prices, service names, durations, master names,
-rating counts, opening hours and addresses come only from
-`src/content/` and `messages/ru.json`, which are a 2026-11-27 snapshot of the
-salon's public DIKIDI profile and public review aggregators. The data still
-needs the client's confirmation; see
-[docs/content/sources.md](docs/content/sources.md). Never claim years of
-experience, awards, certifications or availability that is not in the content
-modules. Instagram was not retrievable from this environment (login wall).
+**Facts are not invented.** Prices and durations come from `services.ts`;
+ratings from `reviews.ts` / `salon.stats`; Instagram data from `instagram.ts`;
+signature facts (founded 2021, 5 years, 1918 followers, 200 posts, 61 services,
+transfer from 200 BYN) from `salon.signature`. The data is a 2026-11-27/28
+snapshot of the salon's public DIKIDI profile, public review aggregators and
+Instagram and still needs the client's confirmation — see
+[docs/content/sources.md](docs/content/sources.md). Never claim experience,
+awards, certifications or availability that is not in the content modules.
+
+**Photography policy.** Real salon photography is the default: Instagram and
+DIKIDI material for hero/about/services/gallery/instagram/promotions/contact.
+Licensed Unsplash atmosphere photos are allowed only as atmosphere, credited in
+[docs/content/image-credits.md](docs/content/image-credits.md), and must never
+be captioned or alt-texted as the salon team, a client or a master's work. When
+in doubt, check the credit table and the image refs in `src/content/images.ts`.
+New images must be downloaded, resized and committed under `public/images/v2/`;
+never hotlink Instagram or Unsplash CDN URLs.
 
 **Structure and styling.** One section per folder in `src/components/sections/`
 with a `Component.module.css` next to it; layout components live in
 `src/components/layout/`; shared primitives in `src/components/ui/`. Reference
 design tokens from `src/styles/tokens.css`; never hardcode colours, font sizes,
 radii, spacings, shadows or motion durations. Use the global classes from
-`src/styles/base.css` and `src/styles/components.css` (`.container`, `.section`,
-`.section--alt`, `.section--dark`, `.label`, `.script`, `.serif`, `.ghost-word`,
-`.btn`, `.ring-cta`, `.chip`, `.stars`, `.logo`, `.locale-switcher`,
-`.section-heading`, `.reveal`). Dark sections flip tokens via
-`data-theme="dark"` on the `<section>`.
+`src/styles/base.css` and `src/styles/components.css` (`.container`,
+`.section`, `.section--sand/--cream/--alt/--dark`, `.kicker`,
+`.section-head`, `.label`, `.script`, `.serif`, `.statement`, `.ghost-word`,
+`.btn` + variants, `.link-underline`, `.image-frame(--arch/--cream/--round)`,
+`.image-tint`, `.image-zoom`, `.stamp`, `.glass-card`, `.card-soft`, `.marquee`,
+`.sticky-book`, `.scroll-progress`, `.reveal`, `.mask-reveal`). Dark sections
+flip tokens via `data-theme="dark"` on the `<section>`.
+
+**Section composition.** The page renders: Hero (no number), FactStrip (unnumbered
+band), About (`01`), Services (`02`), Interlude (unnumbered editorial pause),
+Specialists (`03`), Gallery (`04`), Instagram feed (`05`), Reviews (`06`),
+Promotions (`07`), Contact (`08`), Footer. Numbered sections use
+`SectionHeading` with `index="NN"`, `label`, `title` (may contain `<em>` for a
+serif-italic rose accent word), `lead`, optional `aside`; titles are rendered by
+the section, not hardcoded in layout.
 
 **Component conventions.** Server components by default; add `'use client'`
-only for interactive islands (mobile menu, locale switcher, service tabs,
-gallery filter and lightbox, reveal observer). Pass strings as props from server
-sections rather than bundling whole catalogues into clients. Interactive
-islands must be keyboard operable and restore focus.
+only for interactive islands (mobile menu, locale switcher, services tabs,
+gallery filter and lightbox, parallax media, count-up stats, sticky booking,
+reveal observer). Pass strings as props from server sections rather than
+bundling whole catalogues into clients. Interactive islands must be keyboard
+operable and restore focus. Motion primitives must guard
+`prefers-reduced-motion` themselves (parallax returns early, count-up skips,
+marquee stops, mask reveal is disabled by CSS).
 
-**Design rules.** Warm sand editorial: cream/sand surfaces, near-black ink
-`#161110`, one terracotta accent `#b1512f` and nothing else in the palette.
-Oversized Manrope headlines, uppercase tracked labels, handwritten Caveat
-accents, Cormorant Garamond italic quotes. Rounded cards and pill buttons are
-inherited from the reference; keep them consistent with the tokens. Master cards
-are typographic on purpose — do not add portrait photos that are not verified.
-Motion is restrained (fade/translate reveals, slow marquee, hover lifts) and
-every non-essential animation stops under `prefers-reduced-motion`.
+**Design rules — v2 rosewood.** Warm sand/cream surfaces, near-black ink
+`#161110`, and the salon's rosewood signature `--rose-600 #8e2f3c` as the single
+accent. Use rose sparingly: script and italic accents, stamps, hovers, the
+scroll-progress rail, one rose promotion card. Cormorant Garamond is reserved
+for statements, numbers and quote passages; Manrope for UI/body; Caveat for
+handwritten accents. Photography is the hero: arch and rounded frames, warm
+cream borders, soft deep shadows, captions over photography with tint scrims.
+Alternate warm panels and exactly one dark contact + footer chapter. No gradients
+that introduce new hues, no glass-morphism except the defined `.glass-card`.
 
 **Accessibility.** Semantic landmarks (`header`, `nav`, `main`, `section`,
-`footer`), exactly one `h1` on the page, ordered heading levels, visible focus
-states, keyboard-operable menu, tabs and lightbox (Escape, arrow keys, focus
+`footer`), exactly one `h1`, ordered heading levels, visible focus states,
+keyboard-operable menu, tabs, filters and lightbox (Escape, arrow keys, focus
 return), `alt` text for every meaningful image, `aria-hidden` on decorative
-SVG, and `prefers-reduced-motion` support. Target WCAG 2.2 AA. Do not remove
-the skip link.
+SVG, and `prefers-reduced-motion` support. Target WCAG 2.2 AA. Do not remove the
+skip link; the hero `h1` must keep a sensible accessible name (known v2 defect:
+the accent `<em>` swallows the following space — see the QA report).
 
 **Performance.** No new runtime libraries without asking the Lead. Prefer CSS
-and tiny client components. Every image needs `width`/`height` (or an aspect
-ratio) and a correct `sizes` value. Keep the initial page light: no third-party
-tags, no analytics, no external font requests at runtime — `next/font`
-self-hosts Manrope and Caveat at build time.
+and tiny client components. Every image needs `width`/`height` (or `fill` inside
+an aspect-ratio frame) and a correct `sizes` value. Keep the initial page light:
+no third-party tags, no analytics, no external font requests at runtime.
 
 **i18n and SEO.** Every visible change needs all three locales. Dates and
-numbers are formatted per locale (`Intl`, `src/lib/format.ts`); prices use the
-`BYN` currency code. Metadata lives in `src/app/[locale]/layout.tsx`
-(per-locale title/description, canonical, `hreflang` alternates, Open Graph,
-Twitter). JSON-LD `BeautySalon` is generated in `src/lib/jsonld.ts`. Sitemap,
-robots and manifest live in `src/app/`. If you change the canonical URL logic,
-the locale set or the route structure, update the specs and add an ADR.
+prices are formatted per locale (`src/lib/format.ts`); prices use the `BYN`
+currency code. Metadata lives in `src/app/[locale]/layout.tsx` (per-locale
+title/description, canonical, `hreflang` alternates, Open Graph, Twitter).
+JSON-LD `BeautySalon` (with `foundingDate: '2021'`, localized `slogan`,
+`aggregateRating`) is generated in `src/lib/jsonld.ts`. Sitemap, robots and
+manifest live in `src/app/`. If you change the canonical URL logic, the locale
+set or the route structure, update the specs and add an ADR. Number formatting
+in client components must use the active locale, not a hardcoded `ru-RU`
+(known v2 defect in `StatCounter`).
 
-**External services and privacy.** The site only links out: DIKIDI for booking,
-Google Maps, Instagram, `tel:` and `https://wa.me` are not used. External links
-open in a new tab with `rel="noopener noreferrer"`. No cookies are set (the
-locale is in the URL only); no personal data is collected or stored. Never add
-forms that post to a server without a privacy review and an ADR.
+**External services and privacy.** The site only links out: DIKIDI for booking
+(profile + per-master deep links), Google Maps, Instagram (`@reforma_salon`),
+`tel:` links and the certificate enquiry to Instagram. External links open in a
+new tab with `rel="noopener noreferrer"`. No cookies are set (the locale is in
+the URL only); no personal data is collected or stored. Never add forms that
+post to a server without a privacy review and an ADR.
 
 **Routing and 404.** There is exactly one content route, `/{locale}` (ADR 0003).
 Unknown paths inside a locale fall through
@@ -152,11 +195,15 @@ output. The repository is a submodule of `kuzminklk/artificial-intelligence` at
   services and pricing, portfolio and gallery, booking flow, accessibility,
   responsive layout.
 - `docs/decisions` — architecture decision records (context, decision,
-  consequences, alternatives).
-- `docs/design` — design brief, visual language and typography.
-- `docs/content` — content provenance, capture date and open client questions.
+  consequences, alternatives); 0008 documents the v2 photography-led redesign
+  and supersedes the v1 design-language ADRs 0004/0005.
+- `docs/design` — v2 redesign brief (Lead-owned), visual language, typography and
+  the Silke reference screenshots.
+- `docs/content` — content provenance, image credits (Lead-owned) and open
+  client questions.
 - `docs/ops` — Vercel project, deployment runbook, rollback and troubleshooting.
-- `docs/qa` — verification reports and screenshots.
+- `docs/qa` — verification reports and screenshots (`screenshots/v2/` for the
+  current design, `screenshots/` for the v1 launch evidence).
 
 Update the relevant spec and add an ADR when changing behaviour, content policy,
 visual language or infrastructure.

@@ -1,6 +1,6 @@
 # Responsive layout
 
-Status: implemented (QA-verified 2026-11-28)
+Status: implemented (v2 — QA-verified 2026-11-28)
 Owner: Lead / designer
 Related: [visual language](../design/visual-language.md) | [typography](../design/typography.md) |
 [accessibility](accessibility.md) | [tokens.css](../../src/styles/tokens.css)
@@ -23,7 +23,7 @@ pixel widths for content containers and no JavaScript layout measurement.
 
 | Token                | Value                             | Role                         |
 | -------------------- | --------------------------------- | ---------------------------- |
-| `--container`        | `84rem` (1344 px)                 | content max width            |
+| `--container`        | `86rem` (1376 px)                 | content max width            |
 | `--container-narrow` | `58rem` (928 px)                  | long-form measure            |
 | `--gutter`           | `clamp(1.15rem, 4vw, 3.5rem)`     | horizontal page padding      |
 | `--section-y`        | `clamp(4.5rem, 9vw, 8.5rem)`      | vertical section rhythm      |
@@ -53,12 +53,12 @@ shadows are shared too; sections do not invent their own.
 | 1280–1919 px | content settles into the 84rem container; section rhythm reaches its max padding                                                                                           |
 | 1920 px+     | container stays capped at 84rem, centred, extra space becomes breathing room                                                                                               |
 
-The exact per-section breakpoints live in each `Component.module.css`: Hero
-`48rem`/`64rem`, About `48rem`/`64rem`, Services `52rem`/`60rem`/`1000px`,
-Specialists `700px`/`1100px`, GalleryGrid `768px`/`1200px`, Reviews
-`680px`/`960px`/`1100px`, Contact `620px`/`820px`/`900px`/`1000px`, Footer
-`720px`/`1080px`, Header `64rem`/`72rem`/`84rem`. The QA matrix checks 360, 390,
-768, 1024 (spot), 1440 and 1920 px.
+v2 is mobile-first with per-section breakpoints in each `Component.module.css`
+(the most used are `640px`, `768px`, `960px`, `1024px`, `1100px`, `1240px` and
+the `64rem`/`72rem`/`84rem` header steps). The grid matrix: 1 column at 360–639,
+2 columns at 640–959 (cards/gallery), 3–4 columns for galleries from 768/1200,
+full desktop composition from 1024/1240. The QA matrix checks 360, 390, 768 and
+1440 px; 834 and 1440 are the screenshot widths for tablet/desktop.
 
 ## Behaviour
 
@@ -115,8 +115,10 @@ Specialists `700px`/`1100px`, GalleryGrid `768px`/`1200px`, Reviews
 
 ## Verification
 
-Headless-Chrome screenshots per section at 1440, 834 and 390 px, plus DOM
-overflow checks at 360/390/768/1440 px on all three locales. 2026-11-28
-result: 12/12 combinations had `documentElement.scrollWidth === clientWidth`
-(no horizontal page scroll); 33 screenshots captured. See the screenshot index
-and results in [docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md).
+Headless-Chrome screenshots per section at 1440, 834 and 390 px (after scrolling
+each section into view and waiting for reveals), plus DOM overflow checks at
+360/390/768/1440 px on all three locales. 2026-11-28 v2 result: 12/12
+combinations had `documentElement.scrollWidth === clientWidth` (no horizontal
+page scroll); 41 screenshots captured, including the mobile menu, lightbox,
+sticky booking and live EN captures. See
+[docs/qa/2026-11-28-v2-redesign.md](../qa/2026-11-28-v2-redesign.md).

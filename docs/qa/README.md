@@ -13,9 +13,9 @@ so it does not disturb other builds in the shared workspace:
 
 ```bash
 NEXT_DIST_DIR=.next-qa pnpm build
-NEXT_DIST_DIR=.next-qa pnpm start -p 3103
+NEXT_DIST_DIR=.next-qa pnpm start -p 3205
 # then in another shell:
-curl -sI http://localhost:3103/ru
+curl -sI http://localhost:3205/ru
 ```
 
 Automated commands that back the report:
@@ -23,7 +23,7 @@ Automated commands that back the report:
 ```bash
 pnpm check                     # typecheck + lint + i18n parity + content contract + tests
 NEXT_DIST_DIR=.next-qa pnpm build
-NEXT_DIST_DIR=.next-qa pnpm start -p 3103
+NEXT_DIST_DIR=.next-qa pnpm start -p 3205
 ```
 
 Browser checks use headless Google Chrome driven over the Chrome DevTools
@@ -37,12 +37,14 @@ viewport capture can also be taken with:
 google-chrome --headless --no-sandbox --disable-gpu --hide-scrollbars \
   --window-size=1440,1000 \
   --screenshot=/tmp/desktop-hero.png \
-  http://localhost:3103/ru
+  http://localhost:3205/ru
 ```
 
 ## Screenshot convention
 
-`docs/qa/screenshots/` holds real captures (never mock-ups) at:
+`docs/qa/screenshots/v2/` holds the current v2 captures; the parent
+`docs/qa/screenshots/` keeps the v1 launch evidence. Both hold real captures
+(never mock-ups) at:
 
 | Name prefix | Viewport               |
 | ----------- | ---------------------- |

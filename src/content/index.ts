@@ -72,7 +72,7 @@ export interface SpecialistView extends Omit<
 	role: string;
 	bio: string;
 	specialties: readonly string[];
-	workImage: {src: string; width: number; height: number};
+	workImage: {src: string; width: number; height: number} | null;
 }
 
 export function getSpecialists(locale: string): SpecialistView[] {

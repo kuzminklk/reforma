@@ -92,20 +92,37 @@ export default async function Specialists() {
 						<li key={specialist.id} className={styles.cell}>
 							<Reveal delay={60 + index * 55} className={styles.reveal}>
 								<article className={`card-soft ${styles.card}`}>
-									<div
-										className={`image-frame image-zoom ${styles.photo} ${photoClasses[index]}`}
-									>
-										<Image
-											src={specialist.workImage.src}
-											alt={`${specialist.name} — ${t('worksLabel')}`}
-											width={specialist.workImage.width}
-											height={specialist.workImage.height}
-											sizes="(max-width: 679px) 92vw, (max-width: 1159px) 46vw, 31vw"
-										/>
-										<span className="image-rose-tint" aria-hidden="true" />
-										<span className="image-tint" aria-hidden="true" />
-										<span className={styles.worksTag}>{t('worksLabel')}</span>
-									</div>
+									{specialist.workImage ? (
+										<div
+											className={`image-frame image-zoom ${styles.photo} ${photoClasses[index]}`}
+										>
+											<Image
+												src={specialist.workImage.src}
+												alt={`${specialist.name} — ${t('worksLabel')}`}
+												width={specialist.workImage.width}
+												height={specialist.workImage.height}
+												sizes="(max-width: 679px) 92vw, (max-width: 1159px) 46vw, 31vw"
+											/>
+											<span className="image-rose-tint" aria-hidden="true" />
+											<span className="image-tint" aria-hidden="true" />
+											<span className={styles.worksTag}>
+												{t('worksLabel')}
+											</span>
+										</div>
+									) : (
+										<div
+											className={`${styles.photo} ${styles.photoMask} ${photoClasses[index]}`}
+											role="img"
+											aria-label={`${specialist.name} — ${specialist.role}`}
+										>
+											<span className={styles.maskScript} aria-hidden="true">
+												{getMonogram(specialist.name)}
+											</span>
+											<span className={styles.maskNote} aria-hidden="true">
+												Reforma
+											</span>
+										</div>
+									)}
 
 									<div className={styles.body}>
 										<header className={styles.cardHead}>

@@ -319,3 +319,33 @@
 		transform: none;
 	}
 }
+
+/* Master cards without verified salon photography: a typographic panel. */
+
+.photoMask {
+	display: grid;
+	place-content: center;
+	gap: 0.4rem;
+	background:
+		radial-gradient(120% 100% at 18% 8%, rgb(235 211 214 / 70%) 0%, transparent 62%),
+		linear-gradient(160deg, var(--rose-100) 0%, var(--sand-200) 55%, var(--sand-300) 100%);
+	border: 1px solid color-mix(in srgb, var(--rose-700) 16%, transparent);
+}
+
+.maskScript {
+	font-family: var(--font-script);
+	font-size: clamp(3.4rem, 7vw, 5rem);
+	line-height: 0.8;
+	text-align: center;
+	color: var(--rose-700);
+	opacity: 0.9;
+}
+
+.maskNote {
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.3em;
+	text-transform: uppercase;
+	text-align: center;
+	color: color-mix(in srgb, var(--rose-800) 62%, transparent);
+}

@@ -234,8 +234,9 @@
 		180deg,
 		rgb(22 17 16 / 22%) 0%,
 		rgb(22 17 16 / 0%) 30%,
-		rgb(22 17 16 / 0%) 62%,
-		rgb(22 17 16 / 58%) 100%
+		rgb(22 17 16 / 0%) 55%,
+		rgb(22 17 16 / 46%) 76%,
+		rgb(22 17 16 / 82%) 100%
 	);
 	pointer-events: none;
 }
@@ -301,7 +302,8 @@
 	line-height: 1;
 	letter-spacing: 0.13em;
 	text-transform: uppercase;
-	color: rgb(255 252 247 / 82%);
+	color: rgb(255 252 247 / 96%);
+	text-shadow: 0 1px 8px rgb(22 17 16 / 60%);
 	text-shadow: 0 1px 12px rgb(22 17 16 / 55%);
 }
 

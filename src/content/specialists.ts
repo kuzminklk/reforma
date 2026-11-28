@@ -60,7 +60,7 @@ export const specialists = [
 		ratingsCount: 34,
 		reviewsCount: 20,
 		bookingPath: '/ru/profile/1901941/master/4093644',
-		workImage: {src: '/images/v2/services/massage.jpg', width: 1400, height: 933},
+		workImage: null,
 	},
 	{
 		id: 'raman-slezniak',
@@ -72,7 +72,7 @@ export const specialists = [
 		ratingsCount: 0,
 		reviewsCount: 0,
 		bookingPath: '/ru/profile/1901941/master/4432648',
-		workImage: {src: '/images/v2/editorial/massage-bw.jpg', width: 1600, height: 1035},
+		workImage: null,
 	},
 	{
 		id: 'natalia-yakunenskaya',

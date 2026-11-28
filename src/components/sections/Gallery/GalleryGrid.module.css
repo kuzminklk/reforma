@@ -194,9 +194,10 @@
 	z-index: 1;
 	background: linear-gradient(
 		180deg,
-		rgb(22 17 16 / 0%) 34%,
-		rgb(22 17 16 / 12%) 56%,
-		rgb(22 17 16 / 76%) 100%
+		rgb(22 17 16 / 0%) 30%,
+		rgb(22 17 16 / 14%) 52%,
+		rgb(22 17 16 / 52%) 74%,
+		rgb(22 17 16 / 88%) 100%
 	);
 }
 
@@ -266,11 +267,14 @@
 	line-height: 1;
 	letter-spacing: 0.19em;
 	text-transform: uppercase;
-	color: var(--rose-200);
+	color: rgb(255 252 247 / 92%);
+	text-shadow: 0 1px 8px rgb(22 17 16 / 55%);
 }
 
 .caption {
 	display: -webkit-box;
+	color: var(--cream);
+	text-shadow: 0 1px 10px rgb(22 17 16 / 60%);
 	overflow: hidden;
 	font-size: var(--fs-small);
 	font-weight: 500;

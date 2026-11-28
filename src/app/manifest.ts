@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
 		description: 'Beauty salon Reforma in Volkovysk, Belarus.',
 		start_url: '/ru',
 		display: 'standalone',
-		background_color: '#fbf6ef',
-		theme_color: '#fbf6ef',
+		background_color: '#faf4ec',
+		theme_color: '#faf4ec',
 		icons: [
 			{src: '/icon.svg', sizes: 'any', type: 'image/svg+xml'},
 			{src: '/icon-512.png', sizes: '512x512', type: 'image/png'},

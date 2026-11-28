@@ -149,8 +149,9 @@ that introduce new hues, no glass-morphism except the defined `.glass-card`.
 keyboard-operable menu, tabs, filters and lightbox (Escape, arrow keys, focus
 return), `alt` text for every meaningful image, `aria-hidden` on decorative
 SVG, and `prefers-reduced-motion` support. Target WCAG 2.2 AA. Do not remove the
-skip link; the hero `h1` must keep a sensible accessible name (known v2 defect:
-the accent `<em>` swallows the following space — see the QA report).
+skip link; the hero `h1` builds its accessible name from `titleLine1`,
+`titleAccent` and `titleLine2` (fix `ddbe330` — keep it in sync when the title
+copy changes).
 
 **Performance.** No new runtime libraries without asking the Lead. Prefer CSS
 and tiny client components. Every image needs `width`/`height` (or `fill` inside
@@ -166,7 +167,7 @@ JSON-LD `BeautySalon` (with `foundingDate: '2021'`, localized `slogan`,
 manifest live in `src/app/`. If you change the canonical URL logic, the locale
 set or the route structure, update the specs and add an ADR. Number formatting
 in client components must use the active locale, not a hardcoded `ru-RU`
-(known v2 defect in `StatCounter`).
+(`StatCounter` takes a `locale` prop — pass it from server sections).
 
 **External services and privacy.** The site only links out: DIKIDI for booking
 (profile + per-master deep links), Google Maps, Instagram (`@reforma_salon`),
@@ -203,7 +204,10 @@ output. The repository is a submodule of `kuzminklk/artificial-intelligence` at
   client questions.
 - `docs/ops` — Vercel project, deployment runbook, rollback and troubleshooting.
 - `docs/qa` — verification reports and screenshots (`screenshots/v2/` for the
-  current design, `screenshots/` for the v1 launch evidence).
+  current design, `screenshots/` for the v1 launch evidence). The current report
+  is [2026-11-28-v2-redesign.md](docs/qa/2026-11-28-v2-redesign.md); all reported
+  defects (D1–D9) are fixed — keep the fixes in mind when editing the hero
+  `h1`, `StatCounter`, photo credits/labelling and gallery/Instagram scrims.
 
 Update the relevant spec and add an ADR when changing behaviour, content policy,
 visual language or infrastructure.

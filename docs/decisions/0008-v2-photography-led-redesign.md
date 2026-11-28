@@ -32,8 +32,9 @@ structure:
   about, services, gallery, Instagram feed, promotions, contact and master work
   images, in arch/rounded frames with warm borders and deep warm shadows. A
   limited, credited Unsplash atmosphere set is allowed only as atmosphere —
-  never captioned as the team, a client or a master's work. 52 assets live in
-  `public/images/v2/`.
+  never captioned as the team, a client or a master's work. A final library of
+  41 rendered assets lives in `public/images/v2/` (the unused atmosphere files
+  were pruned).
 - **Rosewood signature.** New `--rose-*` token ramp with `--accent:
 var(--rose-600) #8e2f3c`; sand, cream and ink stay the base. Rose is used
   sparingly: script/italic accents, stamps, hovers, the scroll-progress rail and
@@ -58,9 +59,10 @@ var(--rose-600) #8e2f3c`; sand, cream and ink stay the base. Rose is used
 - The page now looks like this salon, not a generic warm salon template; the
   photographic material is authentic and the rosewood signature is drawn from
   the salon's own walls and logo.
-- Image weight and bookkeeping grow: 52 assets must be credited, resized and
-  kept in sync with the content modules; the Lead owns
-  `docs/content/image-credits.md`.
+- Image weight and bookkeeping grow: the rendered asset library must be
+  credited, resized and kept in sync with the content modules; the Lead owns
+  `docs/content/image-credits.md`, and asset sanity is 41 files / 41 refs / 0
+  missing / 0 unused.
 - Stock atmosphere photos create a presentation risk: any stock image that is
   captioned as the team/client/master's work breaks trust and the brief. The v2
   QA found two such cases (Interlude caption/alt and two specialist cards) —

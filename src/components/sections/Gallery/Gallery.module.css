@@ -1,12 +1,76 @@
-/* Gallery — section shell around the filterable portfolio grid. */
+/* Gallery — editorial portfolio shell around the filterable photo wall. */
 
-.gridReveal {
-	margin-top: clamp(1.75rem, 3.5vw, 2.75rem);
+.section {
+	position: relative;
+	overflow: clip;
+	padding-block: var(--section-y);
+}
+
+/* A soft rose wash bleeding from the top-right corner keeps the cream section
+   from reading flat while staying far away from a coloured background. */
+.wash {
+	position: absolute;
+	top: calc(var(--section-y) * -0.35);
+	right: calc(var(--gutter) * -1);
+	width: min(38rem, 60vw);
+	aspect-ratio: 1;
+	border-radius: 50%;
+	background: radial-gradient(
+		circle,
+		color-mix(in srgb, var(--rose-200) 42%, transparent) 0%,
+		transparent 68%
+	);
+	pointer-events: none;
+}
+
+.head {
+	position: relative;
+	z-index: 1;
+}
+
+.body {
+	position: relative;
+	z-index: 1;
+	margin-top: clamp(2rem, 4vw, 3.25rem);
+}
+
+.foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: clamp(1.25rem, 3vw, 2.5rem);
+	margin-top: clamp(2rem, 4vw, 3rem);
+	padding-top: clamp(1.35rem, 2.5vw, 2rem);
+	border-top: 1px solid var(--border);
+}
+
+.instagramCta {
+	flex: none;
 }
 
 .note {
-	max-width: 48rem;
-	margin-top: clamp(1.5rem, 3vw, 2.25rem);
+	display: flex;
+	align-items: baseline;
+	gap: 0.65rem;
+	max-width: 30rem;
 	font-size: var(--fs-small);
+	line-height: 1.6;
 	color: var(--text-muted);
+}
+
+.noteMark {
+	flex: none;
+	align-self: center;
+	width: 0.42rem;
+	height: 0.42rem;
+	border: 1px solid var(--accent);
+	border-radius: 50%;
+}
+
+@media (max-width: 560px) {
+	.foot {
+		flex-direction: column;
+		align-items: flex-start;
+	}
 }

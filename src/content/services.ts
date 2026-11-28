@@ -599,7 +599,6 @@ export const serviceCategories = [
 
 export type ServiceId = (typeof services)[number]['id'];
 
-
 /**
  * Service directions the salon offers beyond the priced DIKIDI catalogue
  * (sourced from the salon's Instagram bio): brows & lashes, cosmetology.

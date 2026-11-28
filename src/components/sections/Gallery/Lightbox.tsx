@@ -14,18 +14,22 @@ interface LightboxProps {
 	onClose: () => void;
 	onPrev: () => void;
 	onNext: () => void;
+	/** Jump straight to a position from the thumbnail rail. */
+	onGoTo: (index: number) => void;
 	/** Thumbnail that opened the lightbox; focus returns here on close. */
 	returnFocusTo: {current: HTMLElement | null};
 }
 
 /** Format the ICU `{current} / {total}` counter template from the catalogue. */
 function formatCounter(template: string, current: number, total: number): string {
-	return template.replace('{current}', String(current)).replace('{total}', String(total));
+	const pad = (value: number) => String(value).padStart(2, '0');
+	return template.replace('{current}', pad(current)).replace('{total}', pad(total));
 }
 
 /**
- * Accessible portfolio lightbox: modal dialog semantics, Escape/arrow keys,
- * Tab focus trap, body scroll lock and focus restored to the opening thumbnail.
+ * Accessible portfolio lightbox v2: a dark editorial stage with a thumbnail
+ * rail. Modal dialog semantics, Escape/arrow/Home/End keys, Tab focus trap,
+ * body scroll lock and focus restored to the opening thumbnail.
  */
 export function Lightbox({
 	items,
@@ -34,6 +38,7 @@ export function Lightbox({
 	onClose,
 	onPrev,
 	onNext,
+	onGoTo,
 	returnFocusTo,
 }: LightboxProps) {
 	const dialogRef = useRef<HTMLDivElement>(null);
@@ -42,11 +47,11 @@ export function Lightbox({
 	const counterId = useId();
 	const item = items[index];
 
-	// Keep the latest handlers available to a mount-once keyboard listener.
-	const handlers = useRef({onClose, onPrev, onNext});
+	// Keep the latest handlers available to the mount-once key listener.
+	const handlers = useRef({onClose, onPrev, onNext, onGoTo, total: items.length});
 
 	useEffect(() => {
-		handlers.current = {onClose, onPrev, onNext};
+		handlers.current = {onClose, onPrev, onNext, onGoTo, total: items.length};
 	});
 
 	useEffect(() => {
@@ -61,19 +66,31 @@ export function Lightbox({
 		closeRef.current?.focus();
 
 		const onKeyDown = (event: KeyboardEvent) => {
+			const current = handlers.current;
+
 			if (event.key === 'Escape') {
 				event.preventDefault();
-				handlers.current.onClose();
+				current.onClose();
 				return;
 			}
 			if (event.key === 'ArrowLeft') {
 				event.preventDefault();
-				handlers.current.onPrev();
+				current.onPrev();
 				return;
 			}
 			if (event.key === 'ArrowRight') {
 				event.preventDefault();
-				handlers.current.onNext();
+				current.onNext();
+				return;
+			}
+			if (event.key === 'Home') {
+				event.preventDefault();
+				current.onGoTo(0);
+				return;
+			}
+			if (event.key === 'End') {
+				event.preventDefault();
+				current.onGoTo(current.total - 1);
 				return;
 			}
 			if (event.key !== 'Tab') return;
@@ -111,7 +128,8 @@ export function Lightbox({
 
 	return (
 		<div
-			className={styles.backdrop}
+			className={styles.root}
+			data-theme="dark"
 			onMouseDown={(event) => {
 				if (event.target === event.currentTarget) onClose();
 			}}
@@ -124,15 +142,21 @@ export function Lightbox({
 				aria-describedby={counterId}
 				className={styles.dialog}
 			>
-				<button
-					ref={closeRef}
-					type="button"
-					className={styles.close}
-					onClick={onClose}
-					aria-label={copy.close}
-				>
-					<Close width={20} height={20} />
-				</button>
+				<div className={styles.top}>
+					<p className={styles.counter} id={counterId} aria-live="polite">
+						{formatCounter(copy.counter, index + 1, items.length)}
+					</p>
+					<span className={styles.category}>{copy.filters[item.category]}</span>
+					<button
+						ref={closeRef}
+						type="button"
+						className={styles.close}
+						onClick={onClose}
+						aria-label={copy.close}
+					>
+						<Close width={20} height={20} />
+					</button>
+				</div>
 
 				<div className={styles.stage}>
 					<button
@@ -151,7 +175,7 @@ export function Lightbox({
 							alt={item.alt}
 							width={item.width}
 							height={item.height}
-							sizes="(max-width: 900px) 92vw, 70vw"
+							sizes="(max-width: 900px) 94vw, (max-width: 1400px) 72vw, 62vw"
 							className={styles.image}
 						/>
 					</div>
@@ -166,14 +190,32 @@ export function Lightbox({
 					</button>
 				</div>
 
-				<div className={styles.meta}>
-					<p className={styles.counter} id={counterId} aria-live="polite">
-						{formatCounter(copy.counter, index + 1, items.length)}
-					</p>
+				<div className={styles.bottom}>
 					<p className={styles.caption} id={captionId}>
 						{item.caption}
 					</p>
-					<p className={styles.category}>{copy.filters[item.category]}</p>
+
+					<ul className={styles.thumbs}>
+						{items.map((thumb, thumbIndex) => (
+							<li key={thumb.id} className={styles.thumbCell}>
+								<button
+									type="button"
+									className={styles.thumb}
+									aria-label={`${copy.open}: ${thumb.caption}`}
+									aria-current={thumbIndex === index ? 'true' : undefined}
+									onClick={() => onGoTo(thumbIndex)}
+								>
+									<Image
+										src={thumb.src}
+										alt=""
+										fill
+										sizes="72px"
+										className={styles.thumbImage}
+									/>
+								</button>
+							</li>
+						))}
+					</ul>
 				</div>
 			</div>
 		</div>

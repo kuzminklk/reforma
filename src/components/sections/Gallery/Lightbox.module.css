@@ -1,30 +1,31 @@
-/* Accessible lightbox for the portfolio. */
+/* Gallery lightbox v2 — dark editorial stage with a thumbnail rail. */
 
-.backdrop {
-	--lightbox-inset: clamp(0.75rem, 2.5vw, 2rem);
+.root {
+	--lightbox-inset: clamp(0.6rem, 2.2vw, 1.75rem);
 	position: fixed;
 	inset: 0;
 	z-index: 100;
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	display: grid;
+	place-items: center;
 	padding: var(--lightbox-inset);
-	background: rgb(22 17 16 / 88%);
-	backdrop-filter: blur(6px);
+	background:
+		radial-gradient(circle at 74% 12%, rgb(124 36 49 / 30%), transparent 46%),
+		rgb(22 17 16 / 93%);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
 	animation: backdrop-in var(--dur-fast) var(--ease-out);
 }
 
 .dialog {
-	position: relative;
-	display: flex;
-	flex-direction: column;
+	display: grid;
+	grid-template-rows: auto minmax(0, 1fr) auto;
 	width: 100%;
-	max-width: min(72rem, 100%);
-	max-height: calc(100dvh - var(--lightbox-inset) * 2);
+	max-width: min(68rem, 100%);
+	height: min(90dvh, 60rem);
 	overflow: hidden;
-	border: 1px solid rgb(251 246 239 / 14%);
+	border: 1px solid rgb(250 244 236 / 12%);
 	border-radius: var(--radius-lg);
-	background: var(--ink-900);
+	background: linear-gradient(158deg, var(--ink-900) 0%, var(--ink-950) 58%);
 	color: var(--sand-50);
 	box-shadow: var(--shadow-soft);
 	animation: dialog-in var(--dur) var(--ease-out);
@@ -39,22 +40,50 @@
 @keyframes dialog-in {
 	from {
 		opacity: 0;
-		transform: translateY(0.75rem) scale(0.985);
+		transform: translateY(0.75rem) scale(0.988);
 	}
 }
 
+/* Top bar ------------------------------------------------------------------ */
+
+.top {
+	display: flex;
+	align-items: center;
+	gap: clamp(0.65rem, 1.6vw, 1.1rem);
+	padding: clamp(0.75rem, 1.6vw, 1.05rem) clamp(0.9rem, 2.2vw, 1.6rem);
+	border-bottom: 1px solid rgb(250 244 236 / 10%);
+}
+
+.counter {
+	flex: 1;
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+	line-height: 1;
+	letter-spacing: 0.02em;
+	color: var(--rose-300);
+	font-variant-numeric: tabular-nums;
+}
+
+.category {
+	flex: none;
+	font-size: var(--fs-label);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.17em;
+	text-transform: uppercase;
+	color: rgb(250 244 236 / 55%);
+}
+
 .close {
-	position: absolute;
-	top: clamp(0.6rem, 1.5vw, 1rem);
-	right: clamp(0.6rem, 1.5vw, 1rem);
-	z-index: 2;
 	display: grid;
+	flex: none;
 	place-items: center;
-	width: 2.75rem;
-	height: 2.75rem;
-	border: 1px solid rgb(251 246 239 / 24%);
+	width: 2.6rem;
+	height: 2.6rem;
+	border: 1px solid rgb(250 244 236 / 20%);
 	border-radius: 50%;
-	background: rgb(22 17 16 / 55%);
+	background: transparent;
 	color: var(--sand-50);
 	transition:
 		background-color var(--dur-fast) var(--ease-out),
@@ -63,30 +92,31 @@
 }
 
 .close:hover {
-	background: var(--accent);
-	border-color: var(--accent);
+	background: var(--rose-600);
+	border-color: var(--rose-600);
 	color: var(--cream);
 }
 
-/* The stage flexes and never pushes the caption out of the dialog. */
+/* Stage -------------------------------------------------------------------- */
+
 .stage {
 	position: relative;
 	display: flex;
-	flex: 1 1 auto;
 	align-items: center;
 	justify-content: center;
 	min-height: 0;
 	overflow: hidden;
-	padding: clamp(2.6rem, 5vw, 3.5rem) clamp(2.9rem, 6vw, 5rem);
-	background: var(--ink-950);
+	padding: clamp(0.9rem, 2vw, 1.6rem) clamp(2.9rem, 6vw, 4.6rem);
+	background: radial-gradient(circle at 50% 42%, rgb(124 36 49 / 15%), transparent 62%);
 }
 
 .figure {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	width: 100%;
+	height: 100%;
 	min-height: 0;
-	max-width: 100%;
 }
 
 .image {
@@ -94,10 +124,11 @@
 	width: auto;
 	height: auto;
 	max-width: 100%;
-	max-height: calc(100dvh - var(--lightbox-inset) * 2 - 13rem);
+	max-height: 100%;
 	border-radius: var(--radius-sm);
-	animation: image-in var(--dur) var(--ease-out);
+	box-shadow: 0 40px 90px -34px rgb(0 0 0 / 72%);
 	object-fit: contain;
+	animation: image-in var(--dur) var(--ease-out);
 }
 
 @keyframes image-in {
@@ -112,11 +143,13 @@
 	z-index: 2;
 	display: grid;
 	place-items: center;
-	width: 2.9rem;
-	height: 2.9rem;
-	border: 1px solid rgb(251 246 239 / 24%);
+	width: clamp(2.6rem, 3.4vw, 3rem);
+	height: clamp(2.6rem, 3.4vw, 3rem);
+	border: 1px solid rgb(250 244 236 / 22%);
 	border-radius: 50%;
-	background: rgb(22 17 16 / 55%);
+	background: rgb(22 17 16 / 42%);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
 	color: var(--sand-50);
 	transform: translateY(-50%);
 	transition:
@@ -126,108 +159,126 @@
 }
 
 .nav:hover {
-	background: var(--accent);
-	border-color: var(--accent);
+	background: var(--rose-600);
+	border-color: var(--rose-600);
 	color: var(--cream);
 }
 
 .navPrev {
-	left: clamp(0.6rem, 1.5vw, 1.1rem);
+	left: clamp(0.55rem, 1.4vw, 1rem);
 }
 
 .navNext {
-	right: clamp(0.6rem, 1.5vw, 1.1rem);
+	right: clamp(0.55rem, 1.4vw, 1rem);
 }
 
 .navPrev svg {
 	transform: rotate(180deg);
 }
 
-.meta {
-	display: flex;
-	flex: none;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0.5rem clamp(1rem, 2.5vw, 2rem);
-	padding: clamp(1rem, 2vw, 1.5rem) clamp(1.15rem, 2.5vw, 2rem);
-	border-top: 1px solid rgb(251 246 239 / 12%);
-}
+/* Bottom bar --------------------------------------------------------------- */
 
-.counter {
-	font-size: var(--fs-label);
-	font-weight: 600;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	font-variant-numeric: tabular-nums;
-	color: rgb(251 246 239 / 60%);
+.bottom {
+	display: grid;
+	gap: clamp(0.6rem, 1.4vw, 0.9rem);
+	padding: clamp(0.85rem, 1.8vw, 1.25rem) clamp(0.9rem, 2.2vw, 1.6rem)
+		clamp(0.75rem, 1.6vw, 1.1rem);
+	border-top: 1px solid rgb(250 244 236 / 10%);
 }
 
 .caption {
-	flex: 1 1 16rem;
 	font-size: var(--fs-body);
-	line-height: 1.45;
+	font-weight: 500;
+	line-height: 1.4;
 	color: var(--sand-50);
 }
 
-.category {
-	padding: 0.32rem 0.75rem;
-	border: 1px solid rgb(251 246 239 / 22%);
-	border-radius: var(--radius-pill);
-	font-size: var(--fs-label);
-	font-weight: 500;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
-	color: rgb(251 246 239 / 72%);
+.thumbs {
+	display: flex;
+	align-items: center;
+	gap: clamp(0.3rem, 0.7vw, 0.45rem);
+	margin: 0;
+	padding: 0.1rem 0 0.25rem;
+	overflow-x: auto;
+	list-style: none;
+	scrollbar-width: none;
+	scroll-snap-type: x proximity;
+	overscroll-behavior-x: contain;
 }
+
+.thumbs::-webkit-scrollbar {
+	display: none;
+}
+
+.thumbCell {
+	flex: none;
+	scroll-snap-align: start;
+}
+
+.thumb {
+	position: relative;
+	display: block;
+	width: clamp(2.6rem, 4.4vw, 3.4rem);
+	aspect-ratio: 3 / 4;
+	overflow: hidden;
+	border: 1px solid transparent;
+	border-radius: var(--radius-xs);
+	opacity: 0.46;
+	filter: saturate(0.85);
+	transition:
+		opacity var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out);
+}
+
+.thumb:hover {
+	opacity: 0.85;
+}
+
+.thumb[aria-current='true'] {
+	border-color: var(--rose-300);
+	opacity: 1;
+	filter: none;
+}
+
+.thumbImage {
+	object-fit: cover;
+	object-position: 50% 38%;
+}
+
+/* Mobile ------------------------------------------------------------------- */
 
 @media (max-width: 560px) {
 	.dialog {
+		height: min(94dvh, 60rem);
 		border-radius: var(--radius-card);
 	}
 
 	.stage {
-		padding: 3rem 0.4rem 4.1rem;
-	}
-
-	.image {
-		max-height: calc(100dvh - var(--lightbox-inset) * 2 - 14rem);
+		padding: 0.6rem 0.5rem 3.9rem;
 	}
 
 	.nav {
 		top: auto;
-		bottom: 0.55rem;
+		bottom: 0.6rem;
 		transform: none;
 	}
 
 	.navPrev {
-		left: calc(50% - 3.6rem);
+		left: calc(50% - 3.1rem);
 	}
 
 	.navNext {
-		right: calc(50% - 3.6rem);
-	}
-
-	.meta {
-		gap: 0.4rem;
-		padding-block: 0.9rem;
-	}
-
-	.caption {
-		flex-basis: 100%;
-		order: 2;
-	}
-
-	.counter {
-		order: 1;
+		right: calc(50% - 3.1rem);
 	}
 
 	.category {
-		order: 3;
+		font-size: 0.6rem;
+		letter-spacing: 0.12em;
 	}
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.backdrop,
+	.root,
 	.dialog,
 	.image {
 		animation: none;

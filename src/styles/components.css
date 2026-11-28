@@ -292,9 +292,9 @@
 
 .logo__word {
 	font-family: var(--font-display);
-	font-size: 1.5rem;
+	font-size: 1.62rem;
 	font-weight: 600;
-	letter-spacing: -0.035em;
+	letter-spacing: -0.04em;
 }
 
 .logo__tagline {
@@ -680,7 +680,8 @@
 }
 
 .image-frame--arch {
-	border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 42% 42% var(--radius-lg) var(--radius-lg);
+	border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 42% 42% var(--radius-lg)
+		var(--radius-lg);
 }
 
 .image-frame--round {

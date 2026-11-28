@@ -162,41 +162,107 @@ export const en: LocaleContent = {
 		},
 	},
 	gallery: {
-		'waves-front': {alt: 'Блонд с мягкими волнами и укладкой', caption: 'Блонд с мягкими волнами'},
-		'waves-back': {alt: 'Сложное окрашивание: растяжка цвета и укладка', caption: 'Сложное окрашивание и укладка'},
-		'portrait-red': {alt: 'Женская стрижка и вечерняя укладка', caption: 'Стрижка и вечерняя укладка'},
-		'portrait-brunette': {alt: 'Стрижка средней длины с мягкими локонами', caption: 'Стрижка средней длины'},
-		'portrait-blonde': {alt: 'Тёплый блонд с мягкими волнами', caption: 'Тёплый блонд'},
-		'portrait-bob': {alt: 'Короткая стрижка боб с текстурой', caption: 'Короткая стрижка боб'},
-		'nails-nude': {alt: 'Нюдовый маникюр с глянцевым покрытием', caption: 'Нюдовый маникюр'},
-		'nails-white': {alt: 'Маникюр в светлых оттенках на молочном фоне', caption: 'Маникюр в светлых оттенках'},
-		'pedicure-pink': {alt: 'Педикюр с ярким розовым покрытием', caption: 'Педикюр с розовым покрытием'},
-		'kids-bow': {alt: 'Детская причёска с косичкой и бантом', caption: 'Детская причёска с бантом'},
-		'bride': {alt: 'Свадебный образ: макияж и причёска', caption: 'Свадебный образ'},
-		'updo': {alt: 'Причёска-ракушка на каре', caption: 'Причёска-ракушка'},
-		'hair-wash': {alt: 'Уход и мытьё головы в салоне', caption: 'Уход и мытьё головы'},
-		'beauty-macro': {alt: 'Макро-снимок макияжа и оформления бровей', caption: 'Макияж и брови'},
-		'men-cut': {alt: 'Мужская стрижка и оформление бороды', caption: 'Мужская стрижка и борода'},
-		'fade': {alt: 'Мужская стрижка с плавным переходом', caption: 'Мужская стрижка с переходом'},
+		'waves-front': {
+			alt: 'Blonde with soft waves and a blow-dry finish',
+			caption: 'Blonde with soft waves',
+		},
+		'waves-back': {
+			alt: 'Advanced colouring: a colour melt and styling',
+			caption: 'Advanced colouring and styling',
+		},
+		'portrait-red': {
+			alt: "Women's haircut and evening styling",
+			caption: 'Haircut and evening styling',
+		},
+		'portrait-brunette': {
+			alt: 'Medium-length haircut with soft curls',
+			caption: 'Medium-length haircut',
+		},
+		'portrait-blonde': {alt: 'Warm blonde with soft waves', caption: 'Warm blonde'},
+		'portrait-bob': {alt: 'Short textured bob haircut', caption: 'Short bob haircut'},
+		'nails-nude': {alt: 'Nude manicure with a glossy coating', caption: 'Nude manicure'},
+		'nails-white': {
+			alt: 'Manicure in light shades on a milky background',
+			caption: 'Manicure in light shades',
+		},
+		'pedicure-pink': {
+			alt: 'Pedicure with a vivid pink coating',
+			caption: 'Pedicure with pink coating',
+		},
+		'kids-bow': {
+			alt: "Children's hairstyle with a braid and bow",
+			caption: "Children's hairstyle with a bow",
+		},
+		bride: {alt: 'Bridal look: make-up and hairstyle', caption: 'Bridal look'},
+		updo: {alt: 'Shell updo on a bob', caption: 'Shell updo'},
+		'hair-wash': {
+			alt: 'Hair care and hair wash in the salon',
+			caption: 'Hair care and hair wash',
+		},
+		'beauty-macro': {
+			alt: 'Close-up of make-up and brow styling',
+			caption: 'Make-up and brows',
+		},
+		'men-cut': {
+			alt: "Men's haircut and beard shaping",
+			caption: "Men's haircut and beard",
+		},
+		fade: {
+			alt: "Men's haircut with a smooth fade",
+			caption: "Men's haircut with a fade",
+		},
 	},
 	additionalServices: {
-		brows: {title: 'Брови и ресницы', lead: 'Коррекция и окрашивание бровей, ламинирование, наращивание ресниц — образ, который держится.'},
-		cosmetology: {title: 'Косметология', lead: 'Уход за лицом и чистки у косметолога: кожа, которой не нужен фильтр.'},
+		brows: {
+			title: 'Brows and lashes',
+			lead: 'Brow shaping and tinting, lamination, lash extensions — a look that holds.',
+		},
+		cosmetology: {
+			title: 'Cosmetology',
+			lead: 'Facial treatments and professional clean-ups — skin that needs no filter.',
+		},
 	},
 	instagram: {
-		'transfer': {caption: 'Бесплатный трансфер до салона при записи на комплекс от 200 BYN. Приезжайте как королева — логистику мы берём на себя.'},
-		'nasya': {caption: 'Наша Настя и её работа: стрижка, укладка и макияж для особого вечера.'},
-		'colouring': {caption: 'Сложное окрашивание от стилиста Reforma: мягкий блонд с растяжкой цвета.'},
-		'anniversary': {caption: '5 лет вместе! Спасибо каждому, кто был с нами эти годы.'},
-		'bride': {caption: 'Красивые клиенты салона Reforma: свадебный макияж и причёска.'},
-		'kids': {caption: 'Причёски, которые подчеркнут индивидуальность, — даже для самых маленьких гостей.'},
-		'care': {caption: 'Сделано с любовью: уход, мытьё и укладка, после которых волосы не узнать.'},
-		'cosmetology': {caption: 'Чувствую себя женщиной: косметология и уход за лицом в Reforma.'},
-		'updo': {caption: 'Причёска-ракушка на каре — форма, которая держится весь вечер.'},
-		'nails': {caption: 'Идеальный френч с долговременным покрытием — классика, которая всегда уместна.'},
+		transfer: {
+			caption:
+				'A free transfer to the salon when you book a package from 200 BYN. Arrive like a queen — we will take care of the logistics.',
+		},
+		nasya: {
+			caption:
+				'Our Nastya and her work: a haircut, styling and make-up for a special evening.',
+		},
+		colouring: {
+			caption: 'Advanced colouring by a Reforma stylist: soft blonde with a colour melt.',
+		},
+		anniversary: {
+			caption: '5 years together! Thank you to everyone who has been with us along the way.',
+		},
+		bride: {caption: 'Beautiful Reforma clients: bridal make-up and hair.'},
+		kids: {
+			caption: 'Hairstyles that bring out individuality — even for our youngest guests.',
+		},
+		care: {
+			caption: 'Made with love: care, washing and styling that leave hair transformed.',
+		},
+		cosmetology: {
+			caption: 'I feel like a woman: cosmetology and facial care at Reforma.',
+		},
+		updo: {caption: 'A shell updo on a bob — a shape that holds all evening.'},
+		nails: {
+			caption:
+				'A perfect French manicure with a long-wear coating — a classic that is always right.',
+		},
 	},
 	promotions: {
-		transfer: {title: 'Трансфер в подарок', body: 'При записи на комплекс услуг от 200 BYN мы оплачиваем такси до салона: покажите стоимость поездки в приложении, и мы вычтем её из чека.', action: 'Записаться'},
-		certificate: {title: 'Подарочный сертификат', body: 'Подарите заботу: сертификат Reforma на любую сумму — для мамы, подруги или себя. Оформляем в салоне и онлайн.', action: 'Узнать подробнее'},
+		transfer: {
+			title: 'Complimentary transfer',
+			body: 'Book a package of services from 200 BYN and we will pay for your taxi to the salon: show the fare in the app and we will deduct it from your bill.',
+			action: 'Book now',
+		},
+		certificate: {
+			title: 'Gift certificate',
+			body: 'Give the gift of care: a Reforma certificate for any amount — for your mum, a friend or yourself. We issue them in the salon and online.',
+			action: 'Find out more',
+		},
 	},
 };

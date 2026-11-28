@@ -12,6 +12,12 @@ const dayMap: Record<string, string> = {
 	sun: 'Sunday',
 };
 
+const slogans: Record<LocaleCode, string> = {
+	ru: 'Reформа — всё лучшее здесь',
+	be: 'Reforma — усё лепшае тут',
+	en: 'Reforma — all the best is here',
+};
+
 /** BeautySalon structured data for search engines. */
 export function buildSalonJsonLd(locale: LocaleCode): Record<string, unknown> {
 	const address = getAddressParts(locale);
@@ -24,7 +30,7 @@ export function buildSalonJsonLd(locale: LocaleCode): Record<string, unknown> {
 		name: salon.name,
 		alternateName: salon.nameRu,
 		url: `${site.url}/${locale}`,
-		image: `${site.url}/images/works/work-16.jpg`,
+		image: `${site.url}/images/v2/hero/hero-waves.jpg`,
 		logo: `${site.url}/icon.svg`,
 		telephone: salon.phone,
 		priceRange: 'BYN',
@@ -45,7 +51,9 @@ export function buildSalonJsonLd(locale: LocaleCode): Record<string, unknown> {
 				opens: entry.open,
 				closes: entry.close,
 			})),
-		sameAs: [salon.instagram, bookingUrl],
+		sameAs: [salon.instagram, bookingUrl, salon.mapUrl],
+		foundingDate: '2021',
+		slogan: slogans[locale],
 		aggregateRating: {
 			'@type': 'AggregateRating',
 			ratingValue: salon.stats.rating,

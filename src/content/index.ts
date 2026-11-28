@@ -65,8 +65,10 @@ export function getAdditionalServices(locale: string): AdditionalServiceView[] {
 
 /* Specialists ------------------------------------------------------------- */
 
-export interface SpecialistView
-	extends Omit<SpecialistSeed, 'role' | 'bio' | 'specialties' | 'workImage'> {
+export interface SpecialistView extends Omit<
+	SpecialistSeed,
+	'role' | 'bio' | 'specialties' | 'workImage'
+> {
 	role: string;
 	bio: string;
 	specialties: readonly string[];

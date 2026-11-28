@@ -1,0 +1,75 @@
+/* Fact strip — slim numbered band under the hero. */
+
+.strip {
+	position: relative;
+	padding-block: clamp(1.8rem, 3.5vw, 2.8rem);
+	background: var(--cream);
+	border-bottom: 1px solid var(--border);
+}
+
+.inner {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: clamp(1.4rem, 3vw, 3rem);
+}
+
+.label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.7rem;
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--text-muted);
+	white-space: nowrap;
+}
+
+.dot {
+	width: 0.45rem;
+	height: 0.45rem;
+	transform: rotate(45deg);
+	background: var(--accent);
+}
+
+.grid {
+	display: grid;
+	flex: 1;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: clamp(1rem, 2.4vw, 2.6rem);
+	max-width: 56rem;
+}
+
+.item {
+	display: flex;
+	flex-direction: column-reverse;
+	gap: 0.25rem;
+}
+
+.value {
+	margin: 0;
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-size: clamp(1.9rem, 2.9vw, 2.7rem);
+	font-weight: 500;
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--text);
+}
+
+@media (max-width: 47.99rem) {
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 1.4rem 1.2rem;
+	}
+}
+
+@media (max-width: 30rem) {
+	.inner {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1.4rem;
+	}
+}

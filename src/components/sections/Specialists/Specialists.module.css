@@ -1,26 +1,49 @@
-/* Specialists — six typographic master cards on warm tinted surfaces. */
+/* Specialists v2 — staggered editorial work cards on warm sand. */
+
+.head {
+	margin-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+/* Staggered grid --------------------------------------------------------- */
 
 .cards {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: clamp(1rem, 1.6vw, 1.5rem);
-	margin-top: clamp(2rem, 4vw, 3.25rem);
+	gap: clamp(1rem, 1.8vw, 1.6rem);
+	align-items: start;
 }
 
-@media (min-width: 700px) {
+@media (min-width: 680px) {
 	.cards {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
+
+	.cell:nth-child(2n) {
+		margin-top: clamp(1.25rem, 3vw, 2.25rem);
+	}
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1160px) {
 	.cards {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	.cell:nth-child(2n) {
+		margin-top: 0;
+	}
+
+	.cell:nth-child(3n + 2) {
+		margin-top: clamp(1.75rem, 3.6vw, 3.4rem);
+	}
+
+	.cell:nth-child(3n) {
+		margin-top: clamp(0.4rem, 1.1vw, 1rem);
 	}
 }
 
 .cell {
 	display: flex;
+	min-width: 0;
 }
 
 .reveal {
@@ -28,17 +51,17 @@
 	width: 100%;
 }
 
+/* Card ------------------------------------------------------------------- */
+
 .card {
 	position: relative;
 	display: flex;
-	flex: 1;
 	flex-direction: column;
-	gap: clamp(0.85rem, 1.4vw, 1.1rem);
+	width: 100%;
 	min-width: 0;
 	overflow: hidden;
-	padding: clamp(1.4rem, 2.3vw, 2rem);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-card);
+	padding: clamp(0.45rem, 0.75vw, 0.7rem);
+	padding-bottom: 0;
 	transition:
 		transform var(--dur) var(--ease-out),
 		box-shadow var(--dur) var(--ease-out),
@@ -46,55 +69,157 @@
 }
 
 .card:hover {
-	transform: translateY(-4px);
+	transform: translateY(-5px);
 	border-color: var(--border-strong);
-	box-shadow: var(--shadow-card);
+	box-shadow: var(--shadow-soft);
 }
 
-.tint0 {
-	background: var(--cream);
+/* Photo: vivid work image with a rose tint and the works caption. Varying
+   crops/heights keep the grid magazine-like. */
+.photo {
+	position: relative;
+	overflow: hidden;
+	aspect-ratio: 4 / 5;
+	border-radius: calc(var(--radius-card) - 0.45rem);
+	background: var(--sand-200);
 }
 
-.tint1 {
-	background: var(--sand-50);
+.photo0 {
+	aspect-ratio: 1;
 }
 
-.tint2 {
-	background: var(--accent-wash);
+.photo0 img {
+	object-position: 50% 12%;
+}
+
+.photo1 {
+	aspect-ratio: 4 / 5;
+}
+
+.photo1 img {
+	object-position: 50% 46%;
+}
+
+.photo2 {
+	aspect-ratio: 1;
+}
+
+.photo2 img {
+	object-position: 50% 26%;
+}
+
+.photo3 {
+	aspect-ratio: 4 / 3;
+}
+
+.photo3 img {
+	object-position: 50% 55%;
+}
+
+.photo4 {
+	aspect-ratio: 16 / 11;
+}
+
+.photo4 img {
+	object-position: 42% 52%;
+}
+
+.photo5 {
+	aspect-ratio: 4 / 5;
+}
+
+.photo5 img {
+	object-position: 50% 32%;
+}
+
+.card:hover .photo img,
+.card:focus-within .photo img {
+	transform: scale(1.045);
+}
+
+.worksTag {
+	position: absolute;
+	left: 0.7rem;
+	bottom: 0.7rem;
+	z-index: 1;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.32rem 0.62rem;
+	border-radius: var(--radius-pill);
+	background: color-mix(in srgb, var(--cream) 84%, transparent);
+	-webkit-backdrop-filter: blur(8px);
+	backdrop-filter: blur(8px);
+	color: var(--ink-900);
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.14em;
+	line-height: 1;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+
+.worksTag::before {
+	content: '';
+	width: 0.3rem;
+	height: 0.3rem;
+	background: var(--accent);
+	transform: rotate(45deg);
+}
+
+/* Card body -------------------------------------------------------------- */
+
+.body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: clamp(0.55rem, 0.9vw, 0.8rem);
+	padding: clamp(0.95rem, 1.6vw, 1.3rem) clamp(0.5rem, 0.9vw, 0.8rem)
+		clamp(0.75rem, 1.2vw, 0.95rem);
 }
 
 .cardHead {
 	display: flex;
-	align-items: flex-start;
+	align-items: flex-end;
 	justify-content: space-between;
-	gap: 1rem;
+	gap: 0.7rem;
+}
+
+.identity {
+	display: flex;
+	flex-direction: column;
+	gap: 0.2rem;
+	min-width: 0;
 }
 
 .role {
-	padding-top: 0.35rem;
 	font-size: var(--fs-label);
 	font-weight: 600;
-	line-height: 1.4;
+	line-height: 1.35;
 	letter-spacing: 0.14em;
 	text-transform: uppercase;
-	color: var(--text-muted);
+	color: var(--accent);
+}
+
+.name {
+	font-family: var(--font-display);
+	font-size: var(--fs-h3);
+	font-weight: 500;
+	line-height: 1.08;
+	letter-spacing: -0.028em;
 }
 
 .monogram {
 	flex: none;
 	font-family: var(--font-script);
-	font-size: clamp(2.9rem, 4.4vw, 3.9rem);
+	font-size: clamp(2.5rem, 3.4vw, 3.3rem);
 	font-weight: 500;
-	line-height: 0.72;
+	line-height: 0.68;
 	letter-spacing: 0.01em;
 	color: var(--accent);
+	opacity: 0.9;
+	margin-bottom: -0.12rem;
 	user-select: none;
-}
-
-.name {
-	font-size: var(--fs-h3);
-	font-weight: 500;
-	letter-spacing: -0.02em;
 }
 
 .bio {
@@ -104,16 +229,17 @@
 	color: var(--text-muted);
 }
 
-.specialties {
+.chips {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0.35rem;
 }
 
-.specialty {
-	padding: 0.3rem 0.65rem;
+.chip {
+	padding: 0.3rem 0.62rem;
 	border: 1px solid var(--border);
 	border-radius: var(--radius-pill);
+	background: color-mix(in srgb, var(--sand-50) 60%, transparent);
 	font-size: var(--fs-label);
 	font-weight: 500;
 	line-height: 1.4;
@@ -121,11 +247,14 @@
 	color: var(--text-muted);
 }
 
-.cardFooter {
+/* Rating + booking ------------------------------------------------------- */
+
+.footer {
 	display: flex;
 	flex-direction: column;
-	gap: 0.8rem;
-	padding-top: clamp(0.9rem, 1.6vw, 1.2rem);
+	gap: 0.75rem;
+	margin-top: auto;
+	padding-top: clamp(0.8rem, 1.3vw, 1rem);
 	border-top: 1px solid var(--border);
 }
 
@@ -133,16 +262,7 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.3rem 0.7rem;
-}
-
-.ratingText {
-	display: inline-flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0.3rem;
-	font-size: var(--fs-small);
-	color: var(--text-muted);
+	gap: 0.25rem 0.55rem;
 }
 
 .ratingValue {
@@ -153,29 +273,49 @@
 	font-variant-numeric: tabular-nums;
 }
 
-.ratingDivider {
-	color: var(--text-faint);
+.ratingCount {
+	font-size: var(--fs-small);
+	color: var(--text-muted);
+}
+
+.noReviews {
+	font-size: var(--fs-small);
+	color: var(--text-muted);
 }
 
 .book {
 	width: 100%;
-	margin-top: auto;
 }
 
 .note {
-	max-width: 46rem;
+	display: flex;
+	gap: 0.6rem;
 	margin-top: clamp(1.75rem, 3vw, 2.5rem);
 	padding-top: clamp(1.1rem, 2vw, 1.5rem);
 	border-top: 1px solid var(--border);
-	font-size: var(--fs-label);
-	font-weight: 500;
-	letter-spacing: 0.1em;
-	text-transform: uppercase;
+	font-size: var(--fs-small);
+	line-height: 1.6;
 	color: var(--text-muted);
+}
+
+.note::before {
+	content: '';
+	flex: none;
+	width: 0.3rem;
+	height: 0.3rem;
+	margin-top: 0.55rem;
+	background: var(--accent-soft);
+	transform: rotate(45deg);
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.card:hover {
+		transform: none;
+		box-shadow: var(--shadow-card);
+	}
+
+	.card:hover .photo img,
+	.card:focus-within .photo img {
 		transform: none;
 	}
 }

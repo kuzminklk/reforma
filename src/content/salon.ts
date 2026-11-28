@@ -17,6 +17,7 @@ export const salon = {
 	instagram: 'https://www.instagram.com/reforma_salon/',
 	instagramHandle: '@reforma_salon',
 	dikidiShopId: '1901941',
+	bookingShortUrl: 'https://dikidi.ru/1901941',
 	mapUrl:
 		'https://www.google.com/maps/search/?api=1&query=' +
 		encodeURIComponent('Волковыск, улица Карла Маркса, 3'),
@@ -44,6 +45,14 @@ export const salon = {
 		rating: 5,
 		ratingsCount: 179,
 		reviewsCount: 81,
+	},
+	signature: {
+		foundedYear: 2021,
+		anniversaryYears: 5,
+		instagramFollowers: 1918,
+		instagramPosts: 200,
+		servicesCount: 61,
+		transferThresholdByn: 200,
 	},
 } as const;
 

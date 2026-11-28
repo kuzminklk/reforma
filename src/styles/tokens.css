@@ -1,13 +1,14 @@
-/* Design tokens — warm sand, ink and terracotta editorial palette. */
+/* Design tokens v2 — warm sand editorial with the salon's rosewood signature. */
 
 :root {
 	/* Surface */
-	--sand-50: #fbf6ef;
-	--sand-100: #f6eee3;
-	--sand-200: #efe3d3;
-	--sand-300: #e4d3be;
-	--sand-400: #d3bca3;
-	--cream: #fffdf8;
+	--sand-50: #faf4ec;
+	--sand-100: #f5ece0;
+	--sand-200: #efe1d0;
+	--sand-300: #e3d0ba;
+	--sand-400: #d0b79d;
+	--cream: #fffcf7;
+	--cream-warm: #fdf7ef;
 
 	/* Ink */
 	--ink-950: #161110;
@@ -18,11 +19,27 @@
 	--ink-400: #94827a;
 	--ink-300: #b9a99e;
 
-	/* Accent */
-	--accent: #b1512f;
-	--accent-deep: #8e3e22;
-	--accent-soft: #d98a66;
-	--accent-wash: #f0d9c9;
+	/* Signature rosewood — drawn from the salon's real pink walls and logo */
+	--rose-950: #3e0e16;
+	--rose-900: #5a1620;
+	--rose-800: #6c1d29;
+	--rose-700: #7c2431;
+	--rose-600: #8e2f3c;
+	--rose-500: #a64b58;
+	--rose-400: #bd6f7b;
+	--rose-300: #d7a3aa;
+	--rose-200: #ebd3d6;
+	--rose-100: #f5e6e7;
+	--rose-50: #faf0f0;
+
+	/* Accent (single signature accent) */
+	--accent: var(--rose-600);
+	--accent-deep: var(--rose-800);
+	--accent-soft: var(--rose-400);
+	--accent-wash: var(--rose-100);
+
+	/* Warm clay — kept for subtle secondary accents only */
+	--clay: #a2503a;
 
 	/* Semantic */
 	--bg: var(--sand-50);
@@ -31,29 +48,32 @@
 	--text: var(--ink-950);
 	--text-muted: var(--ink-500);
 	--text-faint: var(--ink-400);
-	--border: rgb(22 17 16 / 12%);
+	--border: rgb(22 17 16 / 11%);
 	--border-strong: rgb(22 17 16 / 22%);
+	--border-rose: rgb(124 36 49 / 22%);
 
 	/* Typography */
 	--font-display: var(--font-manrope), 'Manrope', system-ui, sans-serif;
 	--font-body: var(--font-manrope), 'Manrope', system-ui, sans-serif;
 	--font-script: var(--font-caveat), 'Caveat', cursive;
-	--font-serif: 'Cormorant Garamond', Georgia, serif;
+	--font-serif: var(--font-cormorant), 'Cormorant Garamond', Georgia, serif;
 
-	--fs-hero: clamp(2.9rem, 8vw, 6.9rem);
-	--fs-display: clamp(2.3rem, 5.2vw, 4.5rem);
-	--fs-h2: clamp(1.85rem, 3.4vw, 3rem);
-	--fs-h3: clamp(1.2rem, 1.7vw, 1.55rem);
-	--fs-lead: clamp(1.02rem, 1.3vw, 1.22rem);
+	--fs-hero: clamp(3.2rem, 8.6vw, 7.6rem);
+	--fs-display: clamp(2.5rem, 5.6vw, 5rem);
+	--fs-statement: clamp(2rem, 4.3vw, 3.9rem);
+	--fs-h2: clamp(1.9rem, 3.4vw, 3.1rem);
+	--fs-h3: clamp(1.2rem, 1.7vw, 1.6rem);
+	--fs-lead: clamp(1.05rem, 1.35vw, 1.28rem);
 	--fs-body: clamp(0.98rem, 1.05vw, 1.06rem);
 	--fs-small: clamp(0.83rem, 0.9vw, 0.9rem);
 	--fs-label: clamp(0.66rem, 0.72vw, 0.74rem);
+	--fs-mono: clamp(0.7rem, 0.78vw, 0.8rem);
 
 	/* Layout */
-	--container: 84rem;
+	--container: 86rem;
 	--container-narrow: 58rem;
-	--gutter: clamp(1.15rem, 4vw, 3.5rem);
-	--section-y: clamp(4.5rem, 9vw, 8.5rem);
+	--gutter: clamp(1.15rem, 4vw, 3.75rem);
+	--section-y: clamp(5rem, 10vw, 10rem);
 	--header-h: 4.75rem;
 	--header-offset: clamp(0.6rem, 1.6vw, 1.1rem);
 
@@ -62,16 +82,19 @@
 	--radius-sm: 0.85rem;
 	--radius-card: 1.4rem;
 	--radius-lg: 2rem;
+	--radius-xl: 2.6rem;
 	--radius-pill: 999px;
 
 	/* Elevation */
-	--shadow-soft: 0 30px 70px -38px rgb(57 36 22 / 45%);
-	--shadow-card: 0 18px 44px -30px rgb(57 36 22 / 38%);
-	--shadow-header: 0 18px 40px -30px rgb(57 36 22 / 60%);
+	--shadow-soft: 0 34px 80px -40px rgb(57 28 20 / 42%);
+	--shadow-card: 0 20px 50px -32px rgb(57 28 20 / 38%);
+	--shadow-header: 0 18px 40px -30px rgb(57 28 20 / 60%);
+	--shadow-photo: 0 50px 110px -48px rgb(62 14 22 / 55%);
 
 	/* Motion */
 	--ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
 	--ease-in-out: cubic-bezier(0.65, 0.05, 0.36, 1);
+	--ease-luxe: cubic-bezier(0.16, 1, 0.3, 1);
 	--dur-fast: 0.22s;
 	--dur: 0.42s;
 	--dur-slow: 0.9s;
@@ -86,9 +109,11 @@
 	--text: var(--sand-50);
 	--text-muted: var(--ink-300);
 	--text-faint: var(--ink-400);
-	--border: rgb(251 246 239 / 14%);
-	--border-strong: rgb(251 246 239 / 26%);
-	--accent: #d07a52;
-	--accent-deep: #e39a74;
+	--border: rgb(250 244 236 / 14%);
+	--border-strong: rgb(250 244 236 / 26%);
+	--accent: #d99aa2;
+	--accent-deep: #e7b3ba;
+	--accent-wash: rgb(217 154 162 / 12%);
 	--shadow-soft: 0 30px 70px -40px rgb(0 0 0 / 70%);
+	--shadow-photo: 0 50px 110px -48px rgb(0 0 0 / 70%);
 }

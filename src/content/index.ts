@@ -1,21 +1,24 @@
-import {services, serviceCategories} from './services';
-import type {ServiceSeed} from './services';
+import {services, serviceCategories, additionalServices} from './services';
+import type {AdditionalServiceSeed, ServiceSeed} from './services';
 import {specialists} from './specialists';
 import type {SpecialistSeed} from './specialists';
 import {reviews} from './reviews';
 import type {ReviewSeed} from './reviews';
 import {gallery} from './gallery';
 import type {GallerySeed} from './gallery';
+import {instagramPosts} from './instagram';
+import type {InstagramSeed} from './instagram';
+import {certificatePromotion, transferPromotion} from './promotions';
+import type {PromotionSeed} from './promotions';
 import {be} from './locales/be';
 import {en} from './locales/en';
 import type {LocaleContent} from './locale-content';
 import type {GalleryCategory, LocaleCode, ServiceCategoryId} from './types';
-import {toLocaleCode} from './locale';
 
 const overrides: Record<LocaleCode, LocaleContent | null> = {ru: null, be, en};
 
 function resolve(locale: string): LocaleCode {
-	return toLocaleCode(locale);
+	return locale === 'be' || locale === 'en' ? locale : 'ru';
 }
 
 /* Services ---------------------------------------------------------------- */
@@ -46,12 +49,28 @@ export function getServiceCategories(locale: string): ServiceCategoryView[] {
 	}));
 }
 
+export interface AdditionalServiceView extends AdditionalServiceSeed {
+	title: string;
+	lead: string;
+}
+
+export function getAdditionalServices(locale: string): AdditionalServiceView[] {
+	const content = overrides[resolve(locale)];
+	return additionalServices.map((service) => ({
+		...service,
+		title: content?.additionalServices[service.id].title ?? service.title,
+		lead: content?.additionalServices[service.id].lead ?? service.lead,
+	}));
+}
+
 /* Specialists ------------------------------------------------------------- */
 
-export interface SpecialistView extends Omit<SpecialistSeed, 'role' | 'bio' | 'specialties'> {
+export interface SpecialistView
+	extends Omit<SpecialistSeed, 'role' | 'bio' | 'specialties' | 'workImage'> {
 	role: string;
 	bio: string;
 	specialties: readonly string[];
+	workImage: {src: string; width: number; height: number};
 }
 
 export function getSpecialists(locale: string): SpecialistView[] {
@@ -105,6 +124,41 @@ export function getGallery(locale: string): GalleryView[] {
 			...item,
 			alt: override?.alt ?? item.alt,
 			caption: override?.caption ?? item.caption,
+		};
+	});
+}
+
+/* Instagram feed ---------------------------------------------------------- */
+
+export interface InstagramView extends Omit<InstagramSeed, 'caption'> {
+	caption: string;
+}
+
+export function getInstagramPosts(locale: string): InstagramView[] {
+	const content = overrides[resolve(locale)];
+	return instagramPosts.map((post) => ({
+		...post,
+		caption: content?.instagram[post.id].caption ?? post.caption,
+	}));
+}
+
+/* Promotions -------------------------------------------------------------- */
+
+export interface PromotionView extends Omit<PromotionSeed, 'title' | 'body' | 'action'> {
+	title: string;
+	body: string;
+	action: string;
+}
+
+export function getPromotions(locale: string): PromotionView[] {
+	const content = overrides[resolve(locale)];
+	return [transferPromotion, certificatePromotion].map((promotion) => {
+		const override = content?.promotions[promotion.id];
+		return {
+			...promotion,
+			title: override?.title ?? promotion.title,
+			body: override?.body ?? promotion.body,
+			action: override?.action ?? promotion.action,
 		};
 	});
 }

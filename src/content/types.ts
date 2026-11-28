@@ -8,4 +8,4 @@ export type Localized = Record<LocaleCode, string>;
 export type ServiceCategoryId = 'hair' | 'coloring' | 'nails' | 'massage' | 'endospheres';
 
 /** Gallery filters. */
-export type GalleryCategory = 'hair' | 'color' | 'nails' | 'barber' | 'kids';
+export type GalleryCategory = 'hair' | 'color' | 'nails' | 'barber' | 'kids' | 'brows';

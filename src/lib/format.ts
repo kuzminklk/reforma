@@ -32,3 +32,15 @@ export function formatReviewDate(isoDate: string, locale: string): string {
 		timeZone: 'Europe/Minsk',
 	}).format(date);
 }
+
+/**
+ * Server-side formatting for animated statistic numbers. The final string is
+ * computed on the server so the first client render is byte-identical (Node and
+ * browser ICU builds can differ, e.g. for the Belarusian locale).
+ */
+export function formatStatValue(value: number, locale: string, decimals = 0): string {
+	return new Intl.NumberFormat(locale === 'be' ? 'be' : locale, {
+		minimumFractionDigits: decimals,
+		maximumFractionDigits: decimals,
+	}).format(value);
+}

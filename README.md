@@ -89,8 +89,9 @@ Belarusian and English translators, documents and QA).
 7. Translated the v2 additions and re-verified the build, three locales,
    responsive layout, interactions, accessibility and live deployment — see
    [docs/qa/2026-11-28-v2-redesign.md](docs/qa/2026-11-28-v2-redesign.md)
-8. Published v2 to Vercel: project `reforma-salon`, final commit `aa905fa`,
-   deployment `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr`, live at
+8. Published v2 to Vercel: project `reforma-salon`, commit `aa905fa`
+   (deployment `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr`) and the QA-fix commit
+   `ddbe330` (accessible hero `h1` name + locale-aware stat formatting), live at
    <https://reforma-salon.vercel.app>
 
 ### Pages
@@ -120,11 +121,10 @@ no secondary route structure — this is intentionally a single-page site
   from 200 BYN) with the salon; the values are a November 2026 snapshot
 - Obtain written confirmation for publishing the 16 portfolio photos, the 10
   Instagram posts and the eight guest reviews
-- Address the v2 QA findings tracked with file references in
-  [docs/qa/2026-11-28-v2-redesign.md](docs/qa/2026-11-28-v2-redesign.md):
-  localize the count-up number formatting for EN, fix the hero `h1` accessible
-  name, stop presenting stock atmosphere photos as the team / a master's work,
-  and complete the image-credits table
+- All v2 QA findings (D1–D9) were fixed in commits `ddbe330`, `b7b2be3` and
+  `ebaaa0c` and re-verified; the open items are the client confirmations,
+  Lighthouse/axe-core and CI visual-regression checks listed below. See
+  [docs/qa/2026-11-28-v2-redesign.md](docs/qa/2026-11-28-v2-redesign.md)
 - Replace the remaining stock atmosphere photographs with salon photography
   when the salon supplies more material
 - Add real master portraits only if the salon supplies verified photographs
@@ -214,7 +214,7 @@ The project is also a submodule of `kuzminklk/artificial-intelligence` at
 messages/            ru.json (source), be.json, en.json — every UI string
 public/
   images/v2/         v2 photography: hero/, about/, services/, editorial/,
-                     gallery/, instagram/, promo/, brand/, contact/ (52 files)
+                     gallery/, instagram/, promo/, brand/, contact/ (41 files)
   icon-512.png       PWA icon (the vector mark lives at src/app/icon.svg)
   og/                Open Graph share image (1200×630)
 scripts/             i18n parity check
@@ -267,8 +267,11 @@ The site is live on Vercel at **<https://reforma-salon.vercel.app>**: project
 `reforma-salon` (id `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team
 `kuzminklk-projects`), git-connected to `kuzminklk/reforma` with production
 branch `main`. Production history: v1 deployment `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V`
-(commit `f0d7854`), QA-fix rebuilds `50d08be`/`8a3ab85`, and the v2 redesign
-deployment `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` from commit `aa905fa` (READY). Each
+(commit `f0d7854`), QA-fix rebuilds `50d08be`/`8a3ab85`, the v2 redesign deployment
+`dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` from commit `aa905fa`, the v2 QA-fix build
+from `ddbe330`, and the final photography/contrast fix build
+`dpl_3nenbFh1BFrZm5BPDSFeRFrwL13b` from commit `b7b2be3`, plus the D8/D9 fix
+build from commit `ebaaa0c` (READY; deployment id in the ops runbook). Each
 locale is statically prerendered (`generateStaticParams` over `ru`, `be`, `en`);
 there is no server function, no database and no required environment variable.
 Settings use the Next.js defaults detected by Vercel: build command `pnpm build`,

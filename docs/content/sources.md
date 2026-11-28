@@ -26,7 +26,7 @@ snapshot of public sources, not a signed-off brand book.
 | Reviews         | 8 published reviews: 6 DIKIDI, 2 Google                                                |
 | Promotions      | Free taxi transfer for bookings from 200 BYN; gift certificates                        |
 | Booking         | DIKIDI profile `reforma_salon_krasoty_1901941`                                         |
-| Photography     | 52 assets in `public/images/v2/`; credits in [image credits](image-credits.md)         |
+| Photography     | 41 assets in `public/images/v2/`; credits in [image credits](image-credits.md)         |
 
 ## Sources
 
@@ -60,10 +60,11 @@ snapshot of public sources, not a signed-off brand book.
   session covered the profile grid, reels and highlights: the raw import
   manifest contains ~85 media items. From it, **10 posts** were curated into
   `src/content/instagram.ts` (each with image, likes, ISO date, caption and
-  permalink) and the remaining **52 image assets** in `public/images/v2/` were
-  downloaded, resized and committed (hero, about, services, gallery,
-  promotions, contact, brand mark). The original manifest with full captions and
-  likes is kept outside the repository.
+  permalink) and the final **41-image library** in `public/images/v2/` was
+  downloaded, resized and committed (35 Instagram assets, 3 licensed Unsplash
+  atmosphere photos, the salon avatar and 2 DIKIDI barber photos). The unused
+  atmosphere exports were pruned in commit `b7b2be3`. The original import
+  manifest with full captions and likes is kept outside the repository.
 - Instagram is a link target only in the UI (feed, gallery CTA, contact); no
   Instagram embed, script or CDN hotlink is used.
 - **Do not invent Instagram content.** Every post shown exists in

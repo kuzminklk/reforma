@@ -93,8 +93,9 @@ are the only dark areas.
 | `--ink-400` on `--cream`             | 3.58:1  | **faint** — large/decoration only |
 
 Text placed directly over photography (gallery captions/categories, Instagram
-date badges) is not covered by this table: a 42% bottom tint (`.image-tint`) is
-not enough over bright photos — tracked as a QA defect (D6 in the v2 report).
+date badges) is not covered by this table, so it carries its own legibility
+scrim: the gallery tint reaches 88% at the caption line and the Instagram veil
+82%, with cream text and a soft text-shadow (D6, fixed in `b7b2be3`).
 
 ## Surfaces and rhythm
 
@@ -198,10 +199,12 @@ React primitives in `src/components/ui/`: `Button`, `SectionHeading`,
 - Sources: the salon's Instagram `@reforma_salon` (captured 2026-11-28) and the
   DIKIDI work gallery, plus licensed Unsplash atmosphere photos — see
   [image credits](../content/image-credits.md).
-- 52 assets in `public/images/v2/` (hero 4, about 4, services 6, editorial 8,
-  gallery 16, instagram 10, promo 1, brand 1, contact 2). They are rendered
+- 41 assets in `public/images/v2/` (hero 2, about 3, services 6, editorial 1,
+  gallery 16, instagram 10, promo 1, brand 1, contact 1). They are rendered
   through `next/image` with real dimensions, `sizes` and lazy loading below the
-  fold; the hero image is `priority`.
+  fold; the hero image is `priority`. The unused atmosphere exports were pruned
+  in commit `b7b2be3`; asset sanity is 41 files / 41 refs / 0 missing / 0
+  unused.
 - Treatments: arch crops for portraits, rounded editorial frames, warm cream
   borders, deep warm shadows, overlapping collage layers, rose-tinted overlays on
   master cards, zoom on hover/focus for interactive cards.
@@ -231,8 +234,8 @@ Don't:
 
 - `--text-faint` / `--ink-400` measures 3.58:1 on cream — below AA for normal
   text; use it only for large or decorative metadata.
-- Captions over photography depend on the 42% `.image-tint` scrim; bright photos
-  can drop below AA (v2 QA defect D6).
+- Captions over photography rely on their dedicated scrims (gallery 88% bottom,
+  Instagram 82%); keep those values when changing overlay text colours.
 - Some atmosphere photographs remain in the specialist service photography and
   the Interlude; the QA report documents where stock must not be presented as
   salon work.

@@ -51,9 +51,11 @@ Deploy on Vercel as a Next.js project built from the repository:
   Production history: initial deployment `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V`
   (commit `f0d7854`), canonical-pin rebuild `50d08be`, the v1 QA-fix build
   `8a3ab85`, and the v2 redesign deployment
-  `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` from commit `aa905fa` — all READY at
-  <https://reforma-salon.vercel.app>. Adding a custom domain later means
-  updating `NEXT_PUBLIC_SITE_URL` and deploying again.
+  `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` from commit `aa905fa`, plus the v2 QA-fix
+  build from commit `ddbe330` (locale-aware stat formatting and an accessible
+  hero `h1` name) — all READY at <https://reforma-salon.vercel.app>. Adding a
+  custom domain later means updating `NEXT_PUBLIC_SITE_URL` and deploying
+  again.
 - No server-side logic means no server-side personalisation, analytics or
   A/B testing without revisiting this ADR.
 - The repository is a submodule of `kuzminklk/artificial-intelligence`; the

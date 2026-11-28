@@ -25,8 +25,8 @@ Production is deployed and verified (2026-11-28, v2 redesign).
 | Item            | Value                                                                                                             |
 | --------------- | ----------------------------------------------------------------------------------------------------------------- |
 | Project         | `reforma-salon` — `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team `kuzminklk-projects`                                   |
-| Deployment      | `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` — **READY**, target `production`, source `git` (push to `main`)                |
-| Deployed commit | `aa905fa` — "feat(v2): photography-led redesign with real Instagram content and rosewood art direction"           |
+| Deployment      | `dpl_9rgDX6KVc2S3VrWacBarE1jjdvoK` — **READY**, target `production`, source `git` (push to `main`)                |
+| Deployed commit | `b7b2be3` — "fix(v2-qa): honest photography labels, contrast scrims, manifest colours and asset trim"             |
 | Earlier builds  | v1 launch `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V` (`f0d7854`), QA fixes `dpl_8AmMFvwEzzUgqjpi8fyBnZomoMKE` (`8a3ab85`) |
 | Canonical URL   | **<https://reforma-salon.vercel.app>**                                                                            |
 | Aliases         | `reforma-dun.vercel.app` (original generated domain), `reforma-6cckv7rt9-kuzminklk-projects.vercel.app`           |

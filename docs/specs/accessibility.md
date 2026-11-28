@@ -115,10 +115,11 @@ the QA report rather than silently ignored.
 - [x] Every image has appropriate localized alt text (49/49, 0 broken).
 - [x] No contrast failure in token-coloured text on flat surfaces (rose and ink
       pairs pass AA; the v1 About-stats defect was fixed with `--text-muted`).
-- [ ] **Text over photography** fails AA on bright gallery/Instagram images with
-      the 42% bottom tint — v2 defect D6, needs a stronger scrim or label plate.
-- [ ] The hero `h1` accessible name loses the space after the accent `<em>` —
-      v2 defect D2.
+- [x] Text over photography meets AA after the `b7b2be3` fix: gallery caption
+      scrim reaches 88% at the caption line, Instagram veil 82%, cream text with
+      soft shadows (worst case ≈17:1 over a white photo).
+- [x] The hero `h1` accessible name includes correct word spacing (fixed in
+      commit `ddbe330` and re-verified).
 - [x] The faint token is not used for body copy.
 - [x] Reduced-motion emulation shows a static, complete page (reveals/mask
       reveals visible, marquee off, parallax untransformed, count-ups skipped,
@@ -144,16 +145,21 @@ disabling parallax, count-ups, marquees and reveals.
 Known issues (file references in the
 [v2 QA report](../qa/2026-11-28-v2-redesign.md)):
 
-- **D2** — the hero `h1` accessible name loses the space after the accent `<em>`
-  in Chrome's accessibility tree (`…в котором выузнаёте себя`,
-  `Style that feelslike you`). Real screen-reader issue; fix in
-  `src/components/sections/Hero/Hero.tsx`.
-- **D6** — gallery caption/category text and the Instagram date badge sit over
-  photography with only a 42% `.image-tint` scrim; on bright photos the
-  contrast drops below AA. Strengthen the scrim or add a solid label plate.
-- **D1** — the count-up `StatCounter` uses a fixed `ru-RU` formatter, so the EN
-  page shows `1 918`/`5,0` instead of `1,918`/`5.0` (i18n defect, also affects
-  the accessible text of those stats).
+- **D6 (fixed in `b7b2be3`)** — gallery caption/category text and the Instagram
+  date badge now use stronger scrims (88% / 82%), cream text and text shadows;
+  re-verified by computed styles and refreshed screenshots.
+- **D9 (fixed in `ebaaa0c`)** — the sticky booking pill no longer treats itself
+  as a covering CTA; it is visible and focusable past the hero and leaves the
+  tab order while hidden.
+- **D8 (fixed in `ebaaa0c`)** — the count-up renders the server-formatted string
+  first and finishes on it, so `/be` no longer logs React #418 and always ends
+  on the correct BE value.
+- **D2** — the hero `h1` accessible name lost the space after the accent `<em>`;
+  fixed in commit `ddbe330` with an explicit `aria-label`, re-verified in the
+  Chrome accessibility tree (`Стиль, в котором вы узнаёте себя`,
+  `Style that feels like you`, `Стыль, у якім вы пазнаеце сябе`).
+- **D1** — the count-up `StatCounter` used a fixed `ru-RU` formatter; fixed in
+  `ddbe330` by passing the active locale (EN `1,918`/`5.0`).
 
 ## Out of scope
 
@@ -167,4 +173,4 @@ Keyboard walkthrough, Chrome accessibility tree inspection (`Accessibility.
 getPartialAXTree` for the h1 and main controls), reduced motion emulation
 (`prefers-reduced-motion: reduce`), a computed-contrast sweep of visible text,
 and the DOM/overflow matrix recorded in the v2 QA report. Re-run the pass after
-any new interactive component is added — especially after fixing D2/D6.
+any new interactive component is added — especially `StatCounter` and `StickyBooking`.

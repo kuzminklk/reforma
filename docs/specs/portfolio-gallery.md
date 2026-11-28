@@ -113,9 +113,10 @@ contact mirror.
 
 ## Known limitations
 
-- The caption/category overlay and the Instagram date badge sit over photography;
-  the 42% `.image-tint` scrim is too weak on very light photos (contrast defect
-  D6 in the v2 QA report).
+- Caption/category overlays and the Instagram date badge sit over photography;
+  their dedicated scrims (gallery 88% bottom tint, Instagram 82% veil) with
+  cream text and text shadows keep them legible even on bright photos (D6,
+  fixed in `b7b2be3`). Keep the scrims when changing overlay text colours.
 - The portfolio mixes salon photography with two legacy DIKIDI men's-haircut
   photos; both are credited in `docs/content/image-credits.md`.
 

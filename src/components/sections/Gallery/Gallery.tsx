@@ -1,14 +1,20 @@
 import {getLocale, getTranslations} from 'next-intl/server';
 import {getGallery} from '@/content';
+import {salon} from '@/content/salon';
 import type {LocaleCode} from '@/content/types';
 import {sectionIds} from '@/lib/site';
+import {Button} from '@/components/ui/Button';
 import {Reveal} from '@/components/ui/Reveal';
 import {SectionHeading} from '@/components/ui/SectionHeading';
 import {GalleryGrid} from './GalleryGrid';
 import type {GalleryCopy} from './GalleryGrid';
 import styles from './Gallery.module.css';
 
-/** Portfolio: 12 real works, filter chips and an accessible lightbox. */
+/**
+ * Portfolio v2: numbered editorial header, sixteen real salon works in a
+ * filterable magazine wall and an accessible lightbox. The section closes with
+ * the Instagram cross-link and the client-consent note.
+ */
 export default async function Gallery() {
 	const locale = (await getLocale()) as LocaleCode;
 	const t = await getTranslations('gallery');
@@ -23,6 +29,7 @@ export default async function Gallery() {
 			nails: t('filters.nails'),
 			barber: t('filters.barber'),
 			kids: t('filters.kids'),
+			brows: t('filters.brows'),
 		},
 		open: t('open'),
 		close: t('close'),
@@ -33,23 +40,44 @@ export default async function Gallery() {
 	};
 
 	return (
-		<section id={sectionIds.works} className="section" aria-labelledby="works-title">
+		<section
+			id={sectionIds.works}
+			className={`section section--cream ${styles.section}`}
+			aria-labelledby="works-title"
+		>
+			<span className={styles.wash} aria-hidden="true" />
+
 			<div className="container">
-				<Reveal delay={60}>
+				<Reveal className={styles.head}>
 					<SectionHeading
 						id="works-title"
+						index="04"
 						label={t('label')}
 						title={t('title')}
 						lead={t('lead')}
 					/>
 				</Reveal>
 
-				<Reveal delay={120} className={styles.gridReveal}>
+				<Reveal delay={90} className={styles.body}>
 					<GalleryGrid items={items} copy={copy} />
 				</Reveal>
 
-				<Reveal delay={80}>
-					<p className={styles.note}>{t('note')}</p>
+				<Reveal delay={60}>
+					<div className={styles.foot}>
+						<Button
+							href={salon.instagram}
+							external
+							variant="ghost-rose"
+							arrow
+							className={styles.instagramCta}
+						>
+							{t('instagramCta')}
+						</Button>
+						<p className={styles.note}>
+							<span className={styles.noteMark} aria-hidden="true" />
+							{t('note')}
+						</p>
+					</div>
 				</Reveal>
 			</div>
 		</section>

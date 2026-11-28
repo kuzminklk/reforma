@@ -244,15 +244,17 @@ ol {
 /* Page-level reveal helpers ----------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-	.js .mask-reveal {
+	/* The observed element stays geometrically visible (an unclipped wrapper),
+	   while its inner layer wipes in. Clipping the observed node itself would
+	   zero its IntersectionObserver area and it would never reveal. */
+	.js .mask-reveal > * {
 		clip-path: inset(0 0 100% 0);
 		transition: clip-path 1.1s var(--ease-luxe);
 		transition-delay: var(--reveal-delay, 0ms);
 		will-change: clip-path;
 	}
 
-	.js .mask-reveal[data-visible='true'],
-	.js .mask-reveal.is-visible {
+	.js .mask-reveal[data-visible='true'] > * {
 		clip-path: inset(0 0 0 0);
 	}
 

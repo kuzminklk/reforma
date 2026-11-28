@@ -32,11 +32,7 @@ export function SectionHeading({
 }: SectionHeadingProps) {
 	return (
 		<header
-			className={[
-				'section-head',
-				align === 'center' ? 'section-head--center' : '',
-				className,
-			]
+			className={['section-head', align === 'center' ? 'section-head--center' : '', className]
 				.filter(Boolean)
 				.join(' ')}
 		>

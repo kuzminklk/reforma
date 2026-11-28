@@ -3,14 +3,7 @@ import {Link} from '@/i18n/navigation';
 import {ArrowUpRight} from './Icons';
 
 type ButtonVariant =
-	| 'primary'
-	| 'accent'
-	| 'outline'
-	| 'light'
-	| 'ghost-light'
-	| 'rose'
-	| 'ghost-rose'
-	| 'on-dark';
+	'primary' | 'accent' | 'outline' | 'light' | 'ghost-light' | 'rose' | 'ghost-rose' | 'on-dark';
 
 interface ButtonProps {
 	children: ReactNode;

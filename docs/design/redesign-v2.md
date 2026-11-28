@@ -44,6 +44,7 @@ block. Sections breathe: `--section-y` (5–10rem), `--container` 86rem,
 Titles may contain `<em>` for a serif italic accent word.
 
 **Photography.** Images are the hero of the page:
+
 - arch crops (`.image-frame--arch`), large rounded cards
   (`.image-frame`), and overlapping collage layers;
 - warm cream borders (`.image-frame--cream`), soft deep shadows
@@ -72,10 +73,25 @@ labels; generous white space around big serif statements (`.statement`).
 
 ```tsx
 import {getLocale, getTranslations} from 'next-intl/server';
-import {getGallery, getInstagramPosts, getServiceCategories, getSpecialists,
-        getReviews, getPromotions, getAdditionalServices} from '@/content';
-import {heroImages, aboutImages, serviceImages, editorialImages,
-        promoCertificate, brandLogo, contactSalon, contactMirror} from '@/content/images';
+import {
+  getGallery,
+  getInstagramPosts,
+  getServiceCategories,
+  getSpecialists,
+  getReviews,
+  getPromotions,
+  getAdditionalServices,
+} from '@/content';
+import {
+  heroImages,
+  aboutImages,
+  serviceImages,
+  editorialImages,
+  promoCertificate,
+  brandLogo,
+  contactSalon,
+  contactMirror,
+} from '@/content/images';
 ```
 
 - `messages/ru.json` is the copy contract — new namespaces: `hero`, `ribbon`,
@@ -107,6 +123,7 @@ composition.
 ### Builder A — Services + Specialists
 
 **Services (`id="services"`, 5th section).** Two-part composition:
+
 1. Category cards row: five priced categories, each a `card-soft`/photo card —
    square image (`serviceImages.hair/coloring/nails/massage/cosmetology`), title,
    one-line lead, count of services, price-from. Clicking a card selects the
@@ -156,6 +173,7 @@ DIKIDI link. 8 reviews from `getReviews(locale)`.
 combining the promotion image and rose details; CTA per card.
 
 **Contact (`id="contacts"`).** Dark `data-theme="dark"` closing block:
+
 - large heading with script accent, booking card (DIKIDI CTA + note),
   address / hours (full week) / phone / Instagram facts with icons,
   «Открыть на карте», photo (`contactMirror` or `contactSalon`) in an arch
@@ -184,3 +202,54 @@ from the server.
 - Run `pnpm typecheck` and `pnpm lint`; keep dev servers on private dist dirs:
   `NEXT_DIST_DIR=.next-builder2 pnpm dev -p 3202` (adjust port per builder) or
   `NEXT_DIST_DIR=.next-qa pnpm build` for verification.
+
+## 6. Final page structure (implemented)
+
+| Order | Component       | Anchor        | Section index | Surface                                                            |
+| ----- | --------------- | ------------- | ------------- | ------------------------------------------------------------------ |
+| 1     | `Hero`          | `#hero`       | —             | warm sand gradient, arch portrait, stamp, ring CTA, ribbon marquee |
+| 2     | `FactStrip`     | —             | —             | cream strip, count-up signature numbers                            |
+| 3     | `About`         | `#about`      | 01            | sand; statement, collage, stats row                                |
+| 4     | `Services`      | `#services`   | 02            | sand; photo-card tablist, price panel, extras, transfer badge      |
+| 5     | `Interlude`     | —             | —             | full-bleed photograph + serif statement                            |
+| 6     | `Specialists`   | `#team`       | 03            | sand; staggered work-image cards                                   |
+| 7     | `Gallery`       | `#works`      | 04            | cream; 16 works, filters, lightbox                                 |
+| 8     | `InstagramFeed` | `#instagram`  | 05            | sand; 10 real posts, CSS snap rail                                 |
+| 9     | `Reviews`       | `#reviews`    | 06            | sand; rating plaque, featured quote, grid                          |
+| 10    | `Promotions`    | `#promotions` | 07            | cream; transfer + certificate cards                                |
+| 11    | `Contact`       | `#contacts`   | 08            | dark ink; booking card, facts, hours, photo                        |
+| 12    | `SiteFooter`    | —             | —             | dark ink; oversized wordmark, columns                              |
+
+Shared page chrome: `SiteHeader` (floating pill), `ScrollProgress` rail,
+`StickyBooking` pill (hides under contact/other booking CTAs), `RevealObserver`
+(scroll reveals, masks and progress rail).
+
+## 7. Photography and content capture
+
+- The salon's own Instagram profile `@reforma_salon` was captured on
+  2026-11-28 through the authenticated Composio MCP connection (Instagram
+  toolkit + AnyAPI public-profile route): 60 posts / 85 media imported, 10 posts
+  curated into `src/content/instagram.ts` (captions, likes, permalinks), 16
+  works into `src/content/gallery.ts`, 4 hero/about/contact photos, the salon
+  logo and the certificate/transfer promo images.
+- Ten atmospheric photographs were licensed from Unsplash (free licence) and
+  lightly used between the real salon photography — see
+  `docs/content/image-credits.md` for every file, photographer and post source.
+- All Instagram media was downloaded and re-encoded locally
+  (`public/images/v2/`, progressive JPEG, max 1800–2000 px). The site never
+  hotlinks Instagram CDN URLs, so signed URLs expiring cannot break images.
+- Baked-in Instagram overlay text was cropped out of reused reel covers
+  (`gallery/hair-wash`, `gallery/portrait-bob`, `about/process`).
+
+## 8. Motion and performance budget
+
+- Reveal variants (`fade`, `scale`, mask wipe) via one IntersectionObserver;
+  parallax only on hero/interlude wrappers; count-ups only on signature numbers;
+  two CSS marquees; no animation library.
+- All client islands are tiny: `ServiceTabs`, `GalleryGrid`/`Lightbox`,
+  `LocaleSwitcher`, `MobileMenu`, `StickyBooking`, `ScrollProgress`,
+  `RevealObserver`, `StatCounter`, `ParallaxMedia`.
+- `next/image` (AVIF/WebP) with explicit dimensions and `sizes` everywhere;
+  hero image priority, the rest lazy.
+- Reduced motion: reveals resolve immediately, marquees become scrollable,
+  parallax and count-ups are disabled.

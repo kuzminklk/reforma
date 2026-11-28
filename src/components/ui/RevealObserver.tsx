@@ -11,9 +11,7 @@ import {useEffect} from 'react';
 export function RevealObserver() {
 	useEffect(() => {
 		const root = document.documentElement;
-		const nodes = Array.from(
-			document.querySelectorAll<HTMLElement>('[data-reveal], .mask-reveal'),
-		);
+		const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
 		root.classList.add('js');
 		if (nodes.length === 0) return;
 

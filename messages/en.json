@@ -1,248 +1,250 @@
 {
-	"meta": {
-		"title": "Reforma — beauty salon in Volkovysk",
-		"description": "Стрижки, окрашивание, маникюр, брови, косметология и массаж в салоне Reforma в Волковыске. 5 лет вместе, рейтинг 5,0 на DIKIDI, онлайн-запись.",
-		"ogAlt": "Salon Reforma в Волковыске — женский образ с мягкими волнами"
-	},
-	"nav": {
-		"about": "About",
-		"services": "Services",
-		"team": "Team",
-		"works": "Портфолио",
-		"reviews": "Reviews",
-		"contacts": "Contact"
-	},
-	"common": {
-		"book": "Book now",
-		"bookOnline": "Записаться онлайн",
-		"call": "Call us",
-		"phone": "+375 29 265-55-58",
-		"address": "3 Karla Marksa St., Volkovysk",
-		"hoursShort": "Mon–Fri 10:00–19:00 · Sat 10:00–15:00",
-		"currency": "BYN",
-		"from": "from",
-		"free": "Free",
-		"rating": "5.0",
-		"ratingsCount": "179 ratings",
-		"reviewsCount": "81 reviews",
-		"servicesCount": "61 services",
-		"specialistsCount": "6 specialists",
-		"instagram": "Instagram",
-		"followers": "подписчиков",
-		"publications": "публикаций",
-		"yearsTogether": "лет вместе",
-		"closed": "Closed",
-		"toTop": "Back to top",
-		"minUnit": "min",
-		"hourUnit": "h",
-		"days": {
-			"mon": "Mon",
-			"tue": "Tue",
-			"wed": "Wed",
-			"thu": "Thu",
-			"fri": "Fri",
-			"sat": "Sat",
-			"sun": "Sun"
-		}
-	},
-	"hero": {
-		"label": "Салон красоты · Волковыск · с 2021 года",
-		"titleLine1": "Стиль, в котором",
-		"titleAccent": "вы",
-		"titleLine2": "узнаёте себя",
-		"lead": "Стрижки, окрашивание, маникюр и массаж в салоне, где важна каждая деталь — от оттенка до последнего штриха.",
-		"cta": "Book online",
-		"secondary": "Explore services",
-		"script": "с любовью",
-		"stampYears": "5",
-		"stampText": "лет вместе",
-		"ratingNote": "179 ratings on DIKIDI",
-		"mastersNote": "6 мастеров",
-		"verticalNote": "Волковыск · Карла Маркса, 3",
-		"scroll": "Scroll down",
-		"imageAlt": "Клиентка салона Reforma с мягкими волнами и вечерним макияжем",
-		"smallAlt": "Макро-портрет: вечерний макияж и оформление бровей",
-		"moodAlt": "Тёмный editorial-портрет с акцентным макияжем"
-	},
-	"ribbon": {
-		"items": [
-			"Волосы",
-			"Окрашивание",
-			"Маникюр",
-			"Педикюр",
-			"Брови",
-			"Косметология",
-			"Массаж",
-			"ENDOSPHERES",
-			"Уход"
-		]
-	},
-	"facts": {
-		"label": "Reforma в цифрах",
-		"years": "лет вместе",
-		"followers": "подписчиков в Instagram",
-		"ratings": "оценок на DIKIDI",
-		"services": "услуг в прайсе"
-	},
-	"about": {
-		"label": "About the salon",
-		"title": "Место, куда возвращаются",
-		"statement": "Reформа — всё лучшее здесь.",
-		"body": "Пять лет мы создаём образы, в которых узнают себя: от точной стрижки до сложного окрашивания, от маникюра до ухода за лицом. В Reforma работают мастера с рейтингом 5,0, а каждая процедура начинается с разговора о вас.",
-		"quote": "Наша цель — не просто внешнее преображение, а ваше внутреннее вдохновение и гармония.",
-		"teamCaption": "Команда Reforma · 2026",
-		"interiorCaption": "Салон на Карла Маркса, 3",
-		"points": [
-			"5 лет вместе с Волковыском",
-			"Мастера с рейтингом 5,0",
-			"Сертификаты и трансфер в подарок"
-		],
-		"imageMainAlt": "Команда салона Reforma у входа",
-		"imageSmallAlt": "Интерьер салона с зеркалом и фирменным логотипом",
-		"cta": "Познакомиться с командой",
-		"stats": {
-			"years": "лет вместе",
-			"followers": "подписчиков",
-			"rating": "рейтинг DIKIDI",
-			"reviews": "отзывов"
-		}
-	},
-	"services": {
-		"label": "Services and prices",
-		"title": "Everyday care",
-		"lead": "61 услуга в пяти направлениях — от точной стрижки до аппаратного массажа. Цены указаны за процедуру, длительность — для планирования визита.",
-		"script": "our services",
-		"note": "Prices are in Belarusian rubles and are current as of November 2026.",
-		"tabsLabel": "Service categories",
-		"bookLabel": "Book",
-		"duration": "Duration",
-		"allServices": "All services and prices",
-		"priceNote": "The final price will be confirmed by your specialist at the consultation.",
-		"extraTitle": "И ещё",
-		"extraLead": "Направления, которые не вошли в прайс: цену и время уточнит администратор.",
-		"extraCta": "Уточнить в Instagram",
-		"transferBadge": "Трансфер в подарок"
-	},
-	"interlude": {
-		"script": "5 лет вместе",
-		"statement": "Красота — это внимание к деталям.",
-		"caption": "Команда Reforma и наши гости. Волковыск, 2026.",
-		"alt": "Команда салона Reforma отмечает пятилетие"
-	},
-	"specialists": {
-		"label": "The team",
-		"title": "Masters of their craft",
-		"lead": "Шесть специалистов, у каждого — своя специализация и свой почерк. Портфолио каждого мастера — в разделе работ.",
-		"bookLabel": "Book with a specialist",
-		"worksLabel": "Работа мастера",
-		"rating": "rating",
-		"reviews": "reviews",
-		"reviewsCount": "{count, plural, one {# review} other {# reviews}}",
-		"noReviews": "No reviews yet",
-		"specialtiesLabel": "Specialities",
-		"note": "Ratings and reviews are based on DIKIDI data."
-	},
-	"gallery": {
-		"label": "Portfolio",
-		"title": "Work by our specialists",
-		"lead": "Реальные образы гостей салона: стрижки, окрашивания, маникюр и свадебные причёски.",
-		"filters": {
-			"all": "All",
-			"hair": "Hair",
-			"color": "Colour",
-			"nails": "Nails",
-			"barber": "Barber",
-			"kids": "Kids",
-			"brows": "Брови"
-		},
-		"open": "View photo",
-		"close": "Close gallery",
-		"prev": "Previous photo",
-		"next": "Next photo",
-		"counter": "{current} / {total}",
-		"note": "Work photos are published with our guests' consent.",
-		"instagramCta": "Больше работ в Instagram"
-	},
-	"instagram": {
-		"label": "Instagram",
-		"title": "Жизнь салона",
-		"lead": "Пять лет, сотни образов и 1918 подписчиков. Показываем то, что не попадает в прайс: команду, закулисье и настроение.",
-		"cta": "Смотреть @reforma_salon",
-		"likes": "отметок «нравится»",
-		"sourceNote": "Публикации из официального аккаунта @reforma_salon.",
-		"postLabel": "Публикация"
-	},
-	"promotions": {
-		"label": "Приятные детали",
-		"title": "Забота не заканчивается креслом",
-		"transferTitle": "Трансфер в подарок",
-		"transferBody": "При записи на комплекс услуг от 200 BYN мы оплачиваем такси до салона: покажите стоимость поездки в приложении, и мы вычтем её из чека.",
-		"transferAction": "Записаться",
-		"certificateTitle": "Подарочный сертификат",
-		"certificateBody": "Подарите заботу: сертификат Reforma на любую сумму — для мамы, подруги или себя. Оформляем в салоне и онлайн.",
-		"certificateAction": "Узнать подробнее"
-	},
-	"reviews": {
-		"label": "Reviews",
-		"title": "What our guests say",
-		"lead": "Средняя оценка 5,0 по 179 оценкам и 81 отзыву на DIKIDI — и это не только про результат, но и про атмосферу.",
-		"rating": "5.0",
-		"basedOn": "179 ratings · 81 reviews",
-		"sourceDikidi": "DIKIDI",
-		"sourceGoogle": "Google",
-		"more": "All reviews on DIKIDI",
-		"serviceLabel": "Service"
-	},
-	"contact": {
-		"label": "Contact",
-		"title": "See you in Volkovysk",
-		"lead": "Book online or give us a call — we'll help you choose a service and a time that suits you.",
-		"addressLabel": "Address",
-		"hoursLabel": "Opening hours",
-		"phoneLabel": "Phone",
-		"bookingLabel": "Online booking",
-		"bookingText": "The current schedule and available time slots are on DIKIDI.",
-		"map": "Open on the map",
-		"instagramLabel": "Instagram",
-		"cta": "Book online",
-		"transferTitle": "Трансфер в подарок",
-		"transferText": "При записи на комплекс от 200 BYN — такси до салона за наш счёт.",
-		"certificateTitle": "Подарочные сертификаты",
-		"certificateText": "Оформим в салоне или онлайн — на любую услугу и сумму.",
-		"photoAlt": "Интерьер салона Reforma"
-	},
-	"footer": {
-		"tagline": "A place where beauty becomes a ritual.",
-		"nav": "Navigation",
-		"services": "Services",
-		"contacts": "Contact",
-		"social": "Follow us",
-		"rights": "© {year} Reforma. All rights reserved.",
-		"credits": "Салон красоты Reforma · Волковыск, ул. Карла Маркса, 3",
-		"toTop": "Back to top",
-		"instagram": "Смотреть Instagram"
-	},
-	"sticky": {
-		"book": "Записаться",
-		"bookAria": "Записаться онлайн — откроется DIKIDI"
-	},
-	"a11y": {
-		"skip": "Skip to content",
-		"openMenu": "Open menu",
-		"closeMenu": "Close menu",
-		"language": "Site language",
-		"currentLanguage": "Current language",
-		"toHome": "Reforma — go to homepage",
-		"external": "Opens on another site",
-		"scrollDown": "Scroll down",
-		"galleryFilter": "Filter the gallery",
-		"close": "Close",
-		"nextSlide": "Next slide",
-		"previousSlide": "Previous slide"
-	},
-	"notFound": {
-		"title": "Page not found",
-		"text": "It looks like this page has moved. Head back to the homepage and keep getting to know Reforma.",
-		"home": "Back to homepage"
-	}
+  "meta": {
+    "title": "Reforma — beauty salon in Volkovysk",
+    "description": "Haircuts, colouring, manicure, brows, cosmetology and massage at Reforma salon in Volkovysk. 5 years together, rated 5.0 on DIKIDI, online booking.",
+    "ogAlt": "Reforma salon in Volkovysk — a feminine look with soft waves"
+  },
+  "nav": {
+    "about": "About",
+    "services": "Services",
+    "team": "Team",
+    "works": "Portfolio",
+    "reviews": "Reviews",
+    "contacts": "Contact"
+  },
+  "common": {
+    "book": "Book now",
+    "bookOnline": "Book online",
+    "call": "Call us",
+    "phone": "+375 29 265-55-58",
+    "address": "3 Karla Marksa St., Volkovysk",
+    "hoursShort": "Mon–Fri 10:00–19:00 · Sat 10:00–15:00",
+    "currency": "BYN",
+    "from": "from",
+    "free": "Free",
+    "rating": "5.0",
+    "ratingsCount": "179 ratings",
+    "reviewsCount": "81 reviews",
+    "servicesCount": "61 services",
+    "specialistsCount": "6 specialists",
+    "instagram": "Instagram",
+    "followers": "followers",
+    "publications": "posts",
+    "yearsTogether": "years together",
+    "closed": "Closed",
+    "toTop": "Back to top",
+    "minUnit": "min",
+    "hourUnit": "h",
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    }
+  },
+  "hero": {
+    "label": "Beauty salon · Volkovysk · since 2021",
+    "titleLine1": "Style that",
+    "titleAccent": "feels",
+    "titleLine2": "like you",
+    "lead": "Haircuts, colouring, manicure and massage in a salon where every detail matters — from the shade to the finishing touch.",
+    "cta": "Book online",
+    "secondary": "Explore services",
+    "script": "with love",
+    "stampYears": "5",
+    "stampText": "years together",
+    "ratingNote": "179 ratings on DIKIDI",
+    "mastersNote": "6 specialists",
+    "verticalNote": "Volkovysk · 3 Karla Marksa St.",
+    "scroll": "Scroll down",
+    "imageAlt": "Reforma client with soft waves and evening make-up",
+    "smallAlt": "Macro portrait: evening make-up and brow styling",
+    "moodAlt": "Dark editorial portrait with statement make-up"
+  },
+  "ribbon": {
+    "items": [
+      "Hair",
+      "Colouring",
+      "Manicure",
+      "Pedicure",
+      "Brows",
+      "Cosmetology",
+      "Massage",
+      "ENDOSPHERES",
+      "Care"
+    ]
+  },
+  "facts": {
+    "label": "Reforma in numbers",
+    "years": "years together",
+    "followers": "Instagram followers",
+    "ratings": "ratings on DIKIDI",
+    "services": "services on the price list"
+  },
+  "about": {
+    "label": "About the salon",
+    "title": "A place you keep coming back to",
+    "statement": "Reforma — all the best is here.",
+    "body": "For five years we have been creating looks you recognise yourself in: from a precise haircut to complex colouring, from manicure to facial care. Reforma's specialists hold a 5.0 rating, and every treatment begins with a conversation about you.",
+    "quote": "Our goal is not simply an outward transformation, but your inner inspiration and harmony.",
+    "teamCaption": "The Reforma team · 2026",
+    "interiorCaption": "The salon at 3 Karla Marksa St.",
+    "points": [
+      "5 years together with Volkovysk",
+      "Specialists rated 5.0",
+      "Gift certificates and a complimentary transfer"
+    ],
+    "imageMainAlt": "The Reforma salon team at the entrance",
+    "imageSmallAlt": "Salon interior with a mirror and the Reforma logo",
+    "cta": "Meet the team",
+    "stats": {
+      "years": "years together",
+      "followers": "followers",
+      "rating": "DIKIDI rating",
+      "reviews": "reviews"
+    },
+    "processAlt": "A care ritual at Reforma salon"
+  },
+  "services": {
+    "label": "Services and prices",
+    "title": "Everyday care",
+    "lead": "61 services across five categories — from a precise haircut to device-assisted massage. Prices are shown per treatment; durations are there to help you plan your visit.",
+    "script": "our services",
+    "note": "Prices are in Belarusian rubles and are current as of November 2026.",
+    "tabsLabel": "Service categories",
+    "bookLabel": "Book",
+    "duration": "Duration",
+    "allServices": "All services and prices",
+    "priceNote": "The final price will be confirmed by your specialist at the consultation.",
+    "extraTitle": "And more",
+    "extraLead": "Directions that are not on the price list — the administrator will confirm the price and time for you.",
+    "extraCta": "Ask us on Instagram",
+    "transferBadge": "Complimentary transfer",
+    "count": "{count, plural, one {# service} other {# services}}"
+  },
+  "interlude": {
+    "script": "5 years together",
+    "statement": "Beauty is attention to detail.",
+    "caption": "The Reforma team and our guests. Volkovysk, 2026.",
+    "alt": "The Reforma salon team celebrating its fifth anniversary"
+  },
+  "specialists": {
+    "label": "The team",
+    "title": "Masters of their craft",
+    "lead": "Six specialists, each with their own speciality and signature — and each master's work in the portfolio below.",
+    "bookLabel": "Book with a specialist",
+    "worksLabel": "Master's work",
+    "rating": "rating",
+    "reviews": "reviews",
+    "reviewsCount": "{count, plural, one {# review} other {# reviews}}",
+    "noReviews": "No reviews yet",
+    "specialtiesLabel": "Specialities",
+    "note": "Ratings and reviews are based on DIKIDI data."
+  },
+  "gallery": {
+    "label": "Portfolio",
+    "title": "Work by our specialists",
+    "lead": "Real looks from our guests: haircuts, colouring, manicure and bridal hairstyles.",
+    "filters": {
+      "all": "All",
+      "hair": "Hair",
+      "color": "Colour",
+      "nails": "Nails",
+      "barber": "Barber",
+      "kids": "Kids",
+      "brows": "Brows"
+    },
+    "open": "View photo",
+    "close": "Close gallery",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "counter": "{current} / {total}",
+    "note": "Work photos are published with our guests' consent.",
+    "instagramCta": "More work on Instagram"
+  },
+  "instagram": {
+    "label": "Instagram",
+    "title": "Salon life",
+    "lead": "Five years, hundreds of looks and 1918 followers. We show what never makes it onto the price list: the team, the backstage and the mood.",
+    "cta": "View @reforma_salon",
+    "likes": "likes",
+    "sourceNote": "Posts from the official @reforma_salon account.",
+    "postLabel": "Post"
+  },
+  "promotions": {
+    "label": "The little extras",
+    "title": "Care doesn't end at the chair",
+    "transferTitle": "Complimentary transfer",
+    "transferBody": "Book a package of services from 200 BYN and we will pay for your taxi to the salon: show the fare in the app and we will deduct it from your bill.",
+    "transferAction": "Book now",
+    "certificateTitle": "Gift certificate",
+    "certificateBody": "Give the gift of care: a Reforma certificate for any amount — for your mum, a friend or yourself. We issue them in the salon and online.",
+    "certificateAction": "Find out more"
+  },
+  "reviews": {
+    "label": "Reviews",
+    "title": "What our guests say",
+    "lead": "An average rating of 5.0 from 179 ratings and 81 reviews on DIKIDI — and it is about more than the result: it is about the atmosphere too.",
+    "rating": "5.0",
+    "basedOn": "179 ratings · 81 reviews",
+    "sourceDikidi": "DIKIDI",
+    "sourceGoogle": "Google",
+    "more": "All reviews on DIKIDI",
+    "serviceLabel": "Service"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "See you in Volkovysk",
+    "lead": "Book online or give us a call — we'll help you choose a service and a time that suits you.",
+    "addressLabel": "Address",
+    "hoursLabel": "Opening hours",
+    "phoneLabel": "Phone",
+    "bookingLabel": "Online booking",
+    "bookingText": "The current schedule and available time slots are on DIKIDI.",
+    "map": "Open on the map",
+    "instagramLabel": "Instagram",
+    "cta": "Book online",
+    "transferTitle": "Complimentary transfer",
+    "transferText": "Book a package from 200 BYN and your taxi to the salon is on us.",
+    "certificateTitle": "Gift certificates",
+    "certificateText": "Arrange one in the salon or online — for any service and any amount.",
+    "photoAlt": "Reforma salon interior"
+  },
+  "footer": {
+    "tagline": "A place where beauty becomes a ritual.",
+    "nav": "Navigation",
+    "services": "Services",
+    "contacts": "Contact",
+    "social": "Follow us",
+    "rights": "© {year} Reforma. All rights reserved.",
+    "credits": "Reforma beauty salon · Volkovysk, 3 Karla Marksa St.",
+    "toTop": "Back to top",
+    "instagram": "View Instagram"
+  },
+  "sticky": {
+    "book": "Book now",
+    "bookAria": "Book online — opens DIKIDI"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Site language",
+    "currentLanguage": "Current language",
+    "toHome": "Reforma — go to homepage",
+    "external": "Opens on another site",
+    "scrollDown": "Scroll down",
+    "galleryFilter": "Filter the gallery",
+    "close": "Close",
+    "nextSlide": "Next slide",
+    "previousSlide": "Previous slide"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "It looks like this page has moved. Head back to the homepage and keep getting to know Reforma.",
+    "home": "Back to homepage"
+  }
 }

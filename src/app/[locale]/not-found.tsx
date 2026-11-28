@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import {heroImages} from '@/content/images';
 import {useTranslations} from 'next-intl';
 import {Link} from '@/i18n/navigation';
 
@@ -18,11 +19,11 @@ export default function NotFound() {
 					}}
 				>
 					<Image
-						src="/images/works/work-16.jpg"
+						src={heroImages.waves.src}
 						alt=""
 						width={120}
 						height={120}
-						style={{borderRadius: '50%', objectFit: 'cover'}}
+						style={{borderRadius: '50%', objectFit: 'cover', objectPosition: '54% 26%'}}
 						priority
 					/>
 					<p className="label">404</p>

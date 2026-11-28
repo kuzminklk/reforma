@@ -1,4 +1,8 @@
-# Reforma — design and implementation brief
+# Reforma — design and implementation brief (v1, historical)
+
+> This is the original v1 brief, kept as a record. The current direction is
+> [`redesign-v2.md`](redesign-v2.md) — photography-led, rosewood signature,
+> Instagram material and the new sections.
 
 Working brief for the Agent Team building the «Reforma» beauty salon website.
 Code and documentation are in English; site content is in Russian, Belarusian

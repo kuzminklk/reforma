@@ -1,125 +1,167 @@
 import Image from 'next/image';
-import {getLocale, getTranslations} from 'next-intl/server';
-import {ArrowRight, Plus} from '@/components/ui/Icons';
-import {Reveal} from '@/components/ui/Reveal';
+import {getTranslations} from 'next-intl/server';
+import {Button} from '@/components/ui/Button';
+import {ArrowUpRight, Plus} from '@/components/ui/Icons';
+import {MaskReveal, Reveal} from '@/components/ui/Reveal';
 import {SectionHeading} from '@/components/ui/SectionHeading';
-import {Stars} from '@/components/ui/Stars';
-import {getServiceCategories, getSpecialists} from '@/content';
-import {aboutImages} from '@/content/images';
+import {StatCounter} from '@/components/ui/StatCounter';
+import {aboutImages, brandLogo} from '@/content/images';
 import {salon} from '@/content/salon';
-import type {LocaleCode} from '@/content/types';
 import {sectionIds} from '@/lib/site';
 import styles from './About.module.css';
 
-/**
- * Two-column editorial introduction: the salon story, quote and key points on
- * the left; a layered photo collage with a floating rating/stats card on the
- * right. Service and specialist counts are derived from the content modules so
- * the numbers can never drift from the catalogue.
- */
+/** Editorial "about" spread: statement, collage, signature numbers. */
 export default async function About() {
-	const locale = (await getLocale()) as LocaleCode;
 	const t = await getTranslations('about');
-	const tc = await getTranslations('common');
-	const th = await getTranslations('hero');
-
-	const servicesCount = getServiceCategories(locale).reduce(
-		(total, category) => total + category.services.length,
-		0,
-	);
-	const specialistsCount = getSpecialists(locale).length;
 	const points = t.raw('points') as string[];
+
+	const stats = [
+		{
+			value: salon.signature.anniversaryYears,
+			label: t('stats.years'),
+			suffix: '',
+		},
+		{
+			value: salon.signature.instagramFollowers,
+			label: t('stats.followers'),
+			suffix: '',
+		},
+		{value: salon.stats.rating, label: t('stats.rating'), suffix: '', decimals: 1},
+		{value: salon.stats.reviewsCount, label: t('stats.reviews'), suffix: ''},
+	];
 
 	return (
 		<section
 			id={sectionIds.about}
-			className={`section section--alt ${styles.about}`}
+			className={`section ${styles.about}`}
 			aria-labelledby="about-title"
 		>
-			<div className={`container ${styles.grid}`}>
-				<div className={styles.content}>
-					<Reveal>
-						<SectionHeading
-							id="about-title"
-							label={t('label')}
-							title={t('title')}
-							lead={t('lead')}
-						/>
+			<div className={`container ${styles.inner}`}>
+				<div className={styles.copy}>
+					<SectionHeading
+						index="01"
+						label={t('label')}
+						id="about-title"
+						title={t('title')}
+					/>
+
+					<Reveal delay={60}>
+						<p className={`statement ${styles.statement}`}>{t('statement')}</p>
 					</Reveal>
 
-					<Reveal delay={90}>
+					<Reveal delay={100}>
 						<p className={styles.body}>{t('body')}</p>
 					</Reveal>
 
-					<Reveal delay={150}>
-						<blockquote className={styles.quote}>
-							<p className="serif">{t('quote')}</p>
-						</blockquote>
-					</Reveal>
-
-					<Reveal delay={210}>
+					<Reveal delay={140}>
 						<ul className={styles.points}>
 							{points.map((point) => (
 								<li key={point} className={styles.point}>
 									<span className={styles.pointIcon} aria-hidden="true">
 										<Plus width={13} height={13} />
 									</span>
-									<span>{point}</span>
+									{point}
 								</li>
 							))}
 						</ul>
 					</Reveal>
 
-					<Reveal delay={270}>
-						<a className={`link-arrow ${styles.more}`} href={`#${sectionIds.services}`}>
-							{th('secondary')}
-							<ArrowRight width={16} height={16} />
-						</a>
+					<Reveal delay={200}>
+						<blockquote className={styles.quote}>
+							<p className="statement">{t('quote')}</p>
+						</blockquote>
+					</Reveal>
+
+					<Reveal delay={260}>
+						<Button href={`#${sectionIds.team}`} variant="ghost-rose" arrow>
+							{t('cta')}
+						</Button>
 					</Reveal>
 				</div>
 
-				<Reveal className={styles.media} delay={140}>
-					<div className={styles.primary}>
-						<Image
-							src={aboutImages.primary.src}
-							alt={t('imagePrimaryAlt')}
-							fill
-							sizes="(max-width: 47.99rem) 100vw, (max-width: 63.99rem) 62vw, 27rem"
-							className={styles.image}
-						/>
-					</div>
+				<div className={styles.collage}>
+					<MaskReveal delay={60} className={styles.teamWrap}>
+						<figure className={styles.figure}>
+							<Image
+								src={aboutImages.team.src}
+								alt={t('imageMainAlt')}
+								width={aboutImages.team.width}
+								height={aboutImages.team.height}
+								sizes="(max-width: 47.99rem) 88vw, 30rem"
+								className={styles.teamImage}
+							/>
+							<figcaption className={styles.caption}>{t('teamCaption')}</figcaption>
+						</figure>
+					</MaskReveal>
 
-					<div className={styles.secondary}>
-						<Image
-							src={aboutImages.secondary.src}
-							alt={t('imageSecondaryAlt')}
-							fill
-							sizes="(max-width: 47.99rem) 58vw, (max-width: 63.99rem) 34vw, 16rem"
-							className={styles.image}
-						/>
-					</div>
+					<Reveal delay={160} className={styles.interiorWrap}>
+						<figure className={styles.figureSmall}>
+							<Image
+								src={aboutImages.interior.src}
+								alt={t('imageSmallAlt')}
+								width={aboutImages.interior.width}
+								height={aboutImages.interior.height}
+								sizes="(max-width: 47.99rem) 40vw, 13rem"
+								className={styles.interiorImage}
+							/>
+							<figcaption className={styles.caption}>
+								{t('interiorCaption')}
+							</figcaption>
+						</figure>
+					</Reveal>
 
-					<div className={styles.stats}>
-						<p className={styles.statsLabel}>{t('stats.rating')}</p>
-						<div className={styles.statsRating}>
-							<p className={styles.statsValue}>{tc('rating')}</p>
-							<Stars rating={salon.stats.rating} className={styles.statsStars} />
-						</div>
-						<p className={styles.statsCount}>
-							{salon.stats.ratingsCount} {t('stats.ratings')}
-						</p>
-						<hr className={`rule ${styles.statsRule}`} />
-						<dl className={styles.statsGrid}>
-							<div className={styles.stat}>
-								<dt className={styles.statLabel}>{t('stats.services')}</dt>
-								<dd className={styles.statValue}>{servicesCount}</dd>
-							</div>
-							<div className={styles.stat}>
-								<dt className={styles.statLabel}>{t('stats.specialists')}</dt>
-								<dd className={styles.statValue}>{specialistsCount}</dd>
-							</div>
-						</dl>
-					</div>
+					<Reveal delay={200} className={styles.processWrap}>
+						<span className={styles.processCard}>
+							<Image
+								src={aboutImages.process.src}
+								alt={t('processAlt')}
+								width={aboutImages.process.width}
+								height={aboutImages.process.height}
+								sizes="(max-width: 47.99rem) 30vw, 10rem"
+							/>
+						</span>
+					</Reveal>
+
+					<Reveal delay={240} className={styles.logoWrap}>
+						<span className={styles.logoCard}>
+							<Image
+								src={brandLogo.src}
+								alt="Reforma"
+								width={brandLogo.width}
+								height={brandLogo.height}
+								sizes="7rem"
+							/>
+						</span>
+					</Reveal>
+				</div>
+			</div>
+
+			<div className={`container ${styles.statsRow}`}>
+				<dl className={styles.stats}>
+					{stats.map((stat, index) => (
+						<Reveal key={stat.label} delay={index * 80} className={styles.stat}>
+							<dd className={styles.statValue}>
+								<StatCounter
+									value={stat.value}
+									decimals={stat.decimals ?? 0}
+									suffix={stat.suffix}
+								/>
+							</dd>
+							<dt className="stat-label">{stat.label}</dt>
+						</Reveal>
+					))}
+				</dl>
+
+				<Reveal delay={260} className={styles.instagramLink}>
+					<a
+						className="link-underline"
+						href={salon.instagram}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{salon.instagramHandle}
+						<ArrowUpRight width={14} height={14} />
+					</a>
 				</Reveal>
 			</div>
 		</section>

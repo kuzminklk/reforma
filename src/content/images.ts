@@ -49,7 +49,7 @@ export const aboutInterior: ImageRef = {
 export const aboutProcess: ImageRef = {
 	src: '/images/v2/about/process.jpg',
 	width: 720,
-	height: 1280,
+	height: 972,
 };
 
 export const aboutPortrait: ImageRef = {
@@ -169,7 +169,12 @@ export const contactMirror: ImageRef = {
 
 export const heroImages = {main: heroMain, mood: heroMood, waves: heroWaves, side: heroSide};
 
-export const aboutImages = {team: aboutTeam, interior: aboutInterior, process: aboutProcess, portrait: aboutPortrait};
+export const aboutImages = {
+	team: aboutTeam,
+	interior: aboutInterior,
+	process: aboutProcess,
+	portrait: aboutPortrait,
+};
 
 export const serviceImages = {
 	hair: serviceHair,
@@ -190,4 +195,3 @@ export const editorialImages = {
 	massageBw: editorialMassageBw,
 	work: editorialWork,
 };
-

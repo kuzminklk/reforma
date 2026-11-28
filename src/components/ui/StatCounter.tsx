@@ -13,21 +13,27 @@ interface StatCounterProps {
 
 /**
  * Counts up to `value` once, when the number first enters the viewport.
- * Under reduced motion the final value is rendered immediately.
+ * The server renders the final value, so the number is always correct without
+ * JavaScript; the animation only kicks in for visitors who allow motion.
  */
-export function StatCounter({value, decimals = 0, suffix = '', prefix = '', className}: StatCounterProps) {
+export function StatCounter({
+	value,
+	decimals = 0,
+	suffix = '',
+	prefix = '',
+	className,
+}: StatCounterProps) {
 	const ref = useRef<HTMLSpanElement>(null);
-	const [display, setDisplay] = useState(0);
+	const [display, setDisplay] = useState(value);
 
 	useEffect(() => {
 		const node = ref.current;
 		if (!node) return;
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-			setDisplay(value);
-			return;
-		}
+		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+		let raf = 0;
 		let started = false;
+
 		const observer = new IntersectionObserver(
 			(entries) => {
 				for (const entry of entries) {
@@ -40,16 +46,20 @@ export function StatCounter({value, decimals = 0, suffix = '', prefix = '', clas
 						const progress = Math.min(1, (now - start) / duration);
 						const eased = 1 - Math.pow(1 - progress, 3);
 						setDisplay(value * eased);
-						if (progress < 1) window.requestAnimationFrame(tick);
+						if (progress < 1) raf = window.requestAnimationFrame(tick);
 						else setDisplay(value);
 					};
-					window.requestAnimationFrame(tick);
+					raf = window.requestAnimationFrame(tick);
 				}
 			},
 			{threshold: 0.4},
 		);
 		observer.observe(node);
-		return () => observer.disconnect();
+
+		return () => {
+			observer.disconnect();
+			if (raf) window.cancelAnimationFrame(raf);
+		};
 	}, [value]);
 
 	const formatted = new Intl.NumberFormat('ru-RU', {

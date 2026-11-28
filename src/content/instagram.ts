@@ -23,7 +23,8 @@ export const instagramPosts = [
 		height: 1200,
 		date: '2026-10-14',
 		likes: 14,
-		caption: 'Бесплатный трансфер до салона при записи на комплекс от 200 BYN. Приезжайте как королева — логистику мы берём на себя.',
+		caption:
+			'Бесплатный трансфер до салона при записи на комплекс от 200 BYN. Приезжайте как королева — логистику мы берём на себя.',
 		permalink: 'https://www.instagram.com/p/DeeJK8BtIrn/',
 		kind: 'feed',
 	},
@@ -78,7 +79,8 @@ export const instagramPosts = [
 		height: 960,
 		date: '2025-05-26',
 		likes: 52,
-		caption: 'Причёски, которые подчеркнут индивидуальность, — даже для самых маленьких гостей.',
+		caption:
+			'Причёски, которые подчеркнут индивидуальность, — даже для самых маленьких гостей.',
 		permalink: 'https://www.instagram.com/p/DKHZrFCsOxU/',
 		kind: 'carousel',
 	},

@@ -1,12 +1,15 @@
 import type {ReactNode} from 'react';
 import {setRequestLocale} from 'next-intl/server';
 import Hero from '@/components/sections/Hero/Hero';
-import Ticker from '@/components/sections/Ticker/Ticker';
+import FactStrip from '@/components/sections/FactStrip/FactStrip';
 import About from '@/components/sections/About/About';
 import Services from '@/components/sections/Services/Services';
+import Interlude from '@/components/sections/Interlude/Interlude';
 import Specialists from '@/components/sections/Specialists/Specialists';
 import Gallery from '@/components/sections/Gallery/Gallery';
+import InstagramFeed from '@/components/sections/Instagram/InstagramFeed';
 import Reviews from '@/components/sections/Reviews/Reviews';
+import Promotions from '@/components/sections/Promotions/Promotions';
 import Contact from '@/components/sections/Contact/Contact';
 
 interface HomePageProps {
@@ -20,12 +23,15 @@ export default async function HomePage({params}: HomePageProps) {
 	return (
 		<>
 			<Hero />
-			<Ticker />
+			<FactStrip />
 			<About />
 			<Services />
+			<Interlude />
 			<Specialists />
 			<Gallery />
+			<InstagramFeed />
 			<Reviews />
+			<Promotions />
 			<Contact />
 		</>
 	);

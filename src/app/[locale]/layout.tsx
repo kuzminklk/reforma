@@ -1,5 +1,5 @@
 import type {Metadata, Viewport} from 'next';
-import {Caveat, Manrope} from 'next/font/google';
+import {Caveat, Cormorant_Garamond, Manrope} from 'next/font/google';
 import {NextIntlClientProvider, hasLocale} from 'next-intl';
 import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
@@ -25,6 +25,14 @@ const manrope = Manrope({
 const caveat = Caveat({
 	subsets: ['latin', 'cyrillic'],
 	variable: '--font-caveat',
+	display: 'swap',
+});
+
+const cormorant = Cormorant_Garamond({
+	subsets: ['latin', 'cyrillic'],
+	weight: ['400', '500', '600'],
+	style: ['normal', 'italic'],
+	variable: '--font-cormorant',
 	display: 'swap',
 });
 
@@ -109,7 +117,7 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 	const jsonLd = buildSalonJsonLd(locale);
 
 	return (
-		<html lang={locale} className={`${manrope.variable} ${caveat.variable}`}>
+		<html lang={locale} className={`${manrope.variable} ${caveat.variable} ${cormorant.variable}`}>
 			<body>
 				<NextIntlClientProvider locale={locale} messages={messages}>
 					<a className="skip-link" href="#main">

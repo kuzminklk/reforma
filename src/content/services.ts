@@ -598,3 +598,38 @@ export const serviceCategories = [
 ] as const;
 
 export type ServiceId = (typeof services)[number]['id'];
+
+
+/**
+ * Service directions the salon offers beyond the priced DIKIDI catalogue
+ * (sourced from the salon's Instagram bio): brows & lashes, cosmetology.
+ */
+export interface AdditionalServiceSeed {
+	id: 'brows' | 'cosmetology';
+	title: string;
+	lead: string;
+	image: string;
+	width: number;
+	height: number;
+}
+
+export const additionalServices = [
+	{
+		id: 'brows',
+		title: 'Брови и ресницы',
+		lead: 'Коррекция и окрашивание бровей, ламинирование, наращивание ресниц — образ, который держится.',
+		image: '/images/v2/services/brows.jpg',
+		width: 789,
+		height: 1400,
+	},
+	{
+		id: 'cosmetology',
+		title: 'Косметология',
+		lead: 'Уход за лицом и чистки у косметолога: кожа, которой не нужен фильтр.',
+		image: '/images/v2/services/cosmetology.jpg',
+		width: 640,
+		height: 1136,
+	},
+] as const satisfies readonly AdditionalServiceSeed[];
+
+export type AdditionalServiceId = (typeof additionalServices)[number]['id'];

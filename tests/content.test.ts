@@ -3,7 +3,16 @@ import {services, serviceCategories} from '@/content/services';
 import {specialists} from '@/content/specialists';
 import {reviews} from '@/content/reviews';
 import {gallery} from '@/content/gallery';
-import {getGallery, getReviews, getServiceCategories, getSpecialists} from '@/content';
+import {
+	getAdditionalServices,
+	getGallery,
+	getInstagramPosts,
+	getPromotions,
+	getReviews,
+	getServiceCategories,
+	getSpecialists,
+} from '@/content';
+import {instagramPosts} from '@/content/instagram';
 
 const locales = ['ru', 'be', 'en'] as const;
 
@@ -26,15 +35,16 @@ describe('content seeds', () => {
 		}
 	});
 
-	it('contains the team, reviews and portfolio', () => {
+	it('contains the team, reviews, portfolio and Instagram feed', () => {
 		expect(specialists).toHaveLength(6);
 		expect(reviews).toHaveLength(8);
-		expect(gallery).toHaveLength(12);
+		expect(gallery).toHaveLength(16);
+		expect(instagramPosts).toHaveLength(10);
 		expect(new Set(gallery.map((item) => item.id)).size).toBe(gallery.length);
 	});
 
 	it('maps every gallery item to a known category', () => {
-		const allowed = new Set(['hair', 'color', 'nails', 'barber', 'kids']);
+		const allowed = new Set(['hair', 'color', 'nails', 'barber', 'kids', 'brows']);
 		for (const item of gallery) {
 			expect(allowed.has(item.category)).toBe(true);
 		}
@@ -77,6 +87,28 @@ describe('locale overrides', () => {
 			expect(work.alt.trim().length).toBeGreaterThan(0);
 			expect(work.caption.trim().length).toBeGreaterThan(0);
 			expect(work.src.startsWith('/images/')).toBe(true);
+		}
+
+		const posts = getInstagramPosts(locale);
+		expect(posts).toHaveLength(instagramPosts.length);
+		for (const post of posts) {
+			expect(post.caption.trim().length).toBeGreaterThan(0);
+			expect(post.permalink.startsWith('https://www.instagram.com/')).toBe(true);
+		}
+
+		const extras = getAdditionalServices(locale);
+		expect(extras).toHaveLength(2);
+		for (const extra of extras) {
+			expect(extra.title.trim().length).toBeGreaterThan(0);
+			expect(extra.lead.trim().length).toBeGreaterThan(0);
+		}
+
+		const promotions = getPromotions(locale);
+		expect(promotions).toHaveLength(2);
+		for (const promotion of promotions) {
+			expect(promotion.title.trim().length).toBeGreaterThan(0);
+			expect(promotion.body.trim().length).toBeGreaterThan(0);
+			expect(promotion.action.trim().length).toBeGreaterThan(0);
 		}
 	});
 });

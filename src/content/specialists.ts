@@ -24,6 +24,7 @@ export const specialists = [
 		ratingsCount: 26,
 		reviewsCount: 11,
 		bookingPath: '/ru/profile/1901941/master/4112518',
+		workImage: {src: '/images/v2/gallery/portrait-bob.jpg', width: 1200, height: 1600},
 	},
 	{
 		id: 'bozhena',
@@ -35,6 +36,7 @@ export const specialists = [
 		ratingsCount: 28,
 		reviewsCount: 4,
 		bookingPath: '/ru/profile/1901941/master/4093514',
+		workImage: {src: '/images/v2/gallery/nails-nude.jpg', width: 1050, height: 1400},
 	},
 	{
 		id: 'natalia-zhukovskaya',
@@ -46,6 +48,7 @@ export const specialists = [
 		ratingsCount: 38,
 		reviewsCount: 12,
 		bookingPath: '/ru/profile/1901941/master/4156475',
+		workImage: {src: '/images/v2/gallery/men-cut.jpg', width: 1024, height: 1280},
 	},
 	{
 		id: 'inna-zhurko',
@@ -57,6 +60,7 @@ export const specialists = [
 		ratingsCount: 34,
 		reviewsCount: 20,
 		bookingPath: '/ru/profile/1901941/master/4093644',
+		workImage: {src: '/images/v2/services/massage.jpg', width: 1400, height: 933},
 	},
 	{
 		id: 'raman-slezniak',
@@ -68,6 +72,7 @@ export const specialists = [
 		ratingsCount: 0,
 		reviewsCount: 0,
 		bookingPath: '/ru/profile/1901941/master/4432648',
+		workImage: {src: '/images/v2/editorial/massage-bw.jpg', width: 1600, height: 1035},
 	},
 	{
 		id: 'natalia-yakunenskaya',
@@ -79,6 +84,7 @@ export const specialists = [
 		ratingsCount: 2,
 		reviewsCount: 0,
 		bookingPath: '/ru/profile/1901941/master/4328209',
+		workImage: {src: '/images/v2/gallery/portrait-brunette.jpg', width: 1245, height: 1600},
 	},
 ] as const;
 

@@ -8,6 +8,7 @@ import {StatCounter} from '@/components/ui/StatCounter';
 import {aboutImages, brandLogo} from '@/content/images';
 import {salon} from '@/content/salon';
 import {sectionIds} from '@/lib/site';
+import {formatStatValue} from '@/lib/format';
 import styles from './About.module.css';
 
 /** Editorial "about" spread: statement, collage, signature numbers. */
@@ -20,16 +21,19 @@ export default async function About() {
 		{
 			value: salon.signature.anniversaryYears,
 			label: t('stats.years'),
-			suffix: '',
+			decimals: 0,
 		},
 		{
 			value: salon.signature.instagramFollowers,
 			label: t('stats.followers'),
-			suffix: '',
+			decimals: 0,
 		},
-		{value: salon.stats.rating, label: t('stats.rating'), suffix: '', decimals: 1},
-		{value: salon.stats.reviewsCount, label: t('stats.reviews'), suffix: ''},
-	];
+		{value: salon.stats.rating, label: t('stats.rating'), decimals: 1},
+		{value: salon.stats.reviewsCount, label: t('stats.reviews'), decimals: 0},
+	].map((stat) => ({
+		...stat,
+		formatted: formatStatValue(stat.value, locale, stat.decimals),
+	}));
 
 	return (
 		<section
@@ -144,8 +148,8 @@ export default async function About() {
 							<dd className={styles.statValue}>
 								<StatCounter
 									value={stat.value}
-									decimals={stat.decimals ?? 0}
-									suffix={stat.suffix}
+									formatted={stat.formatted}
+									decimals={stat.decimals}
 									locale={locale}
 								/>
 							</dd>

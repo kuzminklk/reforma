@@ -2,6 +2,7 @@ import {getLocale, getTranslations} from 'next-intl/server';
 import {Reveal} from '@/components/ui/Reveal';
 import {StatCounter} from '@/components/ui/StatCounter';
 import {salon} from '@/content/salon';
+import {formatStatValue} from '@/lib/format';
 import styles from './FactStrip.module.css';
 
 /** Thin editorial band with the salon's signature numbers. */
@@ -14,7 +15,10 @@ export default async function FactStrip() {
 		{value: salon.signature.instagramFollowers, label: t('followers'), suffix: '+'},
 		{value: salon.stats.ratingsCount, label: t('ratings'), suffix: ''},
 		{value: salon.signature.servicesCount, label: t('services'), suffix: ''},
-	];
+	].map((fact) => ({
+		...fact,
+		formatted: `${formatStatValue(fact.value, locale)}${fact.suffix}`,
+	}));
 
 	return (
 		<section className={styles.strip} aria-label={t('label')}>
@@ -31,7 +35,7 @@ export default async function FactStrip() {
 							<dd className={styles.value}>
 								<StatCounter
 									value={fact.value}
-									suffix={fact.suffix}
+									formatted={fact.formatted}
 									locale={locale}
 								/>
 							</dd>

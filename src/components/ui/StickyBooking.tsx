@@ -53,6 +53,7 @@ export function StickyBooking({href, label, ariaLabel}: StickyBookingProps) {
 					'a[href*="dikidi"], a[href*="instagram.com/reforma_salon"]',
 				);
 				for (const link of links) {
+					if (link.classList.contains('sticky-book')) continue;
 					const rect = link.getBoundingClientRect();
 					if (rect.width === 0 || rect.height === 0) continue;
 					if (rect.top > window.innerHeight || rect.bottom < 0) continue;

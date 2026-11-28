@@ -4,30 +4,31 @@ import {useEffect, useRef, useState} from 'react';
 
 interface StatCounterProps {
 	value: number;
-	/** Active site locale, used for digit grouping. */
+	/** Final display string, formatted on the server for the active locale. */
+	formatted: string;
+	/** Active site locale, used for the in-flight animation frames. */
 	locale?: string;
-	/** Decimal digits to show (e.g. 1 for "5,0"). */
+	/** Decimal digits shown while animating. */
 	decimals?: number;
-	suffix?: string;
-	prefix?: string;
 	className?: string;
 }
 
 /**
- * Counts up to `value` once, when the number first enters the viewport.
- * The server renders the final value, so the number is always correct without
- * JavaScript; the animation only kicks in for visitors who allow motion.
+ * Counts up to `value` once, when the number first enters the viewport. The
+ * server-rendered `formatted` string is the initial React state and the final
+ * animation frame, so hydration never mismatches even when the browser has a
+ * different ICU build than the server. Without JavaScript (and under reduced
+ * motion) the correct final value is simply shown.
  */
 export function StatCounter({
 	value,
+	formatted,
 	locale = 'ru',
 	decimals = 0,
-	suffix = '',
-	prefix = '',
 	className,
 }: StatCounterProps) {
 	const ref = useRef<HTMLSpanElement>(null);
-	const [display, setDisplay] = useState(value);
+	const [display, setDisplay] = useState(formatted);
 
 	useEffect(() => {
 		const node = ref.current;
@@ -36,6 +37,12 @@ export function StatCounter({
 
 		let raf = 0;
 		let started = false;
+
+		const formatClient = (input: number) =>
+			new Intl.NumberFormat(locale === 'be' ? 'be' : locale, {
+				minimumFractionDigits: decimals,
+				maximumFractionDigits: decimals,
+			}).format(input);
 
 		const observer = new IntersectionObserver(
 			(entries) => {
@@ -47,10 +54,13 @@ export function StatCounter({
 					const start = performance.now();
 					const tick = (now: number) => {
 						const progress = Math.min(1, (now - start) / duration);
-						const eased = 1 - Math.pow(1 - progress, 3);
-						setDisplay(value * eased);
-						if (progress < 1) raf = window.requestAnimationFrame(tick);
-						else setDisplay(value);
+						if (progress < 1) {
+							const eased = 1 - Math.pow(1 - progress, 3);
+							setDisplay(formatClient(value * eased));
+							raf = window.requestAnimationFrame(tick);
+						} else {
+							setDisplay(formatted);
+						}
 					};
 					raf = window.requestAnimationFrame(tick);
 				}
@@ -63,18 +73,11 @@ export function StatCounter({
 			observer.disconnect();
 			if (raf) window.cancelAnimationFrame(raf);
 		};
-	}, [value]);
-
-	const formatted = new Intl.NumberFormat(locale === 'be' ? 'be' : locale, {
-		minimumFractionDigits: decimals,
-		maximumFractionDigits: decimals,
-	}).format(display);
+	}, [value, formatted, locale, decimals]);
 
 	return (
 		<span ref={ref} className={className}>
-			{prefix}
-			{formatted}
-			{suffix}
+			{display}
 		</span>
 	);
 }

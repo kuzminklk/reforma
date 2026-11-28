@@ -4,6 +4,8 @@ import {useEffect, useRef, useState} from 'react';
 
 interface StatCounterProps {
 	value: number;
+	/** Active site locale, used for digit grouping. */
+	locale?: string;
 	/** Decimal digits to show (e.g. 1 for "5,0"). */
 	decimals?: number;
 	suffix?: string;
@@ -18,6 +20,7 @@ interface StatCounterProps {
  */
 export function StatCounter({
 	value,
+	locale = 'ru',
 	decimals = 0,
 	suffix = '',
 	prefix = '',
@@ -62,7 +65,7 @@ export function StatCounter({
 		};
 	}, [value]);
 
-	const formatted = new Intl.NumberFormat('ru-RU', {
+	const formatted = new Intl.NumberFormat(locale === 'be' ? 'be' : locale, {
 		minimumFractionDigits: decimals,
 		maximumFractionDigits: decimals,
 	}).format(display);

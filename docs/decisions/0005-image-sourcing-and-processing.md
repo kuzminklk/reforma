@@ -1,6 +1,6 @@
 # 0005 — Real salon photography, optimised by Next
 
-Status: accepted
+Status: superseded by [0008](0008-v2-photography-led-redesign.md) (stock atmosphere exception)
 Date: 2026-11-28
 
 ## Context
@@ -26,6 +26,11 @@ CDNs and do not claim content that is not in the content modules. The gallery
 carries the consent note stating that photos are published with the guests'
 consent; the salon must confirm publication rights (see
 [content sources](../content/sources.md)).
+
+> Superseded in part: v2 keeps the real-photography default and the
+> `next/image` pipeline, but allows a limited, credited set of licensed Unsplash
+> atmosphere photographs. Stock photos must never be captioned as the team, a
+> client or a master's work. See [0008](0008-v2-photography-led-redesign.md).
 
 ## Consequences
 

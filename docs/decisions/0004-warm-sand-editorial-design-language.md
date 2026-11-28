@@ -1,6 +1,6 @@
 # 0004 — Warm sand editorial design language
 
-Status: accepted
+Status: superseded by [0008](0008-v2-photography-led-redesign.md) (v2 redesign)
 Date: 2026-11-28
 
 ## Context
@@ -59,6 +59,10 @@ tokens:
   reference is warm sand, not black-and-gold.
 - **Full stock-photography portrait grid** — dishonest without real portraits
   and contradicted by the no-stock rule.
+
+> Superseded: the v2 redesign kept the warm sand base but replaced the
+> terracotta accent with the rosewood signature, added photography-led
+> composition and serif statements. See [0008](0008-v2-photography-led-redesign.md).
 
 Related: [visual language](../design/visual-language.md),
 [typography](../design/typography.md),

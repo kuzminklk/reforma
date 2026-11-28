@@ -1,4 +1,4 @@
-import {getTranslations} from 'next-intl/server';
+import {getLocale, getTranslations} from 'next-intl/server';
 import {Reveal} from '@/components/ui/Reveal';
 import {StatCounter} from '@/components/ui/StatCounter';
 import {salon} from '@/content/salon';
@@ -7,6 +7,7 @@ import styles from './FactStrip.module.css';
 /** Thin editorial band with the salon's signature numbers. */
 export default async function FactStrip() {
 	const t = await getTranslations('facts');
+	const locale = await getLocale();
 
 	const facts = [
 		{value: salon.signature.anniversaryYears, label: t('years'), suffix: ''},
@@ -28,7 +29,11 @@ export default async function FactStrip() {
 						<Reveal key={fact.label} delay={index * 70} className={styles.item}>
 							<dt className="stat-label">{fact.label}</dt>
 							<dd className={styles.value}>
-								<StatCounter value={fact.value} suffix={fact.suffix} />
+								<StatCounter
+									value={fact.value}
+									suffix={fact.suffix}
+									locale={locale}
+								/>
 							</dd>
 						</Reveal>
 					))}

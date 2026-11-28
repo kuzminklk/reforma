@@ -1,6 +1,6 @@
 # Accessibility
 
-Status: implemented (QA-verified 2026-11-28; contrast defect fixed post-QA)
+Status: implemented (v2 — QA-verified 2026-11-28; three v2 issues tracked)
 Owner: Lead
 Related: [site structure](site-structure.md) | [responsive layout](responsive-layout.md) |
 [design brief](../design/brief.md)
@@ -16,7 +16,7 @@ older guests; clear focus, readable contrast and generous tap targets matter.
 
 WCAG 2.2 level AA for the public page in all three locales, verified with a
 manual keyboard pass, the Chrome accessibility tree and a computed-contrast
-sweep (see [docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md)). axe-core
+sweep (see [docs/qa/2026-11-28-v2-redesign.md](../qa/2026-11-28-v2-redesign.md)). axe-core
 and Lighthouse are not installed in this environment and were not run — that is
 recorded as a QA gap, not as a pass. Small, documented exceptions are listed in
 the QA report rather than silently ignored.
@@ -105,24 +105,55 @@ the QA report rather than silently ignored.
 ## Acceptance criteria
 
 - [x] Skip link, landmarks, one `h1` and ordered headings verified in the
-      rendered DOM of all three locales (1 h1, 6 h2, 6 h3; 15 images with alt).
+      rendered DOM of all three locales (1 h1, 8 h2, 16 h3 — 25 headings; 49
+      images with alt in v2).
 - [x] Header navigation, mobile menu, locale switcher, tabs, gallery filter and
       lightbox are fully operable from the keyboard (verified: first Tab =
       skip link; menu Escape + focus return; tabs ArrowRight; lightbox
       arrows/Escape/focus restore).
 - [x] Escape closes the mobile menu and the lightbox; focus is restored.
-- [x] Every image has appropriate localized alt text (15/15, 0 broken).
-- [x] No contrast failure in normal text. The QA sweep initially found two AA
-      failures in the About stats card (3.6:1 on the cream card, defect D2);
-      fixed after the pass by switching those labels to `--text-muted`
-      (6.27:1 on cream) and re-verified.
+- [x] Every image has appropriate localized alt text (49/49, 0 broken).
+- [x] No contrast failure in token-coloured text on flat surfaces (rose and ink
+      pairs pass AA; the v1 About-stats defect was fixed with `--text-muted`).
+- [ ] **Text over photography** fails AA on bright gallery/Instagram images with
+      the 42% bottom tint — v2 defect D6, needs a stronger scrim or label plate.
+- [ ] The hero `h1` accessible name loses the space after the accent `<em>` —
+      v2 defect D2.
 - [x] The faint token is not used for body copy.
-- [x] Reduced-motion emulation shows a static, complete page (reveals visible,
-      ticker animation off, scroll-behavior auto).
+- [x] Reduced-motion emulation shows a static, complete page (reveals/mask
+      reveals visible, marquee off, parallax untransformed, count-ups skipped,
+      scroll-behavior auto).
 - [ ] 200% zoom / 320 px reflow — **not tested** in this pass; the 360 px
       overflow matrix passed with no horizontal scrolling.
 - [ ] axe-core/Lighthouse: not available in the environment; not run. A
       Lighthouse pass is recommended before the marketing launch.
+
+## v2 verification results and known issues
+
+Verified in the 2026-11-28 v2 pass on all three locales: one `h1` and an ordered
+`h1 → h2 → h3` outline (25 headings), one top-level `header`, one `main`, one
+`footer`, three `nav` landmarks, 49 images all with non-empty localized `alt`
+and no broken image requests, 19 external links, no broken in-page anchors, skip
+link first in the tab order with a visible 2 px focus ring, mobile menu dialog
+with focus trap/Escape/focus restore and scroll lock, service tab keyboard
+navigation, gallery filters and a lightbox with arrow/Home/End/Escape support,
+focus restore, `aria-labelledby`/`aria-describedby` and an `aria-live` counter,
+sticky booking pill removed from the tab order when hidden, and reduced motion
+disabling parallax, count-ups, marquees and reveals.
+
+Known issues (file references in the
+[v2 QA report](../qa/2026-11-28-v2-redesign.md)):
+
+- **D2** — the hero `h1` accessible name loses the space after the accent `<em>`
+  in Chrome's accessibility tree (`…в котором выузнаёте себя`,
+  `Style that feelslike you`). Real screen-reader issue; fix in
+  `src/components/sections/Hero/Hero.tsx`.
+- **D6** — gallery caption/category text and the Instagram date badge sit over
+  photography with only a 42% `.image-tint` scrim; on bright photos the
+  contrast drops below AA. Strengthen the scrim or add a solid label plate.
+- **D1** — the count-up `StatCounter` uses a fixed `ru-RU` formatter, so the EN
+  page shows `1 918`/`5,0` instead of `1,918`/`5.0` (i18n defect, also affects
+  the accessible text of those stats).
 
 ## Out of scope
 
@@ -135,5 +166,5 @@ the QA report rather than silently ignored.
 Keyboard walkthrough, Chrome accessibility tree inspection (`Accessibility.
 getPartialAXTree` for the h1 and main controls), reduced motion emulation
 (`prefers-reduced-motion: reduce`), a computed-contrast sweep of visible text,
-and the DOM/overflow matrix recorded in the QA report. Re-run the pass after any
-new interactive component is added.
+and the DOM/overflow matrix recorded in the v2 QA report. Re-run the pass after
+any new interactive component is added — especially after fixing D2/D6.

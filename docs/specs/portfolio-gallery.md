@@ -1,123 +1,133 @@
-# Portfolio and gallery
+# Portfolio, Instagram feed and lightbox (v2)
 
-Status: implemented (QA-verified 2026-11-28)
+Status: implemented (v2 — QA-verified 2026-11-28)
 Owner: Lead / builder
 Related: [booking flow](booking-flow.md) | [responsive layout](responsive-layout.md) |
-[ADR 0005](../decisions/0005-image-sourcing-and-processing.md)
+[ADR 0008](../decisions/0008-v2-photography-led-redesign.md) |
+[image credits](../content/image-credits.md)
 
 ## Problem
 
-In a beauty business the work itself is the argument. The site needs to show
-real salon results — haircuts, colour, barbering, nails and a children's
-haircut — in a way that is quick to browse, honest about provenance and usable
-with a keyboard.
+In a beauty business the work itself is the argument. v2 needs to show real
+salon results — haircuts, colour, nails, barbering, children's cuts, brows — and
+the everyday life of the salon from Instagram, in a way that is quick to browse,
+honest about provenance and usable with a keyboard.
 
 ## Data model
 
-`src/content/gallery.ts` holds 12 portfolio items:
+`src/content/gallery.ts` holds 16 portfolio items:
 
 ```ts
 interface GallerySeed {
-  id: string; // stable id, e.g. "short-haircut"
-  src: string; // /images/works/work-NN.jpg
-  width: number; // intrinsic pixel width, for aspect ratio
-  height: number; // intrinsic pixel height
-  category: GalleryCategory; // hair | color | nails | barber | kids
+  id: string; // stable id, e.g. "waves-front"
+  src: string; // /images/v2/gallery/…
+  width: number; // intrinsic pixel width
+  height: number;
+  category: GalleryCategory; // hair | color | nails | barber | kids | brows
   alt: string; // Russian source accessible description
   caption: string; // Russian source visible caption
 }
 ```
 
-`getGallery(locale)` merges the seeds with translated `alt` and `caption`
-values. The image files are the salon's own photography; the seed dimensions
-match the real JPEGs (960×1280, 1080×1080, 1024×1024, etc.), so the grid can
-reserve space and avoid layout shift.
+`getGallery(locale)` merges the seeds with translated `alt`/`caption`.
+`src/content/instagram.ts` holds 10 real posts (`id`, `src`, dimensions, ISO
+`date`, `likes`, Russian `caption`, `permalink`, `kind: feed | clips |
+carousel`); `getInstagramPosts(locale)` translates the caption. Image sources
+are the salon's Instagram and DIKIDI material — see
+[image credits](../content/image-credits.md).
 
-## Catalogue
+## Portfolio catalogue
 
-12 works in five filters (the "All" view plus four categories):
+16 works in seven filters (the "All" view plus six categories):
 
-| Filter   | Service area     | Works | Seed ids                                                     |
-| -------- | ---------------- | ----: | ------------------------------------------------------------ |
-| `all`    | everything       |    12 | —                                                            |
-| `hair`   | haircuts/styling |     4 | `short-haircut`, `sleek-bob`, `medium-length`, `retro-waves` |
-| `color`  | colouring        |     3 | `warm-blonde`, `beach-waves`, `highlights`                   |
-| `nails`  | manicure         |     2 | `pink-nails`, `nude-nails`                                   |
-| `barber` | men's cuts/beard |     2 | `mens-cut`, `skin-fade`                                      |
-| `kids`   | children's cuts  |     1 | `kids-cut`                                                   |
+| Filter   | Works | Seeds                                                                                            |
+| -------- | ----: | ------------------------------------------------------------------------------------------------ |
+| `all`    |    16 | —                                                                                                |
+| `hair`   |     7 | `waves-front`, `portrait-red`, `portrait-brunette`, `portrait-bob`, `bride`, `updo`, `hair-wash` |
+| `color`  |     2 | `waves-back`, `portrait-blonde`                                                                  |
+| `nails`  |     3 | `nails-nude`, `nails-white`, `pedicure-pink`                                                     |
+| `barber` |     2 | `men-cut`, `fade` (legacy DIKIDI photos)                                                         |
+| `kids`   |     1 | `kids-bow`                                                                                       |
+| `brows`  |     1 | `beauty-macro`                                                                                   |
 
-The same photography is reused editorially outside the gallery: `work-16.jpg`
-is the hero portrait, `work-06.jpg` and `work-09.jpg` form the About collage.
-`public/images/works/` ships 17 JPEGs; five are not referenced by the current
-content (kept as alternative shots). See
-[docs/design/visual-language.md](../design/visual-language.md) for the image
-treatment.
+The month's highlights are also reused editorially: hero portrait
+(`hero/hero-waves.jpg`), hero detail (`hero/hero-mood.jpg`, licensed Unsplash
+atmosphere), About team/interior/process, master work images, promotions and the
+contact mirror.
 
 ## Behaviour
 
-1. The gallery section has a heading (label, title, lead) and filter chips:
-   All / Hair / Colour / Nails / Barber / Kids, labelled from
-   `gallery.filters`.
-2. Filtering is client-side: the grid re-renders with the matching works and no
-   other section state changes. The active chip has a visible selected state and
-   `aria-pressed` (or an equivalent announced state).
-3. The grid is a masonry-style layout with varied image spans; each image uses
-   `next/image` with its real `width`/`height`, a `sizes` hint matching the
-   responsive columns and lazy loading below the fold. The hero image is the
-   only `priority` image in the page. Filter chips also display their counts
-   (All 12, Hair 4, Colour 3, Nails 2, Barber 2, Kids 1) and the chip row scrolls
-   horizontally on narrow screens instead of wrapping the page.
-4. Clicking or activating a work opens an accessible lightbox rendered through
-   a React portal above the fixed header (`role="dialog"`, `aria-modal="true"`,
-   `aria-labelledby` = caption, `aria-describedby` = counter): large image,
-   caption, category, counter `{current} / {total}` as an `aria-live` region,
-   and previous/next controls.
-5. Lightbox keyboard contract: `←`/`→` move between works, `Escape` closes, the
-   close button closes, focus returns to the thumbnail that opened it, and the
-   background scroll is locked while it is open.
-6. Filters and the lightbox respect `prefers-reduced-motion`: no zoom/fade
-   animation is required for comprehension.
-7. The consent note (`gallery.note`: photos are published with the guests'
-   consent) is visible near the gallery.
+1. The chapter opens with the numbered `04` heading, label, title and lead.
+2. Seven filter chips (All / Hair / Colour / Nails / Barber / Kids / Brows) with
+   `aria-pressed`, live counts and a decorative `06 / 16` read-out; the chip row
+   scrolls horizontally on narrow screens.
+3. The magazine wall uses curated aspect ratios (4/5, 1/1, 3/4, 2/3) with varied
+   spans; each tile is a `next/image` `fill` inside an aspect-ratio frame with a
+   `sizes` hint, lazy loading below the fold, `.image-zoom` hover/focus, an
+   index, a caption/category overlay and an accessible button label
+   (“Открыть фото: …”).
+4. Clicking or activating a tile opens the portaled lightbox: dark editorial
+   stage, large image, category, counter (`01 / 16` — zero-padded by design),
+   caption, a thumbnail filmstrip, previous/next controls and close.
+5. Lightbox keyboard contract: `←`/`→` move, Home/End jump, `Escape` closes, Tab
+   is trapped, focus returns to the opening thumbnail, body scroll is locked and
+   the dialog renders above the fixed header (`role="dialog"`,
+   `aria-modal="true"`, `aria-labelledby` caption, `aria-describedby` counter,
+   counter `aria-live="polite"`).
+6. The chapter closes with “Больше работ в Instagram” (external CTA) and the
+   consent note (`gallery.note`).
+7. The **Instagram chapter** (`#instagram`, numbered `05`) shows the follower and
+   post proof (1918 / 200) plus 10 real posts in a horizontal snap rail: image,
+   kind badge, caption excerpt, likes (`instagram.likes`), localized date and an
+   external permalink on both the image and the handle. It is server-rendered
+   and works without JavaScript; the source note and the `@reforma_salon` CTA
+   close the chapter.
 8. Images never overflow their cells and never cause horizontal scrolling.
 
 ## Content
 
-| namespace                        | What it holds                                    |
-| -------------------------------- | ------------------------------------------------ |
-| `gallery.label/title/lead/note`  | section copy and the consent note                |
-| `gallery.filters.*`              | filter labels (all/hair/color/nails/barber/kids) |
-| `gallery.open/close/prev/next`   | accessible action labels                         |
-| `gallery.counter`                | ICU counter `{current} / {total}`                |
-| `a11y.galleryFilter`             | accessible name of the filter group              |
-| `src/content/gallery.ts`         | the 12 seeds with dimensions and categories      |
-| `src/content/locales/{be,en}.ts` | translated `alt` and `caption`                   |
+| namespace                                                                                                            | What it holds                                 |
+| -------------------------------------------------------------------------------------------------------------------- | --------------------------------------------- |
+| `gallery.label/title/lead/note/instagramCta`, `gallery.filters.*`, `gallery.open/close/prev/next`, `gallery.counter` | portfolio copy and action labels              |
+| `instagram.label/title/lead/cta/likes/sourceNote/postLabel`                                                          | feed copy                                     |
+| `common.followers/publications`                                                                                      | follower/post labels                          |
+| `src/content/gallery.ts`, `src/content/instagram.ts`                                                                 | seeds                                         |
+| `src/content/locales/{be,en}.ts`                                                                                     | translated alt, caption and Instagram caption |
 
 ## Acceptance criteria
 
-- [x] 12 works render in the "All" view; every category filter yields the
-      expected count.
-- [x] Every image is the salon's own photography, loaded through `next/image`.
+- [x] 16 works render in "All"; every filter yields the expected count
+      (verified 16/7/2/3/2/1/1).
+- [x] Every portfolio image is salon/DIKIDI photography; atmosphere stock is not
+      used in the portfolio.
 - [x] Every image has localized alt text and a visible caption in the lightbox.
-- [x] The lightbox opens, navigates with arrows, closes on Escape and returns
-      focus to the opener.
+- [x] The lightbox opens, navigates with arrows/Home/End, closes on Escape and
+      returns focus to the opener.
 - [x] Filter chips and lightbox controls are keyboard operable.
+- [x] 10 Instagram posts render with captions, likes, localized dates and
+      permalinks; the rail is natively scrollable and works without JavaScript.
 - [x] No layout shift when images load (intrinsic dimensions reserved).
 - [x] No horizontal overflow at 360 px.
-- [x] The consent note is present in all three locales.
+- [x] The consent note and the Instagram source note are present in all three
+      locales.
+
+## Known limitations
+
+- The caption/category overlay and the Instagram date badge sit over photography;
+  the 42% `.image-tint` scrim is too weak on very light photos (contrast defect
+  D6 in the v2 QA report).
+- The portfolio mixes salon photography with two legacy DIKIDI men's-haircut
+  photos; both are credited in `docs/content/image-credits.md`.
 
 ## Out of scope
 
 - Video, before/after sliders or social embeds.
-- Downloading the originals, image search or a separate gallery page.
-- Photography that the salon has not confirmed for publication.
+- Downloading originals, image search or a separate gallery/Instagram page.
+- Photography the salon has not confirmed for publication.
 
 ## Verification
 
-Headless-Chrome screenshots of the grid and an open lightbox at desktop, tablet
-and mobile widths; a keyboard pass (`Tab`, `Enter`, `←`, `→`, `Escape`).
-2026-11-28 results: 12 tiles in "All"; colour filter yields 3; lightbox opens
-with "1 / 12", `→` advances to "2 / 12", `Escape` closes and returns focus to
-the opening thumbnail; `aria-labelledby`/`aria-describedby` resolve to the
-caption and counter; scroll is locked while open. Evidence:
-[docs/qa/2026-11-28-launch.md](../qa/2026-11-28-launch.md).
+Headless-Chrome screenshots of the wall, an open lightbox and the Instagram rail
+at desktop, tablet and mobile widths; keyboard pass (`Tab`, `Enter`, `←`, `→`,
+`Home`, `End`, `Escape`). Results in
+[docs/qa/2026-11-28-v2-redesign.md](../qa/2026-11-28-v2-redesign.md).

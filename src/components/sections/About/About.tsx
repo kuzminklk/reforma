@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import {getTranslations} from 'next-intl/server';
+import {getLocale, getTranslations} from 'next-intl/server';
 import {Button} from '@/components/ui/Button';
 import {ArrowUpRight, Plus} from '@/components/ui/Icons';
 import {MaskReveal, Reveal} from '@/components/ui/Reveal';
@@ -13,6 +13,7 @@ import styles from './About.module.css';
 /** Editorial "about" spread: statement, collage, signature numbers. */
 export default async function About() {
 	const t = await getTranslations('about');
+	const locale = await getLocale();
 	const points = t.raw('points') as string[];
 
 	const stats = [
@@ -145,6 +146,7 @@ export default async function About() {
 									value={stat.value}
 									decimals={stat.decimals ?? 0}
 									suffix={stat.suffix}
+									locale={locale}
 								/>
 							</dd>
 							<dt className="stat-label">{stat.label}</dt>

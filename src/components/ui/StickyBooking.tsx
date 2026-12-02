@@ -46,6 +46,12 @@ export function StickyBooking({href, label, ariaLabel}: StickyBookingProps) {
 				contactVisible = rect.top < window.innerHeight * 0.75 && rect.bottom > 0;
 			}
 
+			// The footer carries its own credits and links, so step aside there too.
+			const footer = document.querySelector('footer');
+			const footerVisible = footer
+				? footer.getBoundingClientRect().top < window.innerHeight * 0.9
+				: false;
+
 			// Hide when another booking/contact CTA is under the floating pill.
 			let covered = false;
 			if (pastHero && !contactVisible) {
@@ -64,7 +70,7 @@ export function StickyBooking({href, label, ariaLabel}: StickyBookingProps) {
 				}
 			}
 
-			setVisible(pastHero && !contactVisible && !covered);
+			setVisible(pastHero && !contactVisible && !footerVisible && !covered);
 		};
 
 		const onScroll = () => {

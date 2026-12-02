@@ -275,3 +275,58 @@
 		text-align: left;
 	}
 }
+
+/* Project credit line: Digital Belarus, author and source code. */
+
+.projectCredit {
+	display: flex;
+	flex: 0 0 100%;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: 0.7rem;
+	row-gap: 0.25rem;
+	margin-block-start: 0.35rem;
+	font-size: var(--fs-label);
+	line-height: 1.7;
+	letter-spacing: 0.03em;
+	color: var(--text-muted);
+}
+
+.creditPhrase {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 0.32rem;
+}
+
+.creditLink {
+	color: var(--text);
+	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, var(--cream) 28%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.22em;
+	transition:
+		color var(--dur-fast) var(--ease-out),
+		text-decoration-color var(--dur-fast) var(--ease-out);
+}
+
+.creditLink:hover,
+.creditLink:focus-visible {
+	color: var(--rose-300);
+	text-decoration-color: currentColor;
+}
+
+.creditSep {
+	color: color-mix(in srgb, var(--cream) 34%, transparent);
+	user-select: none;
+}
+
+@media (max-width: 639px) {
+	.creditSep {
+		display: none;
+	}
+
+	.projectCredit {
+		row-gap: 0.45rem;
+	}
+}

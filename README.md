@@ -173,7 +173,7 @@ NEXT_DIST_DIR=.next-qa pnpm build && NEXT_DIST_DIR=.next-qa pnpm start -p 3205
 pnpm check        # typecheck + lint + i18n parity + content contract + unit tests
 pnpm typecheck    # tsc --noEmit
 pnpm lint         # eslint .
-pnpm check:i18n   # message parity across ru/be/en (188 leaf keys)
+pnpm check:i18n   # message parity across ru/be/en (192 leaf keys)
 pnpm check:content # content seed contract (61 services, 6 masters, 16 works, 8 reviews, 10 Instagram posts, 2 promotions)
 pnpm test         # vitest run
 ```
@@ -246,7 +246,7 @@ The user-facing content is Russian, Belarusian and English; code, comments and
 documentation are English. Russian is the source: `messages/ru.json` for
 interface copy and the Russian seeds in `src/content/*.ts` for domain data.
 Belarusian and English are complete adaptations — `messages/{be,en}.json` mirror
-the Russian key tree exactly (188 leaf keys), and `src/content/locales/{be,en}.ts`
+the Russian key tree exactly (192 leaf keys), and `src/content/locales/{be,en}.ts`
 translate every service, master, review, author name, gallery caption, Instagram
 caption and promotion. `pnpm check:i18n` and the Vitest content contract keep
 the three locales in sync.
@@ -300,6 +300,11 @@ Typefaces: Manrope, Caveat and Cormorant Garamond (SIL Open Font License), serve
 through `next/font`. Maps links point to Google Maps; reviews and booking data
 come from DIKIDI and public review aggregators. Built with DeepSeek Harness and
 an Agent Team.
+
+The footer closes with a small credit line: the site is part of the
+**Digital Belarus** project, authored by **Daniil Kuzmin** and published as open
+source — each item links out to the project, the author's personal site and the
+GitHub repository.
 
 ## License
 

@@ -138,6 +138,44 @@ export default async function SiteFooter() {
 				<div className={styles.bottom}>
 					<p className={styles.rights}>{t('rights', {year})}</p>
 					<p className={styles.credits}>{t('credits')}</p>
+					<p className={styles.projectCredit}>
+						<span className={styles.creditPhrase}>
+							{t('projectLabel')}{' '}
+							<a
+								className={styles.creditLink}
+								href="https://digital-belarus.vercel.app/"
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{t('projectName')}
+								<span className="visually-hidden">{tA11y('external')}</span>
+							</a>
+						</span>
+						<span className={styles.creditSep} aria-hidden="true">
+							·
+						</span>
+						<a
+							className={styles.creditLink}
+							href="https://kuzminklk.vercel.app/"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{t('authorLabel')}
+							<span className="visually-hidden">{tA11y('external')}</span>
+						</a>
+						<span className={styles.creditSep} aria-hidden="true">
+							·
+						</span>
+						<a
+							className={styles.creditLink}
+							href="https://github.com/kuzminklk/reforma"
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{t('sourceLabel')}
+							<span className="visually-hidden">{tA11y('external')}</span>
+						</a>
+					</p>
 				</div>
 			</div>
 		</footer>

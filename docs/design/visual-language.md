@@ -73,7 +73,9 @@ Dark chapters (`data-theme="dark"` on the section / footer) flip the same
 variables: `--bg: --ink-950`, `--surface: --ink-900`, `--text: --sand-50`,
 `--text-muted: --ink-300`, borders become sand-alpha, and the accent brightens to
 `#d99aa2` for contrast. The Contact chapter, the Instagram aura and the Footer
-are the only dark areas.
+are the only dark areas. The footer ends with a quiet credit line — the Digital
+Belarus project, the author and the GitHub source — linked in the same
+understated underline language as the rest of the dark chapter.
 
 ### Contrast (WCAG 2.2 AA)
 

@@ -221,6 +221,10 @@
     "social": "Соцсети",
     "rights": "© {year} Reforma. Все права защищены.",
     "credits": "Салон красоты Reforma · Волковыск, ул. Карла Маркса, 3",
+    "projectLabel": "Проект создан в рамках",
+    "projectName": "«Digital Belarus»",
+    "authorLabel": "Автор — Даниил Кузьмин",
+    "sourceLabel": "Исходный код на GitHub",
     "toTop": "Наверх",
     "instagram": "Смотреть Instagram"
   },

@@ -56,7 +56,7 @@ navigation targets; the Instagram and Promotions bands carry their own ids).
 | 9   | Reviews — numbered `06`, rating plaque, one featured serif review, grid of the remaining seven, DIKIDI CTA card                                                                                                                    | `#reviews`      | cream               |
 | 10  | Promotions — numbered `07`, two editorial cards: free transfer (DIKIDI CTA) and gift certificates (Instagram CTA)                                                                                                                  | `#promotions`   | cream + rose card   |
 | 11  | Contact — numbered `08`, dark chapter: heading + script accent, mirror photo in an arch frame, glass booking card, address/map, phone/Instagram, full week hours, transfer + certificate perks                                     | `#contacts`     | dark ink            |
-| —   | SiteFooter — oversized wordmark + script accent, tagline, socials, light locale switcher, navigation, service categories, contacts, rights, credits, back-to-top                                                                   | —               | dark ink            |
+| —   | SiteFooter — oversized wordmark + script accent, tagline, socials, light locale switcher, navigation, service categories, contacts, rights, credits, a project/author/source credit line, back-to-top                              | —               | dark ink            |
 
 The page shell also renders a scroll-progress rail and a sticky booking pill
 (past the hero, hidden over the contact block and when it would cover another
@@ -116,7 +116,7 @@ locale: `getServiceCategories`, `getAdditionalServices`, `getSpecialists`,
 - [x] There is exactly one `h1` on the page.
 - [x] The 404 page renders in the active locale and links home.
 - [x] All sections render on all three locales from the catalogues and content
-      modules — no dangling keys (188 leaf keys in parity).
+      modules — no dangling keys (192 leaf keys in parity).
 - [x] The page builds statically for the three locales.
 - [x] Header CTA, mobile menu, sticky pill and scroll progress behave as
       specified on phones and desktop.

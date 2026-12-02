@@ -46,7 +46,7 @@ pnpm build            # production build for all locales
 pnpm start            # serve the production build
 pnpm typecheck        # tsc --noEmit
 pnpm lint             # eslint .
-pnpm check:i18n       # message parity across ru/be/en (188 leaf keys)
+pnpm check:i18n       # message parity across ru/be/en (192 leaf keys)
 pnpm check:content    # content contract (counts, prices, locale completeness)
 pnpm test             # vitest run
 pnpm check            # all of the above
@@ -67,7 +67,7 @@ builds share the workspace (the Lead uses `:3000`). The default dist directory i
 comments, commits, README, AGENTS and all documentation are English. Russian is
 the source: `messages/ru.json` for UI strings and the Russian seeds in
 `src/content/*.ts` for domain data. `messages/{be,en}.json` must mirror the
-Russian key tree exactly (188 leaf keys); `src/content/locales/{be,en}.ts` must
+Russian key tree exactly (192 leaf keys); `src/content/locales/{be,en}.ts` must
 translate every seed value — including review authors, gallery alt/caption,
 Instagram captions, additional services and promotions. Never ship a partially
 translated locale.
@@ -172,8 +172,10 @@ in client components must use the active locale, not a hardcoded `ru-RU`
 **External services and privacy.** The site only links out: DIKIDI for booking
 (profile + per-master deep links), Google Maps, Instagram (`@reforma_salon`),
 `tel:` links and the certificate enquiry to Instagram. External links open in a
-new tab with `rel="noopener noreferrer"`. No cookies are set (the locale is in
-the URL only); no personal data is collected or stored. Never add forms that
+new tab with `rel="noopener noreferrer"`. The footer carries a small localized
+credit line linking to the Digital Belarus project, the author's personal site
+and the GitHub source repository. No cookies are set (the locale is in the URL
+only); no personal data is collected or stored. Never add forms that
 post to a server without a privacy review and an ADR.
 
 **Routing and 404.** There is exactly one content route, `/{locale}` (ADR 0003).

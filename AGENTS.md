@@ -150,7 +150,7 @@ keyboard-operable menu, tabs, filters and lightbox (Escape, arrow keys, focus
 return), `alt` text for every meaningful image, `aria-hidden` on decorative
 SVG, and `prefers-reduced-motion` support. Target WCAG 2.2 AA. Do not remove the
 skip link; the hero `h1` builds its accessible name from `titleLine1`,
-`titleAccent` and `titleLine2` (fix `ddbe330` — keep it in sync when the title
+`titleAccent` and `titleLine2` (fix `3477208` — keep it in sync when the title
 copy changes).
 
 **Performance.** No new runtime libraries without asking the Lead. Prefer CSS

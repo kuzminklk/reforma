@@ -95,7 +95,7 @@ are the only dark areas.
 Text placed directly over photography (gallery captions/categories, Instagram
 date badges) is not covered by this table, so it carries its own legibility
 scrim: the gallery tint reaches 88% at the caption line and the Instagram veil
-82%, with cream text and a soft text-shadow (D6, fixed in `b7b2be3`).
+82%, with cream text and a soft text-shadow (D6, fixed in `53eb82a`).
 
 ## Surfaces and rhythm
 
@@ -203,7 +203,7 @@ React primitives in `src/components/ui/`: `Button`, `SectionHeading`,
   gallery 16, instagram 10, promo 1, brand 1, contact 1). They are rendered
   through `next/image` with real dimensions, `sizes` and lazy loading below the
   fold; the hero image is `priority`. The unused atmosphere exports were pruned
-  in commit `b7b2be3`; asset sanity is 41 files / 41 refs / 0 missing / 0
+  in commit `53eb82a`; asset sanity is 41 files / 41 refs / 0 missing / 0
   unused.
 - Treatments: arch crops for portraits, rounded editorial frames, warm cream
   borders, deep warm shadows, overlapping collage layers, rose-tinted overlays on

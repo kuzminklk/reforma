@@ -63,7 +63,7 @@ snapshot of public sources, not a signed-off brand book.
   permalink) and the final **41-image library** in `public/images/v2/` was
   downloaded, resized and committed (35 Instagram assets, 3 licensed Unsplash
   atmosphere photos, the salon avatar and 2 DIKIDI barber photos). The unused
-  atmosphere exports were pruned in commit `b7b2be3`. The original import
+  atmosphere exports were pruned in commit `53eb82a`. The original import
   manifest with full captions and likes is kept outside the repository.
 - Instagram is a link target only in the UI (feed, gallery CTA, contact); no
   Instagram embed, script or CDN hotlink is used.

@@ -302,8 +302,10 @@ come from DIKIDI and public review aggregators. Built with DeepSeek Harness and
 an Agent Team.
 
 The footer closes with a small credit line: the site is part of the
-**Digital Belarus** project, authored by **Daniil Kuzmin** and published as open
-source — each item links out to the project, the author's personal site and the
+**Digital Belarus** project — «Цифровая Беларусь» in Russian, «Цыфровая
+Беларусь» in Belarusian and Digital Belarus in English, following the project's
+own brand localization — authored by **Daniil Kuzmin** and published as open
+source. Each item links out to the project, the author's personal site and the
 GitHub repository.
 
 ## License

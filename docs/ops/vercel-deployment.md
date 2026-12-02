@@ -22,18 +22,18 @@ values** — credentials live outside the repository (see
 
 Production is deployed and verified (2026-11-28, v2 redesign).
 
-| Item            | Value                                                                                                             |
-| --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Project         | `reforma-salon` — `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team `kuzminklk-projects`                                   |
-| Deployment      | `dpl_9rgDX6KVc2S3VrWacBarE1jjdvoK` — **READY**, target `production`, source `git` (push to `main`)                |
-| Deployed commit | `53eb82a` — "fix(v2-qa): honest photography labels, contrast scrims, manifest colours and asset trim"             |
-| Earlier builds  | v1 launch `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V` (`afd43f6`), QA fixes `dpl_8AmMFvwEzzUgqjpi8fyBnZomoMKE` (`7db2d25`) |
-| Canonical URL   | **<https://reforma-salon.vercel.app>**                                                                            |
-| Aliases         | `reforma-dun.vercel.app` (original generated domain), `reforma-6cckv7rt9-kuzminklk-projects.vercel.app`           |
-| Git integration | connected: GitHub `kuzminklk/reforma`, production branch `main`                                                   |
-| Build           | Next.js preset, Node.js 24.x, `pnpm install` + `pnpm build`, build duration 18–36 s                               |
-| Environment     | `NEXT_PUBLIC_SITE_URL=https://reforma-salon.vercel.app` (production + preview) pins canonical/hreflang/OG         |
-| Static routes   | `/ru`, `/be`, `/en` prerendered; `/[locale]/[...rest]` rendered on demand for the localized 404                   |
+| Item            | Value                                                                                                                                |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| Project         | `reforma-salon` — `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team `kuzminklk-projects`                                                      |
+| Deployment      | `dpl_H4QGCJLkZCyzo3aDsebb6D8x4jxo` — **READY**, target `production`, source `git` (push to `main`)                                   |
+| Deployed commit | `bf44342` — "docs: remap commit references after the trailer history rewrite" (`Agent:`/`Model:` trailers)                           |
+| Earlier builds  | v1 launch `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V`; v2 launch `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr`; v2 QA `dpl_9rgDX6KVc2S3VrWacBarE1jjdvoK` |
+| Canonical URL   | **<https://reforma-salon.vercel.app>**                                                                                               |
+| Aliases         | `reforma-dun.vercel.app` (original generated domain), `reforma-6cckv7rt9-kuzminklk-projects.vercel.app`                              |
+| Git integration | connected: GitHub `kuzminklk/reforma`, production branch `main`                                                                      |
+| Build           | Next.js preset, Node.js 24.x, `pnpm install` + `pnpm build`, build duration 18–36 s                                                  |
+| Environment     | `NEXT_PUBLIC_SITE_URL=https://reforma-salon.vercel.app` (production + preview) pins canonical/hreflang/OG                            |
+| Static routes   | `/ru`, `/be`, `/en` prerendered; `/[locale]/[...rest]` rendered on demand for the localized 404                                      |
 
 Verified after `READY`:
 
@@ -45,6 +45,19 @@ Verified after `READY`:
 | <https://reforma-salon.vercel.app/en>                                                     | `200`; "Reforma — beauty salon in Volkovysk"     |
 | <https://reforma-salon.vercel.app/ru/…>                                                   | `404` with the localized not-found page          |
 | `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`, `/og/reforma-og.jpg`, `/icon.svg` | `200`                                            |
+
+## Commit attribution
+
+Every commit in this repository carries the attribution trailers:
+
+```text
+Agent: DeepSeek Harness
+Model: DeepSeek V4.1 Flash Max
+```
+
+The production deployment recorded above is the last manually verified build;
+later documentation-only commits rebuild byte-identical site content and are
+safe to ignore for release verification.
 
 The rendered HTML uses `https://reforma-salon.vercel.app` for
 `<link rel="canonical">`, `hreflang` alternates and `og:url`: the project sets

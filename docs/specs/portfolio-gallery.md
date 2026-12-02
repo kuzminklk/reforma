@@ -116,7 +116,7 @@ contact mirror.
 - Caption/category overlays and the Instagram date badge sit over photography;
   their dedicated scrims (gallery 88% bottom tint, Instagram 82% veil) with
   cream text and text shadows keep them legible even on bright photos (D6,
-  fixed in `b7b2be3`). Keep the scrims when changing overlay text colours.
+  fixed in `53eb82a`). Keep the scrims when changing overlay text colours.
 - The portfolio mixes salon photography with two legacy DIKIDI men's-haircut
   photos; both are credited in `docs/content/image-credits.md`.
 

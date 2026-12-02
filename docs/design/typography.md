@@ -157,10 +157,10 @@ Don't:
 - The hero `h1` accent word needs an explicit accessible name: the accent `<em>`
   can swallow the following space in the accessibility tree, so the component
   sets an `aria-label` joining `titleLine1`, `titleAccent` and `titleLine2`
-  (fixed in commit `ddbe330`; keep the three parts in sync when editing copy).
+  (fixed in commit `3477208`; keep the three parts in sync when editing copy).
 - `StatCounter` renders a server-formatted string and animates to it, so ICU
   differences between Node and the browser never cause a hydration mismatch
-  (fixed in `ebaaa0c`; before that the `be` page logged React #418). Keep the
+  (fixed in `12cebf7`; before that the `be` page logged React #418). Keep the
   server-side `formatStatValue` as the source of the final printed number.
 - No italic Cyrillic display variants beyond Cormorant's italics; long italic
   Cyrillic statements are limited to one-page quotes by design.

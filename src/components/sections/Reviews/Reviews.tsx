@@ -1,6 +1,5 @@
 import {getLocale, getTranslations} from 'next-intl/server';
 import {getReviews} from '@/content';
-import type {ReviewView} from '@/content';
 import {getBookingUrl, salon} from '@/content/salon';
 import type {LocaleCode} from '@/content/types';
 import {formatReviewDate} from '@/lib/format';
@@ -11,45 +10,10 @@ import {SectionHeading} from '@/components/ui/SectionHeading';
 import {Stars} from '@/components/ui/Stars';
 import styles from './Reviews.module.css';
 
-type SourceLabels = Record<ReviewView['source'], string>;
-
-interface AuthorProps {
-	review: ReviewView;
-	locale: LocaleCode;
-	className?: string;
-}
-
-/** Avatar initial, name and localized month/year for one review. */
-function Author({review, locale, className}: AuthorProps) {
-	return (
-		<div className={[styles.author, className].filter(Boolean).join(' ')}>
-			<span className={styles.avatar} aria-hidden="true">
-				{review.author.trim().charAt(0)}
-			</span>
-			<div className={styles.authorInfo}>
-				<p className={styles.authorName}>{review.author}</p>
-				<p className={styles.date}>{formatReviewDate(review.date, locale)}</p>
-			</div>
-		</div>
-	);
-}
-
-interface SourceBadgeProps {
-	source: ReviewView['source'];
-	labels: SourceLabels;
-}
-
-function SourceBadge({source, labels}: SourceBadgeProps) {
-	return (
-		<span className={styles.badge} data-source={source}>
-			{labels[source]}
-		</span>
-	);
-}
-
 /**
- * Reviews v2: a rating plaque, one long-form guest story set in oversized
- * serif italics and a refined grid for the rest, closing on a rose DIKIDI card.
+ * Reviews: unboxed score lockup, one featured guest story in serene serif
+ * italics, and an open 3-column typographic grid for the rest, closing with a
+ * quiet DIKIDI link bar.
  */
 export default async function Reviews() {
 	const locale = (await getLocale()) as LocaleCode;
@@ -57,7 +21,7 @@ export default async function Reviews() {
 	const tA11y = await getTranslations('a11y');
 	const reviews = getReviews(locale);
 	const bookingUrl = getBookingUrl(locale);
-	const sourceLabels: SourceLabels = {
+	const sourceLabels = {
 		dikidi: t('sourceDikidi'),
 		google: t('sourceGoogle'),
 	};
@@ -87,7 +51,7 @@ export default async function Reviews() {
 					</Reveal>
 
 					<Reveal delay={90} className={styles.scoreWrap}>
-						<aside className={`card-soft ${styles.scoreCard}`} aria-label={t('label')}>
+						<aside className={styles.scoreLockup} aria-label={t('label')}>
 							<div className={styles.scoreHead}>
 								<p className={styles.score}>{t('rating')}</p>
 								<div className={styles.scoreMeta}>
@@ -98,97 +62,94 @@ export default async function Reviews() {
 									<p className={styles.scoreNote}>{t('basedOn')}</p>
 								</div>
 							</div>
-							<div className={styles.scoreFoot}>
-								<span className={styles.scoreSource}>{t('sourceDikidi')}</span>
-								<a
-									className={`link-underline ${styles.scoreLink}`}
-									href={bookingUrl}
-									target="_blank"
-									rel="noopener noreferrer"
-								>
-									{t('more')}
-									<ArrowUpRight width={14} height={14} />
-									<span className="visually-hidden"> — {tA11y('external')}</span>
-								</a>
-							</div>
+							<a
+								className={`link-underline ${styles.scoreLink}`}
+								href={bookingUrl}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{t('more')}
+								<ArrowUpRight width={14} height={14} aria-hidden="true" />
+								<span className="visually-hidden"> — {tA11y('external')}</span>
+							</a>
 						</aside>
 					</Reveal>
 				</div>
 
-				<ul className={styles.layout}>
-					<li className={styles.featuredCell}>
-						<Reveal className={styles.fill}>
-							<figure className={`card-soft ${styles.featured}`}>
-								<div className={styles.featuredTop}>
-									<Stars rating={featured.rating} />
-									<SourceBadge source={featured.source} labels={sourceLabels} />
-								</div>
+				<Reveal className={styles.featuredWrap}>
+					<figure className={styles.featured}>
+						<div className={styles.featuredTop}>
+							<Stars rating={featured.rating} />
+							<span className={styles.source}>{sourceLabels[featured.source]}</span>
+						</div>
 
-								<blockquote className={styles.featuredQuote}>
-									<span className={styles.quoteMark} aria-hidden="true">
-										“
-									</span>
-									<p>{featured.text}</p>
-								</blockquote>
+						<blockquote className={styles.featuredQuote}>
+							<p>{featured.text}</p>
+						</blockquote>
 
-								<figcaption className={styles.featuredFoot}>
-									<Author review={featured} locale={locale} />
-									<span className={styles.service}>
-										<span className="visually-hidden">
-											{t('serviceLabel')}:{' '}
-										</span>
-										{featured.service}
-									</span>
-								</figcaption>
-							</figure>
-						</Reveal>
-					</li>
+						<figcaption className={styles.attribution}>
+							<strong className={styles.authorName}>{featured.author}</strong>
+							<span aria-hidden="true">·</span>
+							<span>
+								<span className="visually-hidden">{t('serviceLabel')}: </span>
+								{featured.service}
+							</span>
+							<span aria-hidden="true">·</span>
+							<span>{formatReviewDate(featured.date, locale)}</span>
+						</figcaption>
+					</figure>
+				</Reveal>
 
+				<ul className={styles.grid}>
 					{rest.map((review, index) => (
 						<li key={review.id} className={styles.cell}>
-							<Reveal delay={40 + (index % 4) * 45} className={styles.fill}>
-								<figure className={`${styles.card} ${styles.fill}`}>
-									<div className={styles.cardTop}>
+							<Reveal delay={40 + (index % 3) * 45} className={styles.fill}>
+								<figure className={styles.item}>
+									<div className={styles.itemTop}>
 										<Stars rating={review.rating} />
-										<SourceBadge source={review.source} labels={sourceLabels} />
+										<span className={styles.source}>
+											{sourceLabels[review.source]}
+										</span>
 									</div>
 
 									<blockquote className={styles.quote}>
 										<p>{review.text}</p>
 									</blockquote>
 
-									<figcaption className={styles.cardFoot}>
-										<Author review={review} locale={locale} />
-										<span className={styles.service}>
+									<figcaption className={styles.attribution}>
+										<strong className={styles.authorName}>
+											{review.author}
+										</strong>
+										<span aria-hidden="true">·</span>
+										<span>
 											<span className="visually-hidden">
 												{t('serviceLabel')}:{' '}
 											</span>
 											{review.service}
 										</span>
+										<span aria-hidden="true">·</span>
+										<span>{formatReviewDate(review.date, locale)}</span>
 									</figcaption>
 								</figure>
 							</Reveal>
 						</li>
 					))}
-
-					<li className={styles.ctaCell}>
-						<Reveal delay={80} className={styles.fill}>
-							<a
-								className={styles.ctaCard}
-								href={bookingUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								<span className={styles.ctaKicker}>{t('sourceDikidi')}</span>
-								<span className={styles.ctaTitle}>{t('more')}</span>
-								<span className={styles.ctaArrow} aria-hidden="true">
-									<ArrowUpRight width={18} height={18} />
-								</span>
-								<span className="visually-hidden"> — {tA11y('external')}</span>
-							</a>
-						</Reveal>
-					</li>
 				</ul>
+
+				<Reveal delay={80}>
+					<div className={styles.foot}>
+						<a
+							className="link-underline"
+							href={bookingUrl}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							{t('more')}
+							<ArrowUpRight width={15} height={15} aria-hidden="true" />
+							<span className="visually-hidden"> — {tA11y('external')}</span>
+						</a>
+					</div>
+				</Reveal>
 			</div>
 		</section>
 	);

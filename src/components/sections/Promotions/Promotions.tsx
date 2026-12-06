@@ -21,9 +21,9 @@ function getPromotionHref(id: PromotionId, locale: string): string {
 }
 
 /**
- * Promotions — a warm editorial band with the two signature offers: the free
- * taxi transfer and the gift certificates. One cream card, one rosewood card,
- * large salon photography and a single CTA each.
+ * Promotions — a calm editorial band with the two signature offers: the free
+ * taxi transfer and the gift certificates. One alabaster card, one matte
+ * rosewood card, clean salon photography and a single CTA each.
  */
 export default async function Promotions() {
 	const locale = await getLocale();
@@ -37,10 +37,6 @@ export default async function Promotions() {
 			className={`section section--cream ${styles.section}`}
 			aria-labelledby="promotions-title"
 		>
-			<span className={styles.glow} aria-hidden="true" />
-			<span className={`ghost-word ${styles.ghost}`} aria-hidden="true">
-				{salon.name}
-			</span>
 			<div className="container">
 				<Reveal>
 					<SectionHeading
@@ -66,10 +62,6 @@ export default async function Promotions() {
 										sizes="(min-width: 1024px) 45vw, (min-width: 720px) 90vw, 92vw"
 										style={{objectPosition: mediaPosition[promotion.id]}}
 									/>
-									<span className={styles.scrim} aria-hidden="true" />
-									<span className={styles.index} aria-hidden="true">
-										{String(index + 1).padStart(2, '0')}
-									</span>
 								</div>
 
 								<div className={styles.body}>

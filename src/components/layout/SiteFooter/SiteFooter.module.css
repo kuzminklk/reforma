@@ -33,7 +33,7 @@
 
 .wordmarkRow {
 	position: relative;
-	padding-block-start: clamp(2.25rem, 4.5vw, 3.75rem);
+	padding-block-start: clamp(1.5rem, 3.5vw, 2.75rem);
 }
 
 .wordmark {
@@ -41,20 +41,10 @@
 	color: var(--sand-50);
 	font-family: var(--font-display);
 	font-size: clamp(3.4rem, 24.5vw, 22rem);
-	font-weight: 500;
+	font-weight: 400;
 	letter-spacing: -0.055em;
 	line-height: 0.74;
 	white-space: nowrap;
-}
-
-.script {
-	position: absolute;
-	top: 0;
-	right: clamp(0.5rem, 4vw, 4.5rem);
-	font-size: clamp(2rem, 4.2vw, 3.9rem);
-	transform: rotate(-8deg);
-	transform-origin: right bottom;
-	pointer-events: none;
 }
 
 .mastheadFoot {
@@ -243,6 +233,13 @@
 
 .contactLink:hover {
 	color: var(--text);
+}
+
+.contactLink .inlineArrow {
+	display: inline-block;
+	vertical-align: middle;
+	margin-block-start: -0.1em;
+	margin-inline-start: 0.25rem;
 }
 
 /* Bottom bar --------------------------------------------------------------- */

@@ -1,43 +1,8 @@
-/* Promotions — two large editorial offer cards on the warm cream band that
-   closes the light half of the page before the dark contact block. */
+/* Promotions — calm, aligned signature offer cards closing the light half. */
 
 .section {
 	position: relative;
 	overflow: clip;
-}
-
-.section::before {
-	content: '';
-	position: absolute;
-	top: -18rem;
-	right: -12rem;
-	width: min(46rem, 80vw);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: radial-gradient(
-		circle at center,
-		color-mix(in srgb, var(--rose-600) 9%, transparent) 0%,
-		transparent 68%
-	);
-	pointer-events: none;
-}
-
-.section > :global(.container) {
-	position: relative;
-	z-index: 1;
-}
-
-.ghost {
-	top: clamp(0.5rem, 3vw, 2.5rem);
-	right: clamp(-4rem, -2vw, -1rem);
-	font-size: clamp(6.5rem, 15vw, 14rem);
-	line-height: 0.7;
-}
-
-@media (max-width: 719px) {
-	.ghost {
-		display: none;
-	}
 }
 
 /* Card grid ---------------------------------------------------------------- */
@@ -52,41 +17,32 @@
 @media (min-width: 900px) {
 	.cards {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		align-items: start;
-	}
-
-	/* Magazine stagger: the second card sits a little lower than the first. */
-	.item:nth-child(2) {
-		margin-block-start: clamp(2rem, 4.5vw, 4rem);
+		align-items: stretch;
 	}
 }
 
 .item {
+	display: flex;
 	min-width: 0;
 }
 
 .card {
 	display: flex;
+	width: 100%;
 	height: 100%;
 	flex-direction: column;
 	overflow: hidden;
 	border: 1px solid var(--border);
-	border-radius: var(--radius-xl);
+	border-radius: var(--radius-lg);
 	background: var(--surface);
 	box-shadow: var(--shadow-card);
 }
 
-/* Rosewood card: the one deep rose panel of the page. */
+/* Rosewood card: the one quiet matte rosewood panel of the page. */
 .card[data-tone='rose'] {
 	--text-muted: var(--rose-200);
-	border-color: color-mix(in srgb, var(--rose-200) 24%, transparent);
-	background:
-		radial-gradient(
-			120% 90% at 85% -10%,
-			color-mix(in srgb, var(--rose-500) 40%, transparent) 0%,
-			transparent 62%
-		),
-		linear-gradient(155deg, var(--rose-800) 0%, var(--rose-950) 100%);
+	border-color: transparent;
+	background: var(--rose-900);
 	box-shadow: var(--shadow-photo);
 	color: var(--sand-50);
 }
@@ -104,41 +60,6 @@
 	object-fit: cover;
 }
 
-.scrim {
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(180deg, rgb(22 17 16 / 0%) 48%, rgb(22 17 16 / 34%) 100%);
-	pointer-events: none;
-}
-
-.card[data-tone='rose'] .scrim {
-	background: linear-gradient(
-		180deg,
-		rgb(62 14 22 / 0%) 40%,
-		color-mix(in srgb, var(--rose-950) 68%, transparent) 100%
-	);
-}
-
-.index {
-	position: absolute;
-	left: clamp(1rem, 2vw, 1.5rem);
-	bottom: clamp(1rem, 2vw, 1.5rem);
-	display: grid;
-	place-items: center;
-	width: 3.1rem;
-	height: 3.1rem;
-	border: 1px solid rgb(250 244 236 / 46%);
-	border-radius: 50%;
-	background: color-mix(in srgb, var(--ink-950) 24%, transparent);
-	-webkit-backdrop-filter: blur(10px);
-	backdrop-filter: blur(10px);
-	color: var(--cream);
-	font-family: var(--font-serif);
-	font-size: 1.2rem;
-	font-style: italic;
-	line-height: 1;
-}
-
 /* Card body ---------------------------------------------------------------- */
 
 .body {
@@ -146,20 +67,20 @@
 	flex: 1;
 	flex-direction: column;
 	align-items: flex-start;
-	gap: clamp(0.8rem, 1.4vw, 1.1rem);
-	padding: clamp(1.5rem, 3vw, 2.4rem);
+	gap: clamp(0.85rem, 1.5vw, 1.15rem);
+	padding: clamp(1.75rem, 3vw, 2.5rem);
 }
 
 .titleRule {
-	margin-block: 0.2rem 0.35rem;
+	margin-block: 0.15rem 0.25rem;
 }
 
 .title {
 	max-width: 18ch;
 	font-size: var(--fs-h2);
-	font-weight: 500;
-	line-height: 1.02;
-	letter-spacing: -0.03em;
+	font-weight: 400;
+	line-height: 1.04;
+	letter-spacing: -0.028em;
 }
 
 .text {

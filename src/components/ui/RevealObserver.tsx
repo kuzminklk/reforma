@@ -24,13 +24,13 @@ export function RevealObserver() {
 		if (reduced) {
 			nodes.forEach(reveal);
 		} else {
-			// Reveal everything already in view before hiding the rest, so there is
-			// no flash of hidden content after hydration.
+			// Reveal everything already in or above the viewport before observing the
+			// rest, so jumping down the page never leaves blank sections behind.
 			const viewportHeight = window.innerHeight;
 			const pending: HTMLElement[] = [];
 			for (const node of nodes) {
 				const rect = node.getBoundingClientRect();
-				if (rect.top < viewportHeight * 0.94 && rect.bottom > 0) reveal(node);
+				if (rect.top < viewportHeight * 1.08) reveal(node);
 				else pending.push(node);
 			}
 
@@ -38,13 +38,18 @@ export function RevealObserver() {
 				const observer = new IntersectionObserver(
 					(entries) => {
 						for (const entry of entries) {
-							if (!entry.isIntersecting) continue;
+							if (
+								!entry.isIntersecting &&
+								entry.boundingClientRect.top > window.innerHeight
+							) {
+								continue;
+							}
 							const node = entry.target as HTMLElement;
 							reveal(node);
 							observer.unobserve(node);
 						}
 					},
-					{rootMargin: '0px 0px -8% 0px', threshold: 0.08},
+					{rootMargin: '0px 0px 100px 0px', threshold: 0.01},
 				);
 				pending.forEach((node) => observer.observe(node));
 			}

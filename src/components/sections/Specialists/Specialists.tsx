@@ -5,7 +5,7 @@ import {getSpecialists} from '@/content';
 import {getMasterBookingUrl} from '@/content/salon';
 import type {LocaleCode} from '@/content/types';
 import {sectionIds} from '@/lib/site';
-import {Button} from '@/components/ui/Button';
+import {ArrowUpRight} from '@/components/ui/Icons';
 import {Reveal} from '@/components/ui/Reveal';
 import {SectionHeading} from '@/components/ui/SectionHeading';
 import {Stars} from '@/components/ui/Stars';
@@ -14,9 +14,9 @@ import styles from './Specialists.module.css';
 const DIKIDI_BASE = 'https://dikidi.app';
 
 /**
- * Per-card photo crops. The team grid alternates square, portrait and landscape
- * frames for a magazine rhythm; specific object positions keep faces in frame
- * and trim the baked-in Instagram captions from the source photography.
+ * Per-card photo object-position crops: keep faces in frame and trim baked-in
+ * Instagram captions from the source photography while sharing a uniform 4:5
+ * gallery frame.
  */
 const photoClasses = [
 	styles.photo0,
@@ -27,7 +27,7 @@ const photoClasses = [
 	styles.photo5,
 ];
 
-/** Two-letter monogram from the master's name, rendered in the script font. */
+/** Two-letter monogram for specialists without verified salon photography. */
 function getMonogram(name: string): string {
 	return name
 		.trim()
@@ -54,7 +54,7 @@ function getAbsoluteMasterUrl(locale: LocaleCode, bookingPath: string): string {
 	return `${DIKIDI_BASE}${getMasterBookingUrl(locale, bookingPath)}`;
 }
 
-/** Team: six editorial work cards with rating and per-master booking links. */
+/** Team: six unboxed editorial portraits/works in a rhythmic 3-column grid. */
 export default async function Specialists() {
 	const locale = (await getLocale()) as LocaleCode;
 	const t = await getTranslations('specialists');
@@ -91,62 +91,61 @@ export default async function Specialists() {
 					{specialists.map((specialist, index) => (
 						<li key={specialist.id} className={styles.cell}>
 							<Reveal delay={60 + index * 55} className={styles.reveal}>
-								<article className={`card-soft ${styles.card}`}>
+								<article className={styles.card}>
 									{specialist.workImage ? (
-										<div
-											className={`image-frame image-zoom ${styles.photo} ${photoClasses[index]}`}
-										>
-											<Image
-												src={specialist.workImage.src}
-												alt={`${specialist.name} — ${t('worksLabel')}`}
-												width={specialist.workImage.width}
-												height={specialist.workImage.height}
-												sizes="(max-width: 679px) 92vw, (max-width: 1159px) 46vw, 31vw"
-											/>
-											<span className="image-rose-tint" aria-hidden="true" />
-											<span className="image-tint" aria-hidden="true" />
-											<span className={styles.worksTag}>
+										<figure className={styles.mediaFigure}>
+											<div
+												className={`image-frame image-zoom ${styles.photo} ${photoClasses[index]}`}
+											>
+												<Image
+													src={specialist.workImage.src}
+													alt={`${specialist.name} — ${t('worksLabel')}`}
+													width={specialist.workImage.width}
+													height={specialist.workImage.height}
+													sizes="(max-width: 679px) 92vw, (max-width: 1023px) 46vw, 30vw"
+												/>
+											</div>
+											<figcaption className={styles.worksCaption}>
 												{t('worksLabel')}
-											</span>
-										</div>
+											</figcaption>
+										</figure>
 									) : (
-										<div
-											className={`${styles.photo} ${styles.photoMask} ${photoClasses[index]}`}
-											role="img"
-											aria-label={`${specialist.name} — ${specialist.role}`}
-										>
-											<span className={styles.maskScript} aria-hidden="true">
-												{getMonogram(specialist.name)}
-											</span>
-											<span className={styles.maskNote} aria-hidden="true">
-												Reforma
-											</span>
+										<div className={styles.mediaFigure}>
+											<div
+												className={`${styles.photo} ${styles.photoMask}`}
+												role="img"
+												aria-label={`${specialist.name} — ${specialist.role}`}
+											>
+												<span
+													className={styles.maskScript}
+													aria-hidden="true"
+												>
+													{getMonogram(specialist.name)}
+												</span>
+												<span
+													className={styles.maskNote}
+													aria-hidden="true"
+												>
+													Reforma
+												</span>
+											</div>
 										</div>
 									)}
 
 									<div className={styles.body}>
-										<header className={styles.cardHead}>
-											<div className={styles.identity}>
-												<p className={styles.role}>{specialist.role}</p>
-												<h3 className={styles.name}>{specialist.name}</h3>
-											</div>
-											<span className={styles.monogram} aria-hidden="true">
-												{getMonogram(specialist.name)}
-											</span>
+										<header className={styles.identity}>
+											<p className={styles.role}>{specialist.role}</p>
+											<h3 className={styles.name}>{specialist.name}</h3>
 										</header>
 
 										<p className={styles.bio}>{specialist.bio}</p>
 
-										<ul
-											className={styles.chips}
+										<p
+											className={styles.specialties}
 											aria-label={t('specialtiesLabel')}
 										>
-											{specialist.specialties.map((specialty) => (
-												<li key={specialty} className={styles.chip}>
-													{specialty}
-												</li>
-											))}
-										</ul>
+											{specialist.specialties.join(' · ')}
+										</p>
 
 										<div className={styles.footer}>
 											<div className={styles.rating}>
@@ -172,23 +171,26 @@ export default async function Specialists() {
 												)}
 											</div>
 
-											<Button
-												className={styles.book}
-												variant="ghost-rose"
-												size="sm"
+											<a
+												className={`link-underline ${styles.bookLink}`}
 												href={getAbsoluteMasterUrl(
 													locale,
 													specialist.bookingPath,
 												)}
-												external
-												arrow
+												target="_blank"
+												rel="noopener noreferrer"
 											>
-												{t('bookLabel')}
+												<span>{t('bookLabel')}</span>
+												<ArrowUpRight
+													width={14}
+													height={14}
+													aria-hidden="true"
+												/>
 												<span className="visually-hidden">
 													{' '}
 													— {specialist.name}. {tA11y('external')}
 												</span>
-											</Button>
+											</a>
 										</div>
 									</div>
 								</article>

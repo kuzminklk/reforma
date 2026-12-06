@@ -3,7 +3,7 @@
 import Image from 'next/image';
 import {useId, useRef, useState} from 'react';
 import type {KeyboardEvent} from 'react';
-import {ArrowUpRight, Clock} from '@/components/ui/Icons';
+import {ArrowUpRight} from '@/components/ui/Icons';
 import type {ImageRef} from '@/content/images';
 import styles from './Services.module.css';
 
@@ -49,11 +49,9 @@ interface ServiceTabsProps {
 const pad = (value: number) => String(value).padStart(2, '0');
 
 /**
- * The photography cards ARE the WAI-ARIA tablist — one control set instead of
- * a card row plus a duplicate pill strip. `aria-selected`, `aria-controls` and
- * roving `tabindex` are exposed on each card and only the active category's
- * rows are mounted, so the DOM stays light while every `aria-controls` target
- * still exists.
+ * Clean photography category tabs over an open, spa-menu price list.
+ * Preserves full WAI-ARIA tablist keyboard navigation while eliminating card
+ * shadows, photo overlays, and dotted leader clutter.
  */
 export function ServiceTabs({categories, copy, bookingUrl}: ServiceTabsProps) {
 	const baseId = useId();
@@ -128,26 +126,26 @@ export function ServiceTabs({categories, copy, bookingUrl}: ServiceTabsProps) {
 									height={category.image.height}
 									sizes="(min-width: 1240px) 19vw, (max-width: 640px) 74vw, 16.5rem"
 								/>
-								<span className={styles.tabShade} aria-hidden="true" />
-								<span className={styles.tabIndex} aria-hidden="true">
-									{pad(index + 1)}
-								</span>
-								<span className={styles.tabArrow} aria-hidden="true">
-									<ArrowUpRight width={15} height={15} />
-								</span>
 							</span>
 
 							<span className={styles.tabBody}>
-								<span className={styles.tabTitle}>{category.title}</span>
-								<span className={styles.tabLead}>{category.lead}</span>
+								<span className={styles.tabHeading}>
+									<span className={styles.tabNumber} aria-hidden="true">
+										{pad(index + 1)}
+									</span>
+									<span className={styles.tabTitle}>{category.title}</span>
+								</span>
 								<span className={styles.tabMeta}>
-									<span className={styles.tabCount}>{category.countLabel}</span>
+									<span>{category.countLabel}</span>
+									<span className={styles.tabDot} aria-hidden="true">
+										·
+									</span>
 									<span className={styles.tabPrice}>
 										{category.minPrice === null ? (
 											copy.freeLabel
 										) : (
 											<>
-												{copy.fromLabel} <b>{category.minPrice}</b>{' '}
+												{copy.fromLabel} {category.minPrice}{' '}
 												{copy.currencyLabel}
 											</>
 										)}
@@ -169,7 +167,7 @@ export function ServiceTabs({categories, copy, bookingUrl}: ServiceTabsProps) {
 					className={styles.panelWrap}
 				>
 					{index === activeIndex ? (
-						<div key={category.id} className={`card-soft ${styles.panel}`}>
+						<div key={category.id} className={styles.panel}>
 							<div className={styles.panelHead}>
 								<h3 className={styles.panelTitle}>
 									<span className={styles.panelIndex} aria-hidden="true">
@@ -181,7 +179,7 @@ export function ServiceTabs({categories, copy, bookingUrl}: ServiceTabsProps) {
 							</div>
 
 							<ul className={styles.list}>
-								{category.rows.map((row, rowIndex) => (
+								{category.rows.map((row) => (
 									<li key={row.id} className={styles.item}>
 										<a
 											className={styles.row}
@@ -189,14 +187,10 @@ export function ServiceTabs({categories, copy, bookingUrl}: ServiceTabsProps) {
 											target="_blank"
 											rel="noopener noreferrer"
 										>
-											<span className={styles.rowIndex} aria-hidden="true">
-												{pad(rowIndex + 1)}
-											</span>
 											<span className={styles.rowMain}>
 												<span className={styles.rowName}>{row.name}</span>
 												{row.duration ? (
 													<span className={styles.rowDuration}>
-														<Clock aria-hidden="true" />
 														<span className="visually-hidden">
 															{copy.durationLabel}:{' '}
 														</span>
@@ -204,7 +198,6 @@ export function ServiceTabs({categories, copy, bookingUrl}: ServiceTabsProps) {
 													</span>
 												) : null}
 											</span>
-											<span className={styles.rowLeader} aria-hidden="true" />
 											<span className={styles.rowPrice}>
 												{row.free ? (
 													<span className={styles.rowFree}>

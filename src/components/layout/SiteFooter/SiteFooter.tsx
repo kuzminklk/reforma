@@ -8,9 +8,9 @@ import {LocaleSwitcher} from '@/components/ui/LocaleSwitcher';
 import styles from './SiteFooter.module.css';
 
 /**
- * SiteFooter — the dark continuation of the contact chapter: an oversized
- * wordmark with a handwritten accent, navigation and service columns, all
- * contact details, socials, the light locale switcher and a back-to-top link.
+ * SiteFooter — dark continuation of the contact chapter: clean oversized
+ * wordmark, hairlines, navigation and service columns, contact details, locale
+ * switcher and back-to-top link.
  */
 export default async function SiteFooter() {
 	const locale = (await getLocale()) as LocaleCode;
@@ -18,12 +18,15 @@ export default async function SiteFooter() {
 	const tNav = await getTranslations('nav');
 	const tCommon = await getTranslations('common');
 	const tA11y = await getTranslations('a11y');
-	const tHero = await getTranslations('hero');
 	const categories = getServiceCategories(locale);
 	const address = getAddressParts(locale);
 	const bookingUrl = getBookingUrl(locale);
 	const year = new Date().getFullYear();
 	const homeHref = `#${sectionIds.hero}`;
+	const studioHref =
+		locale === 'en'
+			? 'https://digital-belarus.vercel.app/en'
+			: 'https://digital-belarus.vercel.app/';
 
 	return (
 		<footer className={styles.footer} data-theme="dark">
@@ -32,9 +35,6 @@ export default async function SiteFooter() {
 				<div className={styles.masthead}>
 					<div className={styles.wordmarkRow}>
 						<p className={styles.wordmark}>{salon.name}</p>
-						<span className={`script ${styles.script}`} aria-hidden="true">
-							{tHero('script')}
-						</span>
 					</div>
 
 					<div className={styles.mastheadFoot}>
@@ -108,9 +108,13 @@ export default async function SiteFooter() {
 								<span>
 									{address.street}
 									<br />
-									{address.city}, {address.country}
+									{address.city}, {address.country}{' '}
+									<ArrowUpRight
+										className={styles.inlineArrow}
+										width={13}
+										height={13}
+									/>
 								</span>
-								<ArrowUpRight width={13} height={13} />
 								<span className="visually-hidden">{tA11y('external')}</span>
 							</a>
 							<a className={styles.contactLink} href={salon.phoneHref}>
@@ -143,7 +147,7 @@ export default async function SiteFooter() {
 							{t('projectLabel')}{' '}
 							<a
 								className={styles.creditLink}
-								href="https://digital-belarus.vercel.app/"
+								href={studioHref}
 								target="_blank"
 								rel="noopener noreferrer"
 							>
@@ -156,7 +160,7 @@ export default async function SiteFooter() {
 						</span>
 						<a
 							className={styles.creditLink}
-							href="https://kuzminklk.vercel.app/"
+							href="https://kuzminklk.vercel.app/about"
 							target="_blank"
 							rel="noopener noreferrer"
 						>

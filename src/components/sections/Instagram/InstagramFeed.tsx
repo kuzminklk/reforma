@@ -7,81 +7,36 @@ import {salon} from '@/content/salon';
 import type {LocaleCode} from '@/content/types';
 import {formatReviewDate} from '@/lib/format';
 import {Button} from '@/components/ui/Button';
-import {ArrowUpRight, Instagram} from '@/components/ui/Icons';
+import {ArrowUpRight} from '@/components/ui/Icons';
 import {Reveal} from '@/components/ui/Reveal';
 import {SectionHeading} from '@/components/ui/SectionHeading';
 import styles from './Instagram.module.css';
 
 type IconProps = SVGProps<SVGSVGElement>;
 
-const iconBase = {
-	width: 14,
-	height: 14,
-	viewBox: '0 0 20 20',
-	fill: 'none',
-	stroke: 'currentColor',
-	strokeWidth: 1.6,
-	strokeLinecap: 'round',
-	strokeLinejoin: 'round',
-	'aria-hidden': true,
-	focusable: false,
-} as const;
-
 /** Heart for the likes counter (social, not part of the shared icon set). */
 function Heart(props: IconProps) {
 	return (
-		<svg {...iconBase} fill="currentColor" stroke="none" {...props}>
+		<svg
+			width={13}
+			height={13}
+			viewBox="0 0 20 20"
+			fill="currentColor"
+			stroke="none"
+			aria-hidden="true"
+			focusable={false}
+			{...props}
+		>
 			<path d="M10 16.4S3.6 12.6 3.6 8a3.6 3.6 0 0 1 6.4-2.3A3.6 3.6 0 0 1 16.4 8c0 4.6-6.4 8.4-6.4 8.4Z" />
 		</svg>
 	);
 }
 
-/** Clips / reels badge glyph. */
-function Play(props: IconProps) {
-	return (
-		<svg {...iconBase} {...props}>
-			<circle cx="10" cy="10" r="7.5" />
-			<path d="M8.4 6.9 13 10l-4.6 3.1V6.9Z" fill="currentColor" stroke="none" />
-		</svg>
-	);
-}
-
-/** Carousel badge glyph — two stacked slides. */
-function Carousel(props: IconProps) {
-	return (
-		<svg {...iconBase} {...props}>
-			<rect x="6.6" y="4.4" width="8.9" height="8.9" rx="1.6" />
-			<path d="M4.5 7.2v6.7a1.6 1.6 0 0 0 1.6 1.6h6.7" />
-		</svg>
-	);
-}
-
-function KindIcon({kind}: {kind: 'feed' | 'clips' | 'carousel'}) {
-	if (kind === 'clips') return <Play />;
-	if (kind === 'carousel') return <Carousel />;
-	return <Instagram width={14} height={14} />;
-}
-
-/** Card widths call for crops between portrait and square. */
-const RATIOS = [
-	'4 / 5',
-	'3 / 4',
-	'1 / 1',
-	'4 / 5',
-	'2 / 3',
-	'3 / 4',
-	'1 / 1',
-	'4 / 5',
-	'3 / 4',
-	'4 / 5',
-];
-
 const CARD_SIZES = '(max-width: 599px) 76vw, (max-width: 1100px) 42vw, 22rem';
 
 /**
- * «Жизнь салона» — the real @reforma_salon feed as a horizontal, snap-scrolling
- * editorial rail. Fully static: no client JavaScript, every post links out in a
- * new tab and the rail scrolls natively on touch, trackpad and keyboard.
+ * «Жизнь салона» — the real @reforma_salon feed as a clean horizontal,
+ * snap-scrolling editorial rail with unobstructed photography.
  */
 export default async function InstagramFeed() {
 	const locale = (await getLocale()) as LocaleCode;
@@ -99,8 +54,6 @@ export default async function InstagramFeed() {
 			className={`section ${styles.section}`}
 			aria-labelledby="instagram-title"
 		>
-			<div className={styles.aura} aria-hidden="true" />
-
 			<div className="container">
 				<div className={styles.head}>
 					<Reveal className={styles.headMain}>
@@ -115,9 +68,6 @@ export default async function InstagramFeed() {
 
 					<Reveal delay={110} className={styles.proofWrap}>
 						<div className={styles.proof}>
-							<span className={styles.proofIcon} aria-hidden="true">
-								<Instagram width={18} height={18} />
-							</span>
 							<a
 								className={`script ${styles.handle}`}
 								href={salon.instagram}
@@ -125,6 +75,7 @@ export default async function InstagramFeed() {
 								rel="noopener noreferrer"
 							>
 								{salon.instagramHandle}
+								<ArrowUpRight width={16} height={16} aria-hidden="true" />
 								<span className="visually-hidden"> — {tA11y('external')}</span>
 							</a>
 							<ul className={styles.stats}>
@@ -145,7 +96,7 @@ export default async function InstagramFeed() {
 			<Reveal delay={80} className={styles.railReveal}>
 				<div className={styles.railViewport}>
 					<ul className={styles.rail}>
-						{posts.map((post, index) => (
+						{posts.map((post) => (
 							<li key={post.id} className={styles.cell}>
 								<article className={styles.card} data-kind={post.kind}>
 									<a
@@ -155,10 +106,7 @@ export default async function InstagramFeed() {
 										rel="noopener noreferrer"
 										aria-label={`${t('postLabel')}: ${post.caption}`}
 									>
-										<span
-											className={styles.imageFrame}
-											style={{aspectRatio: RATIOS[index % RATIOS.length]}}
-										>
+										<span className={styles.imageFrame}>
 											<Image
 												src={post.src}
 												alt={post.caption}
@@ -167,45 +115,28 @@ export default async function InstagramFeed() {
 												className={styles.image}
 											/>
 										</span>
-										<span className={styles.badge}>
-											<KindIcon kind={post.kind} />
-											{t('postLabel')}
-										</span>
 										<span className={styles.go} aria-hidden="true">
 											<ArrowUpRight width={15} height={15} />
 										</span>
-										<time className={styles.date} dateTime={post.date}>
-											{formatReviewDate(post.date, locale)}
-										</time>
 									</a>
 
 									<div className={styles.body}>
-										<p className={styles.caption}>{post.caption}</p>
-
 										<div className={styles.meta}>
+											<time className={styles.date} dateTime={post.date}>
+												{formatReviewDate(post.date, locale)}
+											</time>
 											<span className={styles.likes}>
 												<Heart />
 												<span className={styles.likesCount}>
 													{numberFormat.format(post.likes)}
 												</span>
-												<span className={styles.likesLabel}>
+												<span className="visually-hidden">
+													{' '}
 													{t('likes')}
 												</span>
 											</span>
-											<a
-												className={`link-underline ${styles.permalink}`}
-												href={post.permalink}
-												target="_blank"
-												rel="noopener noreferrer"
-											>
-												{salon.instagramHandle}
-												<ArrowUpRight width={14} height={14} />
-												<span className="visually-hidden">
-													{' '}
-													— {tA11y('external')}
-												</span>
-											</a>
 										</div>
+										<p className={styles.caption}>{post.caption}</p>
 									</div>
 								</article>
 							</li>
@@ -217,10 +148,7 @@ export default async function InstagramFeed() {
 			<div className="container">
 				<div className={styles.foot}>
 					<Reveal delay={40} className={styles.footNote}>
-						<p className={styles.sourceNote}>
-							<span className={styles.sourceMark} aria-hidden="true" />
-							{t('sourceNote')}
-						</p>
+						<p className={styles.sourceNote}>{t('sourceNote')}</p>
 					</Reveal>
 					<Reveal delay={90} className={styles.ctaWrap}>
 						<Button href={salon.instagram} external variant="rose" arrow>

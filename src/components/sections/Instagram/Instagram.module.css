@@ -1,25 +1,9 @@
-/* «Жизнь салона» — Instagram section: proof card and a snap-scrolling feed rail. */
+/* «Жизнь салона» — clean Instagram editorial rail without scrims or boxes. */
 
 .section {
 	position: relative;
 	overflow: clip;
 	padding-block: var(--section-y);
-}
-
-/* Warm rose halo behind the proof card, far softer than a full rose panel. */
-.aura {
-	position: absolute;
-	top: clamp(2rem, 8vw, 7rem);
-	left: -12rem;
-	width: min(40rem, 68vw);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: radial-gradient(
-		circle,
-		color-mix(in srgb, var(--rose-200) 50%, transparent) 0%,
-		transparent 68%
-	);
-	pointer-events: none;
 }
 
 /* Header ------------------------------------------------------------------- */
@@ -37,8 +21,8 @@
 
 @media (min-width: 960px) {
 	.head {
-		grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
-		align-items: start;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
 	}
 }
 
@@ -47,48 +31,26 @@
 }
 
 .proof {
-	position: relative;
 	display: grid;
 	justify-items: start;
-	gap: 0.85rem;
-	overflow: hidden;
-	padding: clamp(1.2rem, 2.4vw, 1.75rem);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-card);
-	background: color-mix(in srgb, var(--cream) 74%, transparent);
-	-webkit-backdrop-filter: blur(12px);
-	backdrop-filter: blur(12px);
-	box-shadow: var(--shadow-card);
+	gap: 0.9rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
 }
 
-.proof::after {
-	content: '';
-	position: absolute;
-	top: -3.5rem;
-	right: -3.5rem;
-	width: 9rem;
-	height: 9rem;
-	border-radius: 50%;
-	background: radial-gradient(circle, var(--rose-100) 0%, transparent 70%);
-	pointer-events: none;
-}
-
-.proofIcon {
-	position: relative;
-	z-index: 1;
-	display: grid;
-	place-items: center;
-	width: 2.6rem;
-	height: 2.6rem;
-	border-radius: 50%;
-	background: var(--accent-wash);
-	color: var(--accent);
+@media (min-width: 960px) {
+	.proof {
+		justify-items: end;
+		padding-top: 0;
+		border-top: 0;
+	}
 }
 
 .handle {
-	position: relative;
-	z-index: 1;
-	font-size: clamp(1.7rem, 2.6vw, 2.15rem);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.45rem;
+	font-size: clamp(1.6rem, 2.4vw, 2.05rem);
 	line-height: 0.95;
 	color: var(--accent);
 	transition: color var(--dur-fast) var(--ease-out);
@@ -100,11 +62,9 @@
 
 .stats {
 	display: flex;
-	gap: clamp(1.25rem, 3vw, 2rem);
-	width: 100%;
-	margin: 0.15rem 0 0;
-	padding: 0.9rem 0 0;
-	border-top: 1px solid var(--border);
+	gap: clamp(1.5rem, 3vw, 2.5rem);
+	margin: 0;
+	padding: 0;
 }
 
 .stat {
@@ -115,7 +75,7 @@
 .statNumber {
 	font-family: var(--font-serif);
 	font-style: italic;
-	font-size: clamp(1.8rem, 3vw, 2.45rem);
+	font-size: clamp(1.7rem, 2.6vw, 2.2rem);
 	line-height: 1;
 	letter-spacing: -0.02em;
 	color: var(--text);
@@ -126,10 +86,9 @@
 
 .railReveal {
 	position: relative;
-	margin-top: clamp(2rem, 4vw, 3.25rem);
+	margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
-/* Edge fades sit on the reveal wrapper so they stay put while the rail scrolls. */
 .railReveal::before,
 .railReveal::after {
 	content: '';
@@ -137,18 +96,18 @@
 	top: 0;
 	bottom: clamp(1rem, 2vw, 1.5rem);
 	z-index: 2;
-	width: clamp(1.5rem, 5vw, 5rem);
+	width: clamp(1.5rem, 5vw, 4.5rem);
 	pointer-events: none;
 }
 
 .railReveal::before {
 	left: 0;
-	background: linear-gradient(90deg, var(--bg) 20%, transparent);
+	background: linear-gradient(90deg, var(--bg) 15%, transparent);
 }
 
 .railReveal::after {
 	right: 0;
-	background: linear-gradient(270deg, var(--bg) 20%, transparent);
+	background: linear-gradient(270deg, var(--bg) 15%, transparent);
 }
 
 .railViewport {
@@ -172,7 +131,7 @@
 .rail {
 	display: flex;
 	align-items: flex-start;
-	gap: clamp(0.9rem, 1.8vw, 1.4rem);
+	gap: clamp(1.25rem, 2.2vw, 1.85rem);
 	width: max-content;
 	margin: 0;
 	padding: 0;
@@ -180,7 +139,7 @@
 }
 
 .cell {
-	width: clamp(15rem, 24vw, 21rem);
+	width: clamp(15rem, 23vw, 20.5rem);
 	flex: none;
 	scroll-snap-align: start;
 }
@@ -189,7 +148,7 @@
 
 .card {
 	display: grid;
-	gap: 0.85rem;
+	gap: 0.9rem;
 }
 
 .media {
@@ -198,8 +157,6 @@
 	overflow: hidden;
 	border-radius: var(--radius-card);
 	background: var(--sand-200);
-	color: var(--cream);
-	box-shadow: 0 22px 48px -42px rgb(62 14 22 / 55%);
 	transition: box-shadow var(--dur) var(--ease-out);
 }
 
@@ -215,6 +172,7 @@
 	position: relative;
 	display: block;
 	width: 100%;
+	aspect-ratio: 4 / 5;
 	overflow: hidden;
 	background: var(--sand-200);
 }
@@ -224,63 +182,23 @@
 	object-position: 50% 34%;
 }
 
-/* Legibility veil for the date and badge, stronger at the foot. */
-.media::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: 1;
-	background: linear-gradient(
-		180deg,
-		rgb(22 17 16 / 22%) 0%,
-		rgb(22 17 16 / 0%) 30%,
-		rgb(22 17 16 / 0%) 55%,
-		rgb(22 17 16 / 46%) 76%,
-		rgb(22 17 16 / 82%) 100%
-	);
-	pointer-events: none;
-}
-
-.badge {
-	position: absolute;
-	top: clamp(0.65rem, 1.4vw, 0.9rem);
-	left: clamp(0.65rem, 1.4vw, 0.9rem);
-	z-index: 2;
-	display: inline-flex;
-	align-items: center;
-	gap: 0.4rem;
-	padding: 0.42rem 0.68rem;
-	border: 1px solid rgb(255 252 247 / 32%);
-	border-radius: var(--radius-pill);
-	background: color-mix(in srgb, var(--ink-950) 40%, transparent);
-	-webkit-backdrop-filter: blur(8px);
-	backdrop-filter: blur(8px);
-	color: var(--cream);
-	font-size: 0.6rem;
-	font-weight: 600;
-	line-height: 1;
-	letter-spacing: 0.13em;
-	text-transform: uppercase;
-	white-space: nowrap;
-}
-
 .go {
 	position: absolute;
-	top: clamp(0.65rem, 1.4vw, 0.9rem);
-	right: clamp(0.65rem, 1.4vw, 0.9rem);
+	top: 0.75rem;
+	right: 0.75rem;
 	z-index: 2;
 	display: grid;
 	place-items: center;
-	width: 2.2rem;
-	height: 2.2rem;
-	border: 1px solid rgb(245 230 231 / 40%);
+	width: 2.15rem;
+	height: 2.15rem;
+	border: 1px solid rgb(255 253 249 / 55%);
 	border-radius: 50%;
 	background: color-mix(in srgb, var(--ink-950) 34%, transparent);
 	-webkit-backdrop-filter: blur(8px);
 	backdrop-filter: blur(8px);
 	color: var(--cream);
 	opacity: 0;
-	transform: translateY(-0.3rem);
+	transform: translateY(-0.25rem);
 	transition:
 		opacity var(--dur-fast) var(--ease-out),
 		transform var(--dur-fast) var(--ease-out);
@@ -292,35 +210,10 @@
 	transform: none;
 }
 
-.date {
-	position: absolute;
-	bottom: clamp(0.7rem, 1.5vw, 0.95rem);
-	left: clamp(0.75rem, 1.6vw, 1rem);
-	z-index: 2;
-	font-size: var(--fs-label);
-	font-weight: 600;
-	line-height: 1;
-	letter-spacing: 0.13em;
-	text-transform: uppercase;
-	color: rgb(255 252 247 / 96%);
-	text-shadow: 0 1px 8px rgb(22 17 16 / 60%);
-	text-shadow: 0 1px 12px rgb(22 17 16 / 55%);
-}
-
 .body {
 	display: grid;
-	gap: 0.6rem;
-	padding-inline: 0.15rem;
-}
-
-.caption {
-	display: -webkit-box;
-	overflow: hidden;
-	font-size: var(--fs-small);
-	line-height: 1.55;
-	color: var(--text-muted);
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 3;
+	gap: 0.45rem;
+	padding-inline: 0.1rem;
 }
 
 .meta {
@@ -328,17 +221,23 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
-	padding-top: 0.55rem;
-	border-top: 1px solid var(--border);
+}
+
+.date {
+	font-size: var(--fs-label);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--text-faint);
 }
 
 .likes {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35rem;
-	min-width: 0;
 	font-size: var(--fs-label);
-	line-height: 1.3;
+	line-height: 1;
 	color: var(--text-muted);
 }
 
@@ -353,28 +252,14 @@
 	font-variant-numeric: tabular-nums;
 }
 
-.likesLabel {
+.caption {
+	display: -webkit-box;
 	overflow: hidden;
-	letter-spacing: 0.02em;
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.permalink {
-	flex: none;
-	padding-bottom: 0.2rem;
-	font-size: var(--fs-label);
-	font-weight: 600;
-	letter-spacing: 0.02em;
+	font-size: var(--fs-small);
+	line-height: 1.55;
 	color: var(--text-muted);
-}
-
-.permalink:hover {
-	color: var(--accent);
-}
-
-.permalink svg {
-	flex: none;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 3;
 }
 
 /* Footer ------------------------------------------------------------------- */
@@ -385,8 +270,8 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: clamp(1.25rem, 3vw, 2.5rem);
-	margin-top: clamp(1.5rem, 3vw, 2.25rem);
-	padding-top: clamp(1.25rem, 2.5vw, 1.85rem);
+	margin-top: clamp(2rem, 4vw, 3rem);
+	padding-top: clamp(1.35rem, 2.5vw, 2rem);
 	border-top: 1px solid var(--border);
 }
 
@@ -404,13 +289,10 @@
 	color: var(--text-muted);
 }
 
-.sourceMark {
+.sourceNote::before {
+	content: '—';
 	flex: none;
-	align-self: center;
-	width: 0.42rem;
-	height: 0.42rem;
-	border: 1px solid var(--accent);
-	border-radius: 50%;
+	color: var(--accent);
 }
 
 .ctaWrap {
@@ -424,11 +306,11 @@
 	}
 
 	.rail {
-		gap: 0.85rem;
+		gap: 1rem;
 	}
 
 	.cell {
-		width: min(78vw, 20rem);
+		width: min(76vw, 19rem);
 	}
 
 	.foot {

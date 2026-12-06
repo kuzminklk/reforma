@@ -5,7 +5,7 @@ import {salon} from '@/content/salon';
 import {formatStatValue} from '@/lib/format';
 import styles from './FactStrip.module.css';
 
-/** Thin editorial band with the salon's signature numbers. */
+/** Serene editorial band with the salon's signature numbers. */
 export default async function FactStrip() {
 	const t = await getTranslations('facts');
 	const locale = await getLocale();
@@ -24,7 +24,6 @@ export default async function FactStrip() {
 		<section className={styles.strip} aria-label={t('label')}>
 			<div className={`container ${styles.inner}`}>
 				<Reveal className={styles.label}>
-					<span className={styles.dot} aria-hidden="true" />
 					<span>{t('label')}</span>
 				</Reveal>
 

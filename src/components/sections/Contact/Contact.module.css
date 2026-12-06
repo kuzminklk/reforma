@@ -1,25 +1,24 @@
-/* Contact — the dark closing chapter: arch photography, glass booking card,
-   contact ledger and the two signature offers. */
+/* Contact — the dark closing chapter: calm arch portrait & hairline ledger. */
 
 .section {
 	position: relative;
 	overflow: clip;
-	padding-block-end: clamp(3.5rem, 7vw, 6rem);
+	padding-block-end: clamp(4rem, 7vw, 6.5rem);
 }
 
-/* Warm rose glow behind the photography, like a lamp in the salon. */
+/* Soft rose warmth behind the photography. */
 .glow {
 	position: absolute;
 	top: -16rem;
 	right: -12rem;
 	z-index: 0;
-	width: min(54rem, 92vw);
+	width: min(50rem, 90vw);
 	aspect-ratio: 1;
 	border-radius: 50%;
 	background: radial-gradient(
 		circle at center,
-		color-mix(in srgb, var(--rose-600) 26%, transparent) 0%,
-		transparent 66%
+		color-mix(in srgb, var(--rose-600) 14%, transparent) 0%,
+		transparent 68%
 	);
 	pointer-events: none;
 }
@@ -38,9 +37,9 @@
 
 @media (min-width: 960px) {
 	.stage {
-		grid-template-columns: minmax(0, 1.05fr) minmax(19rem, 0.8fr);
-		align-items: start;
-		gap: clamp(2.5rem, 5vw, 5rem);
+		grid-template-columns: minmax(0, 1.05fr) minmax(19rem, 0.85fr);
+		align-items: center;
+		gap: clamp(3rem, 6vw, 6rem);
 	}
 }
 
@@ -48,24 +47,44 @@
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
+	gap: clamp(1.75rem, 3.5vw, 2.5rem);
 	min-width: 0;
 }
 
-@media (min-width: 960px) {
-	.intro {
-		padding-block-start: clamp(0.5rem, 1.5vw, 1.5rem);
-	}
+.bookingBlock {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 1.1rem;
+	max-width: 28rem;
 }
 
-.script {
-	display: block;
-	margin-block-start: clamp(1.75rem, 4vw, 3.25rem);
-	margin-inline-start: clamp(0.25rem, 2vw, 2.5rem);
-	font-size: clamp(3rem, 7vw, 5.75rem);
-	transform: rotate(-7deg);
-	transform-origin: left center;
-	user-select: none;
-	pointer-events: none;
+.bookingText {
+	color: var(--text-muted);
+	font-size: var(--fs-small);
+	line-height: 1.65;
+}
+
+.bookingActions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1rem;
+}
+
+.bookingNote {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--text-faint);
+	font-size: var(--fs-label);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.bookingNote svg {
+	flex: none;
+	color: var(--accent);
 }
 
 /* Arch photography --------------------------------------------------------- */
@@ -81,117 +100,42 @@
 
 .arch {
 	display: block;
-	padding-inline: clamp(1.25rem, 4vw, 3.25rem);
 }
 
 .archFrame {
 	aspect-ratio: 4 / 5;
-	background: var(--rose-900);
+	border: 1px solid var(--border);
+	background: var(--ink-900);
 	box-shadow: var(--shadow-photo);
 }
 
 .caption {
-	display: flex;
-	align-items: center;
-	gap: 0.55rem;
 	margin-block-end: 0.9rem;
-	padding-inline: clamp(1.25rem, 4vw, 3.25rem);
 	color: var(--text-muted);
 	font-size: var(--fs-label);
 	font-weight: 600;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.16em;
 	line-height: 1.4;
 	text-transform: uppercase;
 }
 
 @media (min-width: 960px) {
 	.caption {
-		justify-content: flex-end;
+		text-align: right;
 	}
 }
 
-.captionDot {
-	flex: none;
-	width: 0.38rem;
-	height: 0.38rem;
-	background: var(--accent);
-	transform: rotate(45deg);
-}
-
-/* Booking glass card ------------------------------------------------------- */
-
-.bookingWrap {
-	position: relative;
-	z-index: 2;
-	margin-block-start: clamp(1.5rem, 4vw, 2.5rem);
-}
-
-@media (min-width: 960px) {
-	.bookingWrap {
-		margin-block-start: clamp(-9rem, -8vw, -4rem);
-		margin-inline-start: clamp(-5rem, -16%, -1rem);
-		padding-inline-end: clamp(1rem, 2vw, 2rem);
-	}
-}
-
-.bookingCard {
-	/* The glass card is a light surface inside the dark section. */
-	background: color-mix(in srgb, var(--cream) 88%, transparent);
-	--text: var(--ink-950);
-	--text-muted: var(--ink-500);
-	--accent: var(--rose-600);
-	display: grid;
-	gap: clamp(0.7rem, 1.4vw, 0.95rem);
-	width: min(23rem, 100%);
-	padding: clamp(1.4rem, 2.6vw, 2rem);
-	border-radius: var(--radius-lg);
-	color: var(--ink-950);
-}
-
-.bookingLabel {
-	font-size: var(--fs-label);
-	font-weight: 600;
-	letter-spacing: 0.16em;
-	line-height: 1.3;
-	text-transform: uppercase;
-	color: var(--rose-700);
-}
-
-.bookingText {
-	color: var(--ink-500);
-	font-size: var(--fs-small);
-	line-height: 1.6;
-}
-
-.bookingCta {
-	width: 100%;
-	margin-block-start: 0.25rem;
-}
-
-.bookingNote {
-	display: flex;
-	align-items: center;
-	gap: 0.5rem;
-	color: var(--ink-500);
-	font-size: var(--fs-label);
-	letter-spacing: 0.04em;
-	line-height: 1.5;
-}
-
-.bookingNote svg {
-	flex: none;
-	color: var(--rose-600);
-}
-
-/* Contact facts ------------------------------------------------------------ */
+/* Architectural hairline ledger -------------------------------------------- */
 
 .facts {
 	display: grid;
-	gap: clamp(1rem, 1.7vw, 1.4rem);
-	margin-block-start: clamp(3rem, 6vw, 5.5rem);
+	gap: clamp(2.25rem, 4vw, 3.5rem);
+	margin-block-start: clamp(3.5rem, 7vw, 6rem);
+	padding-block-start: clamp(2.5rem, 4.5vw, 4rem);
+	border-block-start: 1px solid var(--border);
 }
 
-@media (min-width: 860px) {
+@media (min-width: 760px) {
 	.facts {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
@@ -201,7 +145,7 @@
 	}
 }
 
-@media (min-width: 1140px) {
+@media (min-width: 1080px) {
 	.facts {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
@@ -215,37 +159,15 @@
 .hoursCard {
 	display: flex;
 	flex-direction: column;
-	gap: 0.9rem;
+	gap: 0.85rem;
 	align-items: flex-start;
-	padding: clamp(1.3rem, 2.4vw, 1.9rem);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-card);
-	background: linear-gradient(160deg, var(--ink-900) 0%, var(--ink-950) 100%);
-}
-
-.factHead {
-	display: flex;
-	align-items: center;
-	gap: 0.7rem;
-}
-
-.factIcon {
-	display: grid;
-	flex: none;
-	place-items: center;
-	width: 2.4rem;
-	height: 2.4rem;
-	border: 1px solid color-mix(in srgb, var(--rose-300) 26%, transparent);
-	border-radius: 50%;
-	background: color-mix(in srgb, var(--rose-600) 18%, transparent);
-	color: var(--accent);
 }
 
 .factLabel {
 	font-family: var(--font-body);
 	font-size: var(--fs-label);
 	font-weight: 600;
-	letter-spacing: 0.14em;
+	letter-spacing: 0.16em;
 	line-height: 1.4;
 	text-transform: uppercase;
 	color: var(--text-muted);
@@ -254,7 +176,7 @@
 .factValue {
 	font-family: var(--font-display);
 	font-size: var(--fs-h3);
-	font-weight: 500;
+	font-weight: 400;
 	line-height: 1.4;
 	letter-spacing: -0.01em;
 	color: var(--text);
@@ -273,7 +195,7 @@
 .phone {
 	font-family: var(--font-display);
 	font-size: var(--fs-h3);
-	font-weight: 500;
+	font-weight: 400;
 	font-variant-numeric: tabular-nums;
 	letter-spacing: -0.01em;
 	line-height: 1.3;
@@ -288,7 +210,7 @@
 .factDivider {
 	width: 100%;
 	height: 1px;
-	margin-block: 0.1rem;
+	margin-block: 0.25rem;
 	border: 0;
 	background: var(--border);
 }
@@ -324,7 +246,7 @@
 	align-items: baseline;
 	justify-content: space-between;
 	gap: 1rem;
-	padding-block: 0.48rem;
+	padding-block: 0.45rem;
 	border-block-start: 1px solid var(--border);
 }
 
@@ -357,67 +279,4 @@
 	font-size: calc(var(--fs-small) * 1.12);
 	font-style: italic;
 	font-weight: 500;
-}
-
-/* Transfer + certificates -------------------------------------------------- */
-
-.perks {
-	display: grid;
-	gap: clamp(1rem, 1.7vw, 1.4rem);
-	margin-block-start: clamp(1rem, 1.7vw, 1.4rem);
-}
-
-@media (min-width: 760px) {
-	.perks {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-.perk {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	gap: 0.85rem;
-	overflow: hidden;
-	padding: clamp(1.4rem, 2.6vw, 2rem);
-	border: 1px solid color-mix(in srgb, var(--rose-300) 24%, transparent);
-	border-radius: var(--radius-card);
-	background:
-		radial-gradient(
-			120% 140% at 100% 0%,
-			color-mix(in srgb, var(--rose-700) 24%, transparent) 0%,
-			transparent 58%
-		),
-		linear-gradient(155deg, var(--ink-900) 0%, var(--ink-950) 100%);
-}
-
-.perkTop {
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-}
-
-.perkIcon {
-	display: grid;
-	flex: none;
-	place-items: center;
-	width: 2.3rem;
-	height: 2.3rem;
-	border: 1px solid color-mix(in srgb, var(--rose-300) 30%, transparent);
-	border-radius: 50%;
-	background: color-mix(in srgb, var(--rose-600) 26%, transparent);
-	color: var(--rose-200);
-}
-
-.perkTitle {
-	font-size: var(--fs-h3);
-	line-height: 1.15;
-	color: var(--sand-50);
-}
-
-.perkText {
-	max-width: 34rem;
-	color: var(--text-muted);
-	font-size: var(--fs-small);
-	line-height: 1.6;
 }

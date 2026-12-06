@@ -37,8 +37,8 @@ function accentLastWord(title: string): ReactNode {
 }
 
 /**
- * Services: five photography category tabs over the complete, real 61-item
- * DIKIDI price list, then the unpriced "И ещё" directions and the booking CTA.
+ * Services: five clean photography category tabs over the complete 61-item
+ * DIKIDI spa menu, then the two unpriced directions and the booking CTA.
  */
 export default async function Services() {
 	const locale = (await getLocale()) as LocaleCode;
@@ -86,8 +86,6 @@ export default async function Services() {
 		externalLabel: tA11y('external'),
 	};
 
-	const transferThreshold = formatPriceValue(salon.signature.transferThresholdByn, locale);
-
 	return (
 		<section id={sectionIds.services} className="section" aria-labelledby="services-title">
 			<div className="container">
@@ -102,9 +100,6 @@ export default async function Services() {
 							aside={tCommon('servicesCount')}
 						/>
 					</Reveal>
-					<span className={`script ${styles.script}`} aria-hidden="true">
-						{t('script')}
-					</span>
 				</div>
 
 				<Reveal delay={120}>
@@ -114,7 +109,9 @@ export default async function Services() {
 				<div className={styles.extra}>
 					<Reveal delay={40}>
 						<div className={styles.extraHead}>
-							<h3 className={`script ${styles.extraTitle}`}>{t('extraTitle')}</h3>
+							<h3 className={`serif-italic ${styles.extraTitle}`}>
+								{t('extraTitle')}
+							</h3>
 							<p className={styles.extraLead}>{t('extraLead')}</p>
 						</div>
 					</Reveal>
@@ -138,12 +135,8 @@ export default async function Services() {
 											alt={extra.title}
 											width={extra.width}
 											height={extra.height}
-											sizes="(max-width: 639px) 100vw, (max-width: 1023px) 48vw, 30vw"
+											sizes="(max-width: 639px) 100vw, 45vw"
 										/>
-										<span className={styles.extraShade} aria-hidden="true" />
-										<span className={styles.extraIndex} aria-hidden="true">
-											{String(index + 1).padStart(2, '0')}
-										</span>
 									</span>
 									<span className={styles.extraBody}>
 										<span className={styles.extraCardTitle}>{extra.title}</span>
@@ -161,22 +154,6 @@ export default async function Services() {
 								</a>
 							</Reveal>
 						))}
-
-						<Reveal delay={220} className={styles.extraCell}>
-							<aside className={styles.transferCard}>
-								<span className={styles.transferMark} aria-hidden="true">
-									R
-								</span>
-								<p className={styles.transferKicker}>{t('transferBadge')}</p>
-								<p className={styles.transferAmount}>
-									<span className={styles.transferFrom}>{tCommon('from')}</span>
-									<b>{transferThreshold}</b>
-									<span className={styles.transferCurrency}>
-										{tCommon('currency')}
-									</span>
-								</p>
-							</aside>
-						</Reveal>
 					</div>
 				</div>
 

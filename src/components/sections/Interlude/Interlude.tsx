@@ -5,8 +5,8 @@ import {editorialImages} from '@/content/images';
 import styles from './Interlude.module.css';
 
 /**
- * Full-bleed editorial pause between the services and the team: one photograph,
- * one statement, a handwritten accent.
+ * Full-bleed editorial pause between services and the team: one photograph,
+ * one quiet statement, and a tracked micro-label.
  */
 export default async function Interlude() {
 	const t = await getTranslations('interlude');
@@ -20,7 +20,7 @@ export default async function Interlude() {
 					width={editorialImages.hairBw.width}
 					height={editorialImages.hairBw.height}
 					sizes="100vw"
-					strength={80}
+					strength={60}
 					className={styles.media}
 				/>
 			</MaskReveal>
@@ -29,13 +29,13 @@ export default async function Interlude() {
 			<div className="grain" aria-hidden="true" />
 
 			<div className={`container ${styles.inner}`}>
-				<Reveal delay={140} className={styles.scriptWrap}>
-					<span className={`script ${styles.script}`}>{t('script')}</span>
+				<Reveal delay={100}>
+					<p className={styles.kicker}>{t('script')}</p>
 				</Reveal>
 				<Reveal delay={60}>
 					<p className={`statement ${styles.statement}`}>{t('statement')}</p>
 				</Reveal>
-				<Reveal delay={220}>
+				<Reveal delay={180}>
 					<p className={styles.caption}>{t('caption')}</p>
 				</Reveal>
 			</div>

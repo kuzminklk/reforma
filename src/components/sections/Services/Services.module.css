@@ -1,41 +1,16 @@
-/* Services v2 — photography-led category tabs over the complete price list. */
+/* Services — open, spa-menu layout with clean photography category tabs. */
 
 /* Section heading --------------------------------------------------------- */
 
 .head {
-	position: relative;
-	margin-bottom: clamp(2rem, 4vw, 3.25rem);
-}
-
-/* Handwritten accent from the reference: floats bottom-right of the heading
-   on wide screens, tucks under the lead on phones. */
-.script {
-	display: block;
-	width: fit-content;
-	margin-top: 0.4rem;
-	margin-left: auto;
-	font-size: clamp(2.1rem, 5.5vw, 2.6rem);
-	transform: rotate(-4deg);
-	pointer-events: none;
-	user-select: none;
-}
-
-@media (min-width: 1100px) {
-	.script {
-		position: absolute;
-		right: 0;
-		bottom: 0.35rem;
-		margin: 0;
-		font-size: clamp(2.4rem, 3.4vw, 3.4rem);
-		transform: rotate(-5deg);
-	}
+	margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
 }
 
 /* Category cards — the tablist ------------------------------------------- */
 
 .tabCards {
 	display: flex;
-	gap: clamp(0.6rem, 1vw, 1rem);
+	gap: clamp(0.9rem, 1.5vw, 1.4rem);
 	overflow-x: auto;
 	padding-block: 0.25rem 0.65rem;
 	scroll-snap-type: x mandatory;
@@ -48,7 +23,6 @@
 	display: none;
 }
 
-/* On phones the strip scrolls edge to edge without leaking to the page. */
 @media (max-width: 1239px) {
 	.tabCards {
 		margin-inline: calc(var(--gutter) * -1);
@@ -61,30 +35,25 @@
 		display: grid;
 		grid-template-columns: repeat(5, minmax(0, 1fr));
 		overflow: visible;
-		padding: 0.25rem 0 0;
+		padding: 0;
 	}
 }
 
 .tabCard {
 	position: relative;
 	display: flex;
-	flex: 0 0 min(16.5rem, 74vw);
+	flex: 0 0 min(15.5rem, 72vw);
 	flex-direction: column;
 	min-width: 0;
-	padding: clamp(0.4rem, 0.62vw, 0.6rem);
-	padding-bottom: clamp(0.7rem, 1.1vw, 1rem);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-card);
-	background: var(--surface);
-	box-shadow: var(--shadow-card);
+	padding: 0 0 1rem;
+	border-bottom: 1.5px solid var(--border);
+	background: transparent;
 	color: var(--text);
 	text-align: left;
 	scroll-snap-align: start;
 	transition:
-		transform var(--dur) var(--ease-out),
-		border-color var(--dur) var(--ease-out),
-		box-shadow var(--dur) var(--ease-out),
-		background-color var(--dur) var(--ease-out);
+		border-color var(--dur-fast) var(--ease-out),
+		opacity var(--dur-fast) var(--ease-out);
 }
 
 @media (min-width: 1240px) {
@@ -94,25 +63,27 @@
 }
 
 .tabCard:hover {
-	transform: translateY(-4px);
-	border-color: var(--border-strong);
-	box-shadow: var(--shadow-soft);
+	border-bottom-color: var(--border-strong);
 }
 
 .tabCard[aria-selected='true'] {
-	border-color: var(--accent);
-	box-shadow:
-		0 0 0 1px var(--accent),
-		var(--shadow-card);
+	border-bottom-color: var(--accent);
 }
 
 .tabMedia {
 	position: relative;
 	display: block;
 	overflow: hidden;
-	aspect-ratio: 1;
-	border-radius: calc(var(--radius-card) - 0.4rem);
+	aspect-ratio: 4 / 3;
+	border-radius: var(--radius-card);
 	background: var(--sand-200);
+	opacity: 0.78;
+	transition: opacity var(--dur) var(--ease-out);
+}
+
+.tabCard:hover .tabMedia,
+.tabCard[aria-selected='true'] .tabMedia {
+	opacity: 1;
 }
 
 .tabMedia img {
@@ -125,7 +96,7 @@
 
 .tabCard:hover .tabMedia img,
 .tabCard:focus-visible .tabMedia img {
-	transform: scale(1.045);
+	transform: scale(1.035);
 }
 
 /* Category-specific crops: keep faces in frame and trim baked-in Instagram
@@ -150,76 +121,37 @@
 	object-position: 50% 62%;
 }
 
-.tabShade {
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(
-		180deg,
-		color-mix(in srgb, var(--ink-950) 30%, transparent) 0%,
-		transparent 32%,
-		transparent 60%,
-		color-mix(in srgb, var(--ink-950) 52%, transparent) 100%
-	);
-	pointer-events: none;
-}
-
-.tabIndex {
-	position: absolute;
-	top: 0.65rem;
-	left: 0.75rem;
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-size: 1.15rem;
-	font-weight: 500;
-	line-height: 1;
-	letter-spacing: 0.02em;
-	color: var(--sand-50);
-	text-shadow: 0 1px 10px color-mix(in srgb, var(--ink-950) 55%, transparent);
-}
-
-.tabArrow {
-	position: absolute;
-	right: 0.55rem;
-	bottom: 0.55rem;
-	display: grid;
-	place-items: center;
-	width: 2rem;
-	height: 2rem;
-	border-radius: 50%;
-	background: color-mix(in srgb, var(--cream) 82%, transparent);
-	-webkit-backdrop-filter: blur(6px);
-	backdrop-filter: blur(6px);
-	color: var(--ink-900);
-	transition:
-		background-color var(--dur-fast) var(--ease-out),
-		color var(--dur-fast) var(--ease-out),
-		transform var(--dur-fast) var(--ease-out);
-}
-
-.tabCard:hover .tabArrow {
-	background: var(--accent);
-	color: var(--cream);
-	transform: translate(1px, -1px);
-}
-
-.tabCard[aria-selected='true'] .tabArrow {
-	background: var(--accent);
-	color: var(--cream);
-}
-
 .tabBody {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 0.4rem;
-	padding: 0.75rem 0.4rem 0.15rem;
+	gap: 0.35rem;
+	padding-top: 0.9rem;
+}
+
+.tabHeading {
+	display: flex;
+	align-items: baseline;
+	gap: 0.55rem;
+}
+
+.tabNumber {
+	font-family: var(--font-serif);
+	font-style: italic;
+	font-size: 0.95rem;
+	color: var(--text-faint);
+	transition: color var(--dur-fast) var(--ease-out);
+}
+
+.tabCard[aria-selected='true'] .tabNumber {
+	color: var(--accent);
 }
 
 .tabTitle {
 	font-family: var(--font-display);
-	font-size: clamp(1rem, 1.1vw, 1.12rem);
+	font-size: clamp(1.02rem, 1.15vw, 1.15rem);
 	font-weight: 500;
-	line-height: 1.15;
+	line-height: 1.2;
 	letter-spacing: -0.02em;
 	transition: color var(--dur-fast) var(--ease-out);
 }
@@ -228,57 +160,24 @@
 	color: var(--accent-deep);
 }
 
-.tabLead {
-	display: -webkit-box;
-	overflow: hidden;
-	font-size: var(--fs-small);
-	line-height: 1.5;
-	color: var(--text-muted);
-	-webkit-box-orient: vertical;
-	-webkit-line-clamp: 2;
-	line-clamp: 2;
-}
-
 .tabMeta {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 0.3rem 0.5rem;
-	margin-top: auto;
-	padding-top: 0.6rem;
-	border-top: 1px solid var(--border);
-}
-
-.tabCount {
+	align-items: center;
+	gap: 0.4rem;
 	font-size: var(--fs-label);
-	font-weight: 600;
-	letter-spacing: 0.1em;
+	font-weight: 500;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
 	color: var(--text-muted);
-	white-space: nowrap;
+}
+
+.tabDot {
+	color: var(--border-strong);
 }
 
 .tabPrice {
-	font-size: var(--fs-label);
-	font-weight: 500;
-	letter-spacing: 0.05em;
 	color: var(--text-muted);
-	white-space: nowrap;
-}
-
-.tabPrice b {
-	margin-inline: 0.12rem;
-	font-family: var(--font-serif);
-	font-size: 1.08rem;
-	font-style: italic;
-	font-weight: 500;
-	letter-spacing: 0;
-	color: var(--text);
-}
-
-.tabCard[aria-selected='true'] .tabPrice b {
-	color: var(--accent);
 }
 
 /* Price-list panel -------------------------------------------------------- */
@@ -288,15 +187,16 @@
 }
 
 .panel {
-	padding: clamp(1.25rem, 2.6vw, 2.35rem);
-	margin-top: clamp(1.5rem, 3vw, 2.25rem);
+	padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
+	margin-top: clamp(2rem, 4vw, 3rem);
+	border-top: 1px solid var(--border);
 	animation: panel-in var(--dur) var(--ease-out);
 }
 
 @keyframes panel-in {
 	from {
 		opacity: 0;
-		transform: translateY(0.7rem);
+		transform: translateY(0.6rem);
 	}
 
 	to {
@@ -307,19 +207,17 @@
 
 .panelHead {
 	display: grid;
-	gap: 0.55rem;
-	margin-bottom: clamp(1rem, 2vw, 1.5rem);
-	padding-bottom: clamp(1rem, 2vw, 1.4rem);
-	border-bottom: 1px solid var(--border);
+	gap: 0.5rem;
+	margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .panelTitle {
 	display: flex;
 	align-items: baseline;
-	gap: 0.8rem;
+	gap: 0.85rem;
 	font-family: var(--font-display);
-	font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-	font-weight: 500;
+	font-size: clamp(1.35rem, 2vw, 1.75rem);
+	font-weight: 400;
 	line-height: 1.1;
 	letter-spacing: -0.025em;
 }
@@ -327,17 +225,16 @@
 .panelIndex {
 	font-family: var(--font-serif);
 	font-style: italic;
-	font-size: 1.55em;
-	font-weight: 500;
+	font-size: 1.4em;
+	font-weight: 400;
 	line-height: 0.8;
-	letter-spacing: 0;
 	color: var(--accent);
 }
 
 .panelLead {
-	max-width: 40rem;
-	font-size: clamp(1.02rem, 1.35vw, 1.22rem);
-	line-height: 1.45;
+	max-width: 42rem;
+	font-size: clamp(1.08rem, 1.4vw, 1.28rem);
+	line-height: 1.5;
 	color: var(--text-muted);
 }
 
@@ -345,7 +242,7 @@
 
 .list {
 	columns: 1;
-	column-gap: clamp(2rem, 4.5vw, 3.75rem);
+	column-gap: clamp(2.5rem, 5.5vw, 5rem);
 }
 
 @media (min-width: 1024px) {
@@ -360,10 +257,10 @@
 
 .row {
 	display: grid;
-	grid-template-columns: 1.5rem minmax(0, auto) minmax(1.25rem, 1fr) auto;
+	grid-template-columns: minmax(0, 1fr) auto;
 	align-items: baseline;
-	column-gap: 0.7rem;
-	padding: 0.72rem 0.65rem;
+	column-gap: 1.5rem;
+	padding: 0.95rem 0.65rem;
 	margin-inline: -0.65rem;
 	border-bottom: 1px solid var(--border);
 	border-radius: var(--radius-xs);
@@ -379,36 +276,22 @@
 
 .row:hover,
 .row:focus-visible {
-	background: color-mix(in srgb, var(--accent-wash) 62%, transparent);
+	background: color-mix(in srgb, var(--accent-wash) 52%, transparent);
 	border-bottom-color: transparent;
-}
-
-.rowIndex {
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-size: 0.95rem;
-	line-height: 1;
-	color: var(--text-faint);
-	font-variant-numeric: lining-nums tabular-nums;
-	transition: color var(--dur-fast) var(--ease-out);
-}
-
-.row:hover .rowIndex {
-	color: var(--accent);
 }
 
 .rowMain {
 	display: flex;
 	flex-direction: column;
-	gap: 0.12rem;
+	gap: 0.22rem;
 	min-width: 0;
 }
 
 .rowName {
 	font-family: var(--font-display);
-	font-size: clamp(0.94rem, 1.02vw, 1.02rem);
+	font-size: clamp(0.96rem, 1.05vw, 1.04rem);
 	font-weight: 500;
-	line-height: 1.32;
+	line-height: 1.35;
 	letter-spacing: -0.012em;
 	transition: color var(--dur-fast) var(--ease-out);
 }
@@ -418,29 +301,12 @@
 }
 
 .rowDuration {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.3rem;
 	font-size: var(--fs-label);
 	font-weight: 500;
 	letter-spacing: 0.1em;
 	text-transform: uppercase;
 	color: var(--text-faint);
 	white-space: nowrap;
-}
-
-.rowDuration svg {
-	flex: none;
-	width: 0.72rem;
-	height: 0.72rem;
-	opacity: 0.8;
-}
-
-.rowLeader {
-	min-width: 1.25rem;
-	height: 0;
-	border-bottom: 1px dotted var(--border-strong);
-	transform: translateY(-0.16rem);
 }
 
 .rowPrice {
@@ -461,7 +327,7 @@
 
 .rowValue {
 	font-family: var(--font-serif);
-	font-size: clamp(1.1rem, 1.3vw, 1.3rem);
+	font-size: clamp(1.15rem, 1.35vw, 1.35rem);
 	font-weight: 500;
 	line-height: 1;
 	letter-spacing: -0.01em;
@@ -487,63 +353,56 @@
 	align-self: center;
 	width: 0.85rem;
 	height: 0.85rem;
-	margin-left: 0.15rem;
+	margin-left: 0.25rem;
 	color: var(--text-faint);
+	opacity: 0.55;
 	transition:
+		opacity var(--dur-fast) var(--ease-out),
 		color var(--dur-fast) var(--ease-out),
 		transform var(--dur-fast) var(--ease-out);
 }
 
 .row:hover .rowArrow,
 .row:focus-visible .rowArrow {
+	opacity: 1;
 	color: var(--accent);
 	transform: translate(2px, -2px);
-}
-
-@media (max-width: 559px) {
-	.row {
-		grid-template-columns: 1.3rem minmax(0, 1fr) auto;
-		column-gap: 0.55rem;
-	}
-
-	.rowLeader {
-		display: none;
-	}
 }
 
 /* "И ещё" strip ----------------------------------------------------------- */
 
 .extra {
-	margin-top: clamp(3rem, 6vw, 5.5rem);
+	margin-top: clamp(3.5rem, 7vw, 6rem);
+	padding-top: clamp(2.5rem, 5vw, 4rem);
+	border-top: 1px solid var(--border);
 }
 
 .extraHead {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	gap: 0.4rem 1.75rem;
-	margin-bottom: clamp(1.25rem, 2.5vw, 1.9rem);
+	gap: 0.5rem 1.75rem;
+	margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }
 
 .extraTitle {
-	font-size: clamp(2.1rem, 4vw, 3rem);
-	transform: rotate(-2deg);
+	font-size: clamp(1.85rem, 3vw, 2.45rem);
+	color: var(--accent);
 }
 
 .extraLead {
 	max-width: 36rem;
 	font-size: var(--fs-small);
-	line-height: 1.6;
+	line-height: 1.65;
 	color: var(--text-muted);
 }
 
 .extraGrid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: clamp(0.85rem, 1.5vw, 1.25rem);
+	gap: clamp(1.25rem, 2.5vw, 2rem);
 }
 
-/* Reveal wrappers stretch so the photo and rose cards share the row height. */
 .extraCell {
 	display: flex;
 	min-width: 0;
@@ -560,12 +419,6 @@
 	}
 }
 
-@media (min-width: 1024px) {
-	.extraGrid {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-	}
-}
-
 .extraCard {
 	display: flex;
 	flex-direction: column;
@@ -573,25 +426,22 @@
 	overflow: hidden;
 	border: 1px solid var(--border);
 	border-radius: var(--radius-card);
-	background: var(--surface);
-	box-shadow: var(--shadow-card);
+	background: var(--cream);
 	color: var(--text);
 	transition:
 		transform var(--dur) var(--ease-out),
-		box-shadow var(--dur) var(--ease-out),
 		border-color var(--dur) var(--ease-out);
 }
 
 .extraCard:hover {
-	transform: translateY(-4px);
+	transform: translateY(-3px);
 	border-color: var(--border-strong);
-	box-shadow: var(--shadow-soft);
 }
 
 .extraMedia {
 	position: relative;
 	overflow: hidden;
-	aspect-ratio: 4 / 3;
+	aspect-ratio: 16 / 10;
 	background: var(--sand-200);
 }
 
@@ -605,52 +455,28 @@
 
 .extraCard:hover .extraMedia img,
 .extraCard:focus-visible .extraMedia img {
-	transform: scale(1.045);
-}
-
-.extraShade {
-	position: absolute;
-	inset: 0;
-	background: linear-gradient(
-		180deg,
-		color-mix(in srgb, var(--ink-950) 24%, transparent) 0%,
-		transparent 34%,
-		transparent 100%
-	);
-	pointer-events: none;
-}
-
-.extraIndex {
-	position: absolute;
-	top: 0.75rem;
-	left: 0.85rem;
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-size: 1.2rem;
-	line-height: 1;
-	color: var(--sand-50);
-	text-shadow: 0 1px 10px color-mix(in srgb, var(--ink-950) 55%, transparent);
+	transform: scale(1.035);
 }
 
 .extraBody {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 0.45rem;
-	padding: clamp(1rem, 1.8vw, 1.4rem);
+	gap: 0.55rem;
+	padding: clamp(1.25rem, 2.2vw, 1.75rem);
 }
 
 .extraCardTitle {
 	font-family: var(--font-display);
-	font-size: clamp(1.15rem, 1.6vw, 1.4rem);
-	font-weight: 500;
+	font-size: clamp(1.15rem, 1.5vw, 1.38rem);
+	font-weight: 400;
 	line-height: 1.15;
-	letter-spacing: -0.025em;
+	letter-spacing: -0.02em;
 }
 
 .extraCardLead {
 	font-size: var(--fs-small);
-	line-height: 1.55;
+	line-height: 1.6;
 	color: var(--text-muted);
 }
 
@@ -659,7 +485,7 @@
 	align-items: center;
 	gap: 0.45rem;
 	margin-top: auto;
-	padding-top: 0.65rem;
+	padding-top: 0.75rem;
 	font-size: var(--fs-label);
 	font-weight: 600;
 	letter-spacing: 0.12em;
@@ -676,92 +502,6 @@
 	transform: translate(2px, -2px);
 }
 
-/* Transfer badge — the one rose card in this section */
-.transferCard {
-	position: relative;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	gap: 0.55rem;
-	min-width: 0;
-	overflow: hidden;
-	padding: clamp(1.4rem, 2.4vw, 2rem);
-	border-radius: var(--radius-card);
-	background: var(--rose-900);
-	color: var(--sand-50);
-	box-shadow: var(--shadow-card);
-}
-
-.transferCard::before {
-	content: '';
-	position: absolute;
-	inset: 0.65rem;
-	border: 1px solid color-mix(in srgb, var(--rose-200) 26%, transparent);
-	border-radius: calc(var(--radius-card) - 0.45rem);
-	pointer-events: none;
-}
-
-.transferMark {
-	position: absolute;
-	right: clamp(0.4rem, 1vw, 1rem);
-	bottom: -0.28em;
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-size: clamp(9rem, 15vw, 13rem);
-	font-weight: 500;
-	line-height: 0.7;
-	letter-spacing: -0.04em;
-	color: color-mix(in srgb, var(--rose-200) 14%, transparent);
-	pointer-events: none;
-	user-select: none;
-}
-
-.transferKicker {
-	position: relative;
-	font-size: var(--fs-label);
-	font-weight: 600;
-	letter-spacing: 0.16em;
-	text-transform: uppercase;
-	color: var(--rose-200);
-}
-
-.transferAmount {
-	position: relative;
-	display: flex;
-	align-items: baseline;
-	flex-wrap: wrap;
-	gap: 0.35rem;
-	font-family: var(--font-serif);
-	font-style: italic;
-	line-height: 0.95;
-	color: var(--sand-50);
-}
-
-.transferFrom,
-.transferCurrency {
-	font-family: var(--font-body);
-	font-style: normal;
-	font-size: var(--fs-label);
-	font-weight: 600;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--rose-200);
-}
-
-.transferAmount b {
-	font-size: clamp(2.6rem, 4vw, 3.6rem);
-	font-weight: 500;
-	letter-spacing: -0.03em;
-}
-
-.transferNote {
-	max-width: 20rem;
-	padding-top: 0.35rem;
-	font-size: var(--fs-small);
-	line-height: 1.5;
-	color: color-mix(in srgb, var(--sand-50) 72%, transparent);
-}
-
 /* Closing notes + booking CTA -------------------------------------------- */
 
 .footer {
@@ -770,14 +510,14 @@
 	align-items: flex-end;
 	justify-content: space-between;
 	gap: clamp(1.5rem, 3vw, 2.5rem);
-	margin-top: clamp(2.5rem, 5vw, 4rem);
-	padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+	margin-top: clamp(3rem, 6vw, 4.5rem);
+	padding-top: clamp(1.5rem, 3vw, 2rem);
 	border-top: 1px solid var(--border);
 }
 
 .notes {
 	display: grid;
-	gap: 0.4rem;
+	gap: 0.45rem;
 	max-width: 42rem;
 }
 
@@ -786,26 +526,22 @@
 	display: flex;
 	gap: 0.55rem;
 	font-size: var(--fs-small);
-	line-height: 1.55;
+	line-height: 1.6;
 	color: var(--text-muted);
 }
 
 .note::before,
 .priceNote::before {
-	content: '';
+	content: '—';
 	flex: none;
-	width: 0.32rem;
-	height: 0.32rem;
-	margin-top: 0.6rem;
-	background: var(--accent-soft);
-	transform: rotate(45deg);
+	color: var(--accent);
 }
 
 .actions {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: clamp(1rem, 2vw, 1.75rem);
+	gap: clamp(1.15rem, 2.4vw, 2rem);
 }
 
 .allLink {
@@ -842,7 +578,6 @@
 	.tabCard:focus-visible .tabMedia img,
 	.extraCard:hover .extraMedia img,
 	.extraCard:focus-visible .extraMedia img,
-	.tabCard:hover .tabArrow,
 	.row:hover .rowArrow,
 	.row:focus-visible .rowArrow,
 	.extraCard:hover .extraCta svg {

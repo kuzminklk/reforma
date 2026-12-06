@@ -2,13 +2,13 @@
 
 :root {
 	/* Surface */
-	--sand-50: #faf4ec;
-	--sand-100: #f5ece0;
-	--sand-200: #efe1d0;
-	--sand-300: #e3d0ba;
-	--sand-400: #d0b79d;
-	--cream: #fffcf7;
-	--cream-warm: #fdf7ef;
+	--sand-50: #fbf9f5;
+	--sand-100: #f4efe8;
+	--sand-200: #ebe3d8;
+	--sand-300: #dfd3c4;
+	--sand-400: #cbbba6;
+	--cream: #fffdf9;
+	--cream-warm: #faf6f0;
 
 	/* Ink */
 	--ink-950: #161110;
@@ -48,9 +48,9 @@
 	--text: var(--ink-950);
 	--text-muted: var(--ink-500);
 	--text-faint: var(--ink-400);
-	--border: rgb(22 17 16 / 11%);
-	--border-strong: rgb(22 17 16 / 22%);
-	--border-rose: rgb(124 36 49 / 22%);
+	--border: rgb(22 17 16 / 9%);
+	--border-strong: rgb(22 17 16 / 18%);
+	--border-rose: rgb(142 47 60 / 22%);
 
 	/* Typography */
 	--font-display: var(--font-manrope), 'Manrope', system-ui, sans-serif;
@@ -72,24 +72,24 @@
 	/* Layout */
 	--container: 86rem;
 	--container-narrow: 58rem;
-	--gutter: clamp(1.15rem, 4vw, 3.75rem);
-	--section-y: clamp(5rem, 10vw, 10rem);
-	--header-h: 4.75rem;
-	--header-offset: clamp(0.6rem, 1.6vw, 1.1rem);
+	--gutter: clamp(1.25rem, 4.5vw, 4.25rem);
+	--section-y: clamp(5.5rem, 10.5vw, 10.5rem);
+	--header-h: 4.5rem;
+	--header-offset: 0px;
 
 	/* Shape */
-	--radius-xs: 0.5rem;
-	--radius-sm: 0.85rem;
-	--radius-card: 1.4rem;
-	--radius-lg: 2rem;
-	--radius-xl: 2.6rem;
+	--radius-xs: 0.4rem;
+	--radius-sm: 0.7rem;
+	--radius-card: 1rem;
+	--radius-lg: 1.35rem;
+	--radius-xl: 1.5rem;
 	--radius-pill: 999px;
 
 	/* Elevation */
-	--shadow-soft: 0 34px 80px -40px rgb(57 28 20 / 42%);
-	--shadow-card: 0 20px 50px -32px rgb(57 28 20 / 38%);
-	--shadow-header: 0 18px 40px -30px rgb(57 28 20 / 60%);
-	--shadow-photo: 0 50px 110px -48px rgb(62 14 22 / 55%);
+	--shadow-soft: 0 28px 64px -38px rgb(22 17 16 / 18%);
+	--shadow-card: 0 16px 40px -30px rgb(22 17 16 / 14%);
+	--shadow-header: 0 10px 30px -24px rgb(22 17 16 / 18%);
+	--shadow-photo: 0 36px 84px -46px rgb(22 17 16 / 22%);
 
 	/* Motion */
 	--ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);

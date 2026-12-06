@@ -1,4 +1,4 @@
-/* Reviews v2 — rating plaque, featured serif story and a refined review grid. */
+/* Reviews — unboxed score lockup, featured serif story, open 3-column grid. */
 
 .section {
 	position: relative;
@@ -16,64 +16,58 @@
 
 @media (min-width: 960px) {
 	.head {
-		grid-template-columns: minmax(0, 1fr) minmax(18rem, 22rem);
-		align-items: start;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
 	}
 }
 
-/* Rating plaque ------------------------------------------------------------ */
+/* Score lockup ------------------------------------------------------------- */
 
 .scoreWrap {
 	min-width: 0;
 }
 
-.scoreCard {
-	position: relative;
+.scoreLockup {
 	display: grid;
-	gap: clamp(1rem, 2vw, 1.3rem);
-	overflow: hidden;
-	padding: clamp(1.4rem, 2.8vw, 2rem);
+	justify-items: start;
+	gap: 0.9rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--border);
 }
 
-.scoreCard::before {
-	content: '';
-	position: absolute;
-	top: -4rem;
-	right: -4rem;
-	width: 10rem;
-	height: 10rem;
-	border-radius: 50%;
-	background: radial-gradient(circle, var(--rose-100) 0%, transparent 70%);
-	pointer-events: none;
+@media (min-width: 960px) {
+	.scoreLockup {
+		justify-items: end;
+		padding-top: 0;
+		border-top: 0;
+	}
 }
 
 .scoreHead {
-	position: relative;
-	z-index: 1;
 	display: flex;
 	align-items: center;
-	gap: clamp(1rem, 2vw, 1.4rem);
+	gap: 1.1rem;
 }
 
 .score {
 	font-family: var(--font-serif);
 	font-style: italic;
-	font-size: clamp(3.6rem, 6vw, 4.9rem);
-	font-weight: 500;
-	line-height: 0.78;
-	letter-spacing: -0.035em;
+	font-size: clamp(3.2rem, 5.2vw, 4.4rem);
+	font-weight: 400;
+	line-height: 0.8;
+	letter-spacing: -0.03em;
 	color: var(--accent);
 	font-variant-numeric: tabular-nums;
 }
 
 .scoreMeta {
 	display: grid;
-	gap: 0.45rem;
+	gap: 0.35rem;
 }
 
 .scoreStars svg {
-	width: 0.95rem;
-	height: 0.95rem;
+	width: 0.9rem;
+	height: 0.9rem;
 }
 
 .scoreNote {
@@ -82,357 +76,131 @@
 	color: var(--text-muted);
 }
 
-.scoreFoot {
-	position: relative;
-	z-index: 1;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-	padding-top: clamp(0.9rem, 1.8vw, 1.15rem);
-	border-top: 1px solid var(--border);
-}
-
-.scoreSource {
-	padding: 0.28rem 0.65rem;
-	border: 1px solid var(--border-rose);
-	border-radius: var(--radius-pill);
-	font-size: var(--fs-label);
-	font-weight: 600;
-	letter-spacing: 0.12em;
-	text-transform: uppercase;
-	color: var(--accent-deep);
-}
-
 .scoreLink {
-	padding-bottom: 0.2rem;
 	font-size: var(--fs-label);
-	color: var(--accent);
-}
-
-.scoreLink:hover {
-	color: var(--accent-deep);
-}
-
-/* Layout ------------------------------------------------------------------- */
-
-.layout {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	gap: clamp(1rem, 1.8vw, 1.4rem);
-	margin: clamp(2rem, 4vw, 3.25rem) 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-@media (min-width: 700px) {
-	.layout {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-}
-
-@media (min-width: 1100px) {
-	.layout {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-
-	/* The feature takes a 2×2 block; seven cards plus the CTA fill exactly
-	   three rows of four, so the grid ends flush. */
-	.featuredCell {
-		grid-column: span 2;
-		grid-row: span 2;
-	}
-}
-
-.cell,
-.featuredCell,
-.ctaCell {
-	display: flex;
-	min-width: 0;
-}
-
-.fill {
-	display: flex;
-	flex: 1;
-	min-width: 0;
-}
-
-/* Shared quote furniture --------------------------------------------------- */
-
-.author {
-	display: flex;
-	align-items: center;
-	gap: 0.65rem;
-	min-width: 0;
-}
-
-.avatar {
-	display: grid;
-	flex: none;
-	place-items: center;
-	width: 2.5rem;
-	height: 2.5rem;
-	border-radius: 50%;
-	background: var(--accent-wash);
-	color: var(--accent-deep);
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-size: 1.05rem;
-	font-weight: 500;
-	text-transform: uppercase;
-}
-
-.authorInfo {
-	display: grid;
-	gap: 0.1rem;
-	min-width: 0;
-}
-
-.authorName {
-	overflow: hidden;
-	font-size: var(--fs-small);
-	font-weight: 600;
-	line-height: 1.3;
-	color: var(--text);
-	text-overflow: ellipsis;
-	white-space: nowrap;
-}
-
-.date {
-	font-size: var(--fs-label);
-	line-height: 1.3;
-	letter-spacing: 0.06em;
-	color: var(--text-muted);
-}
-
-.service {
-	max-width: 100%;
-	padding: 0.3rem 0.7rem;
-	border: 1px solid var(--border);
-	border-radius: var(--radius-pill);
-	font-size: var(--fs-label);
-	line-height: 1.45;
-	color: var(--text-muted);
-}
-
-.badge {
-	flex: none;
-	padding: 0.26rem 0.6rem;
-	border-radius: var(--radius-pill);
-	font-size: var(--fs-label);
-	font-weight: 600;
-	line-height: 1.4;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-
-.badge[data-source='dikidi'] {
-	background: var(--accent-wash);
-	color: var(--accent-deep);
-}
-
-.badge[data-source='google'] {
-	background: var(--sand-100);
-	color: var(--text-muted);
 }
 
 /* Featured story ----------------------------------------------------------- */
 
-.featured {
-	position: relative;
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	gap: clamp(1.1rem, 2.2vw, 1.6rem);
-	height: 100%;
-	overflow: hidden;
-	padding: clamp(1.5rem, 3vw, 2.5rem);
-	border-radius: var(--radius-lg);
+.featuredWrap {
+	margin-top: clamp(2.75rem, 5vw, 4.25rem);
 }
 
-.quoteMark {
-	display: block;
-	margin-bottom: clamp(0.1rem, 0.6vw, 0.35rem);
-	font-family: var(--font-serif);
-	font-size: clamp(3.4rem, 5vw, 4.8rem);
-	font-weight: 500;
-	line-height: 0.55;
-	color: var(--rose-300);
-	user-select: none;
-	pointer-events: none;
+.featured {
+	display: grid;
+	gap: clamp(1.25rem, 2.5vw, 1.85rem);
+	margin: 0;
+	padding-block: clamp(2rem, 4vw, 3rem);
+	border-top: 1px solid var(--border);
+	border-bottom: 1px solid var(--border);
 }
 
 .featuredTop {
-	position: relative;
-	z-index: 1;
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
+	gap: 1rem;
 }
 
 .featuredQuote {
-	position: relative;
-	z-index: 1;
 	margin: 0;
+	max-width: 48rem;
 	font-family: var(--font-serif);
 	font-style: italic;
-	font-weight: 500;
-	font-size: clamp(1.45rem, 2.35vw, 2rem);
-	line-height: 1.33;
+	font-weight: 400;
+	font-size: clamp(1.5rem, 2.5vw, 2.15rem);
+	line-height: 1.35;
 	letter-spacing: -0.012em;
 	color: var(--text);
 	text-wrap: pretty;
 }
 
-.featuredFoot {
-	position: relative;
-	z-index: 1;
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.9rem;
-	margin-top: auto;
-	padding-top: clamp(0.9rem, 2vw, 1.25rem);
-	border-top: 1px solid var(--border);
+/* Remaining reviews grid --------------------------------------------------- */
+
+.grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: clamp(2rem, 3.8vw, 3.25rem) clamp(1.75rem, 3.5vw, 3rem);
+	margin: clamp(2.25rem, 4vw, 3.25rem) 0 0;
+	padding: 0;
+	list-style: none;
 }
 
-/* Small review cards ------------------------------------------------------- */
+@media (min-width: 680px) {
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
 
-.card {
+@media (min-width: 1024px) {
+	.grid {
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+}
+
+.cell,
+.fill {
+	display: flex;
+	min-width: 0;
+	width: 100%;
+}
+
+.item {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 0.85rem;
-	height: 100%;
-	padding: clamp(1.2rem, 2vw, 1.55rem);
-	border: 1px solid var(--border);
-	border-radius: var(--radius-card);
-	background: var(--cream);
-	transition:
-		transform var(--dur) var(--ease-out),
-		box-shadow var(--dur) var(--ease-out),
-		border-color var(--dur) var(--ease-out);
+	gap: 0.95rem;
+	margin: 0;
+	padding-top: 1.35rem;
+	border-top: 1px solid var(--border);
 }
 
-.card:hover {
-	transform: translateY(-3px);
-	border-color: var(--border-strong);
-	box-shadow: var(--shadow-card);
-}
-
-.cardTop {
+.itemTop {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 0.75rem;
 }
 
+.source {
+	font-size: var(--fs-label);
+	font-weight: 600;
+	line-height: 1;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: var(--text-faint);
+}
+
 .quote {
 	margin: 0;
 	font-size: var(--fs-body);
-	line-height: 1.6;
+	line-height: 1.65;
 	color: var(--text);
 	text-wrap: pretty;
 }
 
-.cardFoot {
+.attribution {
 	display: flex;
 	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.7rem;
+	align-items: baseline;
+	gap: 0.35rem 0.5rem;
 	margin-top: auto;
-	padding-top: 0.8rem;
-	border-top: 1px solid var(--border);
+	padding-top: 0.35rem;
+	font-size: var(--fs-small);
+	line-height: 1.45;
+	color: var(--text-muted);
 }
 
-/* Rose DIKIDI card --------------------------------------------------------- */
-
-.ctaCard {
-	position: relative;
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	gap: 1.1rem;
-	height: 100%;
-	overflow: hidden;
-	padding: clamp(1.4rem, 2.4vw, 1.9rem);
-	border-radius: var(--radius-card);
-	background: linear-gradient(158deg, var(--rose-700) 0%, var(--rose-950) 100%);
-	color: var(--sand-50);
-	transition:
-		transform var(--dur) var(--ease-out),
-		box-shadow var(--dur) var(--ease-out);
-}
-
-.ctaCard::after {
-	content: '';
-	position: absolute;
-	right: -3.5rem;
-	bottom: -3.5rem;
-	width: 10rem;
-	height: 10rem;
-	border: 1px solid rgb(245 230 231 / 18%);
-	border-radius: 50%;
-	pointer-events: none;
-}
-
-.ctaCard:hover {
-	transform: translateY(-3px);
-	box-shadow: var(--shadow-photo);
-}
-
-.ctaKicker {
-	font-size: var(--fs-label);
+.authorName {
 	font-weight: 600;
-	line-height: 1;
-	letter-spacing: 0.18em;
-	text-transform: uppercase;
-	color: rgb(245 230 231 / 62%);
+	color: var(--text);
 }
 
-.ctaTitle {
-	font-family: var(--font-serif);
-	font-style: italic;
-	font-weight: 500;
-	font-size: clamp(1.4rem, 1.9vw, 1.72rem);
-	line-height: 1.18;
-	letter-spacing: -0.01em;
-	color: var(--sand-50);
-}
+/* Footer bar --------------------------------------------------------------- */
 
-.ctaArrow {
-	display: grid;
-	place-items: center;
-	width: 2.6rem;
-	height: 2.6rem;
-	margin-top: auto;
-	border: 1px solid rgb(245 230 231 / 38%);
-	border-radius: 50%;
-	transition:
-		background-color var(--dur-fast) var(--ease-out),
-		border-color var(--dur-fast) var(--ease-out);
-}
-
-.ctaCard:hover .ctaArrow {
-	background: rgb(250 244 236 / 12%);
-	border-color: rgb(245 230 231 / 62%);
-}
-
-@media (max-width: 560px) {
-	.cardFoot {
-		flex-direction: column;
-		align-items: flex-start;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.card:hover,
-	.ctaCard:hover {
-		transform: none;
-	}
+.foot {
+	display: flex;
+	justify-content: flex-start;
+	margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
+	padding-top: clamp(1.5rem, 3vw, 2.25rem);
+	border-top: 1px solid var(--border);
 }

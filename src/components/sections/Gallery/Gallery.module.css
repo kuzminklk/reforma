@@ -1,26 +1,9 @@
-/* Gallery — editorial portfolio shell around the filterable photo wall. */
+/* Gallery — luminous cream portfolio shell around the filterable photo wall. */
 
 .section {
 	position: relative;
 	overflow: clip;
 	padding-block: var(--section-y);
-}
-
-/* A soft rose wash bleeding from the top-right corner keeps the cream section
-   from reading flat while staying far away from a coloured background. */
-.wash {
-	position: absolute;
-	top: calc(var(--section-y) * -0.35);
-	right: calc(var(--gutter) * -1);
-	width: min(38rem, 60vw);
-	aspect-ratio: 1;
-	border-radius: 50%;
-	background: radial-gradient(
-		circle,
-		color-mix(in srgb, var(--rose-200) 42%, transparent) 0%,
-		transparent 68%
-	);
-	pointer-events: none;
 }
 
 .head {
@@ -31,7 +14,7 @@
 .body {
 	position: relative;
 	z-index: 1;
-	margin-top: clamp(2rem, 4vw, 3.25rem);
+	margin-top: clamp(2.25rem, 4.5vw, 3.5rem);
 }
 
 .foot {
@@ -40,8 +23,8 @@
 	align-items: center;
 	justify-content: space-between;
 	gap: clamp(1.25rem, 3vw, 2.5rem);
-	margin-top: clamp(2rem, 4vw, 3rem);
-	padding-top: clamp(1.35rem, 2.5vw, 2rem);
+	margin-top: clamp(2.5rem, 5vw, 3.75rem);
+	padding-top: clamp(1.5rem, 3vw, 2.25rem);
 	border-top: 1px solid var(--border);
 }
 
@@ -59,13 +42,10 @@
 	color: var(--text-muted);
 }
 
-.noteMark {
+.note::before {
+	content: '—';
 	flex: none;
-	align-self: center;
-	width: 0.42rem;
-	height: 0.42rem;
-	border: 1px solid var(--accent);
-	border-radius: 50%;
+	color: var(--accent);
 }
 
 @media (max-width: 560px) {

@@ -55,14 +55,13 @@ const RATIOS = [
 	'1 / 1',
 ];
 
-const TILE_SIZES =
-	'(max-width: 599px) 48vw, (max-width: 899px) 32vw, (max-width: 1199px) 32vw, (max-width: 1599px) 24vw, 21vw';
+const TILE_SIZES = '(max-width: 599px) 48vw, (max-width: 959px) 46vw, 31vw';
 
 const padIndex = (value: number) => String(value).padStart(2, '0');
 
 /**
- * Filter chips, the editorial photo wall and the portaled lightbox. Keeps only
- * the interactive state; every string and image arrives from the server.
+ * Clean typographic filter tabs, unobstructed photo wall (captions sit cleanly
+ * below each frame), and the portaled lightbox.
  */
 export function GalleryGrid({items, copy}: GalleryGridProps) {
 	const [activeFilter, setActiveFilter] = useState<GalleryFilter>('all');
@@ -170,21 +169,16 @@ export function GalleryGrid({items, copy}: GalleryGridProps) {
 									sizes={TILE_SIZES}
 									className={styles.image}
 								/>
+								<span className={styles.hint} aria-hidden="true">
+									<ArrowUpRight width={15} height={15} />
+								</span>
 							</span>
 
-							<span className={`image-tint ${styles.tint}`} aria-hidden="true" />
-							<span className={styles.index} aria-hidden="true">
-								{padIndex(index + 1)}
-							</span>
-							<span className={styles.hint} aria-hidden="true">
-								<ArrowUpRight width={16} height={16} />
-							</span>
-
-							<span className={styles.overlay} aria-hidden="true">
+							<span className={styles.meta} aria-hidden="true">
+								<span className={styles.caption}>{item.caption}</span>
 								<span className={styles.category}>
 									{copy.filters[item.category]}
 								</span>
-								<span className={styles.caption}>{item.caption}</span>
 							</span>
 						</button>
 					</li>

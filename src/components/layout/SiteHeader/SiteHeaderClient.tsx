@@ -2,7 +2,7 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {Button} from '@/components/ui/Button';
-import {Clock, Menu, Phone} from '@/components/ui/Icons';
+import {Menu} from '@/components/ui/Icons';
 import {LocaleSwitcher} from '@/components/ui/LocaleSwitcher';
 import {Logo} from '@/components/ui/Logo';
 import {MobileMenu} from './MobileMenu';
@@ -30,8 +30,8 @@ export interface SiteHeaderClientProps {
 }
 
 /**
- * Client shell of the site header: tracks the scroll position (the bar gains a
- * shadow and the utility strip collapses) and owns the mobile overlay state.
+ * Fixed editorial top bar: tracks scroll state (translucent frosted alabaster
+ * once scrolled) and owns the mobile overlay menu state.
  */
 export function SiteHeaderClient({
 	nav,
@@ -68,17 +68,6 @@ export function SiteHeaderClient({
 		<>
 			<header className={styles.header} data-scrolled={scrolled ? 'true' : 'false'}>
 				<div className={styles.shell}>
-					<div className={styles.strip}>
-						<a className={styles.stripItem} href={phoneHref}>
-							<Phone width={13} height={13} />
-							<span>{phone}</span>
-						</a>
-						<p className={styles.stripItem}>
-							<Clock width={13} height={13} />
-							<span>{hours}</span>
-						</p>
-					</div>
-
 					<div className={styles.bar}>
 						<a className={styles.brand} href="#hero" aria-label={homeLabel}>
 							<Logo />
@@ -94,10 +83,6 @@ export function SiteHeaderClient({
 
 						<div className={styles.actions}>
 							<LocaleSwitcher className={styles.locale} />
-							<a className={styles.phone} href={phoneHref}>
-								<Phone width={15} height={15} />
-								<span>{phone}</span>
-							</a>
 							<div className={styles.ctaSlot}>
 								<Button href={bookingHref} external arrow size="sm">
 									{bookLabel}

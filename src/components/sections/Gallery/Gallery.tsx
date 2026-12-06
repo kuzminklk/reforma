@@ -11,9 +11,8 @@ import type {GalleryCopy} from './GalleryGrid';
 import styles from './Gallery.module.css';
 
 /**
- * Portfolio v2: numbered editorial header, sixteen real salon works in a
- * filterable magazine wall and an accessible lightbox. The section closes with
- * the Instagram cross-link and the client-consent note.
+ * Portfolio: numbered editorial header, sixteen real salon works in an airy
+ * filterable gallery wall and an accessible lightbox.
  */
 export default async function Gallery() {
 	const locale = (await getLocale()) as LocaleCode;
@@ -45,8 +44,6 @@ export default async function Gallery() {
 			className={`section section--cream ${styles.section}`}
 			aria-labelledby="works-title"
 		>
-			<span className={styles.wash} aria-hidden="true" />
-
 			<div className="container">
 				<Reveal className={styles.head}>
 					<SectionHeading
@@ -67,16 +64,13 @@ export default async function Gallery() {
 						<Button
 							href={salon.instagram}
 							external
-							variant="ghost-rose"
+							variant="outline"
 							arrow
 							className={styles.instagramCta}
 						>
 							{t('instagramCta')}
 						</Button>
-						<p className={styles.note}>
-							<span className={styles.noteMark} aria-hidden="true" />
-							{t('note')}
-						</p>
+						<p className={styles.note}>{t('note')}</p>
 					</div>
 				</Reveal>
 			</div>

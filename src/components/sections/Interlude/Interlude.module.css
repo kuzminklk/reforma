@@ -1,13 +1,13 @@
-/* Editorial interlude — full-bleed photograph with a serif statement. */
+/* Editorial interlude — serene full-bleed photograph with a serif statement. */
 
 .interlude {
 	position: relative;
 	isolation: isolate;
 	display: flex;
 	align-items: flex-end;
-	min-height: clamp(30rem, 78vh, 48rem);
+	min-height: clamp(26rem, 60vh, 40rem);
 	overflow: clip;
-	background: var(--rose-950);
+	background: var(--ink-950);
 	color: var(--sand-50);
 }
 
@@ -23,7 +23,7 @@
 }
 
 .media img {
-	filter: saturate(0.7) contrast(1.04);
+	filter: saturate(0.68) contrast(1.03);
 }
 
 .tint {
@@ -33,11 +33,11 @@
 	background:
 		linear-gradient(
 			180deg,
-			rgb(62 14 22 / 22%) 0%,
-			rgb(62 14 22 / 34%) 40%,
-			rgb(22 17 16 / 78%) 100%
+			rgb(22 17 16 / 14%) 0%,
+			rgb(22 17 16 / 28%) 44%,
+			rgb(22 17 16 / 74%) 100%
 		),
-		linear-gradient(90deg, rgb(22 17 16 / 35%) 0%, rgb(22 17 16 / 0%) 55%);
+		linear-gradient(90deg, rgb(22 17 16 / 34%) 0%, rgb(22 17 16 / 0%) 58%);
 	pointer-events: none;
 }
 
@@ -46,19 +46,17 @@
 	z-index: 2;
 	display: flex;
 	flex-direction: column;
-	gap: clamp(1rem, 2.4vh, 1.6rem);
-	padding-block: clamp(3rem, 8vh, 6rem);
+	gap: clamp(0.85rem, 2vh, 1.35rem);
+	padding-block: clamp(3rem, 7vh, 5.5rem);
 }
 
-.scriptWrap {
-	align-self: flex-start;
-}
-
-.script {
-	font-size: clamp(2.4rem, 4.6vw, 4.2rem);
-	color: var(--rose-300);
-	transform: rotate(-5deg);
-	display: inline-block;
+.kicker {
+	font-family: var(--font-body);
+	font-size: var(--fs-label);
+	font-weight: 600;
+	letter-spacing: 0.24em;
+	text-transform: uppercase;
+	color: rgb(250 244 236 / 74%);
 }
 
 .statement {
@@ -71,12 +69,12 @@
 	max-width: 26rem;
 	font-size: var(--fs-small);
 	letter-spacing: 0.02em;
-	color: rgb(250 244 236 / 66%);
+	color: rgb(250 244 236 / 68%);
 }
 
 @media (max-width: 47.99rem) {
 	.interlude {
-		min-height: 32rem;
+		min-height: 28rem;
 	}
 
 	.statement {

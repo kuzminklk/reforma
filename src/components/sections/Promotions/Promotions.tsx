@@ -9,10 +9,10 @@ import styles from './Promotions.module.css';
 
 type PromotionId = 'transfer' | 'certificate';
 
-/** Image crop per promotion, chosen so the offer is readable at a glance. */
+/** Image crop per promotion, framed cleanly for editorial studio photography. */
 const mediaPosition: Record<PromotionId, string> = {
-	transfer: '50% 64%',
-	certificate: '50% 48%',
+	transfer: '50% 52%',
+	certificate: '50% 50%',
 };
 
 /** CTA target: the transfer books through DIKIDI, certificates through Instagram. */
@@ -34,7 +34,7 @@ export default async function Promotions() {
 	return (
 		<section
 			id="promotions"
-			className={`section section--cream ${styles.section}`}
+			className={`section section--white ${styles.section}`}
 			aria-labelledby="promotions-title"
 		>
 			<div className="container">

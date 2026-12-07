@@ -4,14 +4,12 @@ import {NextIntlClientProvider, hasLocale} from 'next-intl';
 import {getMessages, getTranslations, setRequestLocale} from 'next-intl/server';
 import {notFound} from 'next/navigation';
 import {routing, type Locale} from '@/i18n/routing';
-import {getBookingUrl} from '@/content/salon';
 import {buildSalonJsonLd, getAlternates} from '@/lib/jsonld';
 import {site} from '@/lib/site';
 import SiteHeader from '@/components/layout/SiteHeader/SiteHeader';
 import SiteFooter from '@/components/layout/SiteFooter/SiteFooter';
 import {RevealObserver} from '@/components/ui/RevealObserver';
 import {ScrollProgress} from '@/components/ui/ScrollProgress';
-import {StickyBooking} from '@/components/ui/StickyBooking';
 import '../globals.css';
 
 type LocaleLayoutProps = {
@@ -52,7 +50,7 @@ export function generateStaticParams() {
 export const viewport: Viewport = {
 	width: 'device-width',
 	initialScale: 1,
-	themeColor: '#fbf9f5',
+	themeColor: '#f8f4ee',
 	colorScheme: 'light',
 };
 
@@ -116,10 +114,8 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 
 	setRequestLocale(locale);
 	const t = await getTranslations({locale, namespace: 'a11y'});
-	const ts = await getTranslations({locale, namespace: 'sticky'});
 	const messages = await getMessages({locale});
 	const jsonLd = buildSalonJsonLd(locale);
-	const bookingHref = getBookingUrl(locale);
 
 	return (
 		<html
@@ -135,11 +131,6 @@ export default async function LocaleLayout({children, params}: LocaleLayoutProps
 					<SiteHeader />
 					<main id="main">{children}</main>
 					<SiteFooter />
-					<StickyBooking
-						href={bookingHref}
-						label={ts('book')}
-						ariaLabel={ts('bookAria')}
-					/>
 					<RevealObserver />
 				</NextIntlClientProvider>
 				<script

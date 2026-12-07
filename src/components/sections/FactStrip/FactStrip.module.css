@@ -3,7 +3,7 @@
 .strip {
 	position: relative;
 	padding-block: clamp(2.5rem, 4.5vw, 4rem);
-	background: var(--cream);
+	background: var(--white);
 	border-bottom: 1px solid var(--border);
 }
 

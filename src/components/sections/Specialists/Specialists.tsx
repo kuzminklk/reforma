@@ -2,6 +2,8 @@ import Image from 'next/image';
 import type {ReactNode} from 'react';
 import {getLocale, getTranslations} from 'next-intl/server';
 import {getSpecialists} from '@/content';
+import {specialistAtmosphere} from '@/content/images';
+import type {ImageRef} from '@/content/images';
 import {getMasterBookingUrl} from '@/content/salon';
 import type {LocaleCode} from '@/content/types';
 import {sectionIds} from '@/lib/site';
@@ -15,8 +17,7 @@ const DIKIDI_BASE = 'https://dikidi.app';
 
 /**
  * Per-card photo object-position crops: keep faces in frame and trim baked-in
- * Instagram captions from the source photography while sharing a uniform 4:5
- * gallery frame.
+ * Instagram captions from the source photography inside uniform 3:4 frames.
  */
 const photoClasses = [
 	styles.photo0,
@@ -27,16 +28,11 @@ const photoClasses = [
 	styles.photo5,
 ];
 
-/** Two-letter monogram for specialists without verified salon photography. */
-function getMonogram(name: string): string {
-	return name
-		.trim()
-		.split(/\s+/)
-		.map((part) => part.charAt(0))
-		.join('')
-		.slice(0, 2)
-		.toUpperCase();
-}
+/** Still-life atmosphere imagery for specialists without verified work photos. */
+const atmosphereById: Record<string, ImageRef> = {
+	'inna-zhurko': specialistAtmosphere.endospheres,
+	'raman-slezniak': specialistAtmosphere.massage,
+};
 
 /** Renders the localized title with its last word as a serif-italic rose accent. */
 function accentLastWord(title: string): ReactNode {
@@ -54,7 +50,11 @@ function getAbsoluteMasterUrl(locale: LocaleCode, bookingPath: string): string {
 	return `${DIKIDI_BASE}${getMasterBookingUrl(locale, bookingPath)}`;
 }
 
-/** Team: six unboxed editorial portraits/works in a rhythmic 3-column grid. */
+/**
+ * Team: Silke-inspired "Meet the Artists" 3-column grid on pure white with
+ * 3:4 portrait frames, bottom-left overlaid name & role, honest captions below
+ * real work images, and quiet hairline rating/booking rows.
+ */
 export default async function Specialists() {
 	const locale = (await getLocale()) as LocaleCode;
 	const t = await getTranslations('specialists');
@@ -69,7 +69,7 @@ export default async function Specialists() {
 	return (
 		<section
 			id={sectionIds.team}
-			className="section section--sand"
+			className="section section--white"
 			aria-labelledby="team-title"
 		>
 			<div className="container">
@@ -88,115 +88,109 @@ export default async function Specialists() {
 				</div>
 
 				<ul className={styles.cards}>
-					{specialists.map((specialist, index) => (
-						<li key={specialist.id} className={styles.cell}>
-							<Reveal delay={60 + index * 55} className={styles.reveal}>
-								<article className={styles.card}>
-									{specialist.workImage ? (
+					{specialists.map((specialist, index) => {
+						const hasRealWork = specialist.workImage !== null;
+						const visual = specialist.workImage ?? atmosphereById[specialist.id];
+						const altText = hasRealWork
+							? `${specialist.name} — ${t('worksLabel')}`
+							: `${specialist.name} — ${specialist.role}`;
+
+						return (
+							<li key={specialist.id} className={styles.cell}>
+								<Reveal delay={60 + index * 55} className={styles.reveal}>
+									<article className={styles.card}>
 										<figure className={styles.mediaFigure}>
 											<div
 												className={`image-frame image-zoom ${styles.photo} ${photoClasses[index]}`}
 											>
-												<Image
-													src={specialist.workImage.src}
-													alt={`${specialist.name} — ${t('worksLabel')}`}
-													width={specialist.workImage.width}
-													height={specialist.workImage.height}
-													sizes="(max-width: 679px) 92vw, (max-width: 1023px) 46vw, 30vw"
+												{visual ? (
+													<Image
+														src={visual.src}
+														alt={altText}
+														width={visual.width}
+														height={visual.height}
+														sizes="(max-width: 679px) 92vw, (max-width: 1023px) 46vw, 30vw"
+													/>
+												) : null}
+												<span
+													className={styles.photoScrim}
+													aria-hidden="true"
 												/>
+												<div className={styles.overlayIdentity}>
+													<h3 className={styles.name}>
+														{specialist.name}
+													</h3>
+													<p className={styles.role}>
+														{specialist.role}
+														{hasRealWork ? ` · ${t('worksLabel')}` : ''}
+													</p>
+												</div>
 											</div>
-											<figcaption className={styles.worksCaption}>
-												{t('worksLabel')}
-											</figcaption>
 										</figure>
-									) : (
-										<div className={styles.mediaFigure}>
-											<div
-												className={`${styles.photo} ${styles.photoMask}`}
-												role="img"
-												aria-label={`${specialist.name} — ${specialist.role}`}
+
+										<div className={styles.body}>
+											<p className={styles.bio}>{specialist.bio}</p>
+
+											<p
+												className={styles.specialties}
+												aria-label={t('specialtiesLabel')}
 											>
-												<span
-													className={styles.maskScript}
-													aria-hidden="true"
+												{specialist.specialties.join(' · ')}
+											</p>
+
+											<div className={styles.footer}>
+												<div className={styles.rating}>
+													{specialist.reviewsCount > 0 ? (
+														<>
+															<Stars rating={specialist.rating} />
+															<span className="visually-hidden">
+																{t('rating')}:{' '}
+															</span>
+															<span className={styles.ratingValue}>
+																{ratingFormat.format(
+																	specialist.rating,
+																)}
+															</span>
+															<span className={styles.ratingCount}>
+																{t('reviewsCount', {
+																	count: specialist.reviewsCount,
+																})}
+															</span>
+														</>
+													) : (
+														<span className={styles.noReviews}>
+															{t('noReviews')}
+														</span>
+													)}
+												</div>
+
+												<a
+													className={`link-underline ${styles.bookLink}`}
+													href={getAbsoluteMasterUrl(
+														locale,
+														specialist.bookingPath,
+													)}
+													target="_blank"
+													rel="noopener noreferrer"
 												>
-													{getMonogram(specialist.name)}
-												</span>
-												<span
-													className={styles.maskNote}
-													aria-hidden="true"
-												>
-													Reforma
-												</span>
-											</div>
-										</div>
-									)}
-
-									<div className={styles.body}>
-										<header className={styles.identity}>
-											<p className={styles.role}>{specialist.role}</p>
-											<h3 className={styles.name}>{specialist.name}</h3>
-										</header>
-
-										<p className={styles.bio}>{specialist.bio}</p>
-
-										<p
-											className={styles.specialties}
-											aria-label={t('specialtiesLabel')}
-										>
-											{specialist.specialties.join(' · ')}
-										</p>
-
-										<div className={styles.footer}>
-											<div className={styles.rating}>
-												<Stars rating={specialist.rating} />
-												{specialist.reviewsCount > 0 ? (
-													<>
-														<span className="visually-hidden">
-															{t('rating')}:{' '}
-														</span>
-														<span className={styles.ratingValue}>
-															{ratingFormat.format(specialist.rating)}
-														</span>
-														<span className={styles.ratingCount}>
-															{t('reviewsCount', {
-																count: specialist.reviewsCount,
-															})}
-														</span>
-													</>
-												) : (
-													<span className={styles.noReviews}>
-														{t('noReviews')}
+													<span>{t('bookLabel')}</span>
+													<ArrowUpRight
+														width={14}
+														height={14}
+														aria-hidden="true"
+													/>
+													<span className="visually-hidden">
+														{' '}
+														— {specialist.name}. {tA11y('external')}
 													</span>
-												)}
+												</a>
 											</div>
-
-											<a
-												className={`link-underline ${styles.bookLink}`}
-												href={getAbsoluteMasterUrl(
-													locale,
-													specialist.bookingPath,
-												)}
-												target="_blank"
-												rel="noopener noreferrer"
-											>
-												<span>{t('bookLabel')}</span>
-												<ArrowUpRight
-													width={14}
-													height={14}
-													aria-hidden="true"
-												/>
-												<span className="visually-hidden">
-													{' '}
-													— {specialist.name}. {tA11y('external')}
-												</span>
-											</a>
 										</div>
-									</div>
-								</article>
-							</Reveal>
-						</li>
-					))}
+									</article>
+								</Reveal>
+							</li>
+						);
+					})}
 				</ul>
 
 				<Reveal delay={200}>

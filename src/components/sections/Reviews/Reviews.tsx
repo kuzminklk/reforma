@@ -11,9 +11,9 @@ import {Stars} from '@/components/ui/Stars';
 import styles from './Reviews.module.css';
 
 /**
- * Reviews: unboxed score lockup, one featured guest story in serene serif
- * italics, and an open 3-column typographic grid for the rest, closing with a
- * quiet DIKIDI link bar.
+ * Reviews — Silke-inspired warm champagne testimonials band: soft mist
+ * watermark, centered heading & rating lockup, featured serif story, and
+ * hairline-bordered transparent cards.
  */
 export default async function Reviews() {
 	const locale = (await getLocale()) as LocaleCode;
@@ -26,7 +26,6 @@ export default async function Reviews() {
 		google: t('sourceGoogle'),
 	};
 
-	// The longest published story is promoted to the editorial feature.
 	const featured = reviews.reduce((longest, review) =>
 		review.text.length > longest.text.length ? review : longest,
 	);
@@ -35,11 +34,14 @@ export default async function Reviews() {
 	return (
 		<section
 			id={sectionIds.reviews}
-			className={`section section--alt ${styles.section}`}
+			className={`section section--champagne ${styles.section}`}
 			aria-labelledby="reviews-title"
 		>
 			<div className="container">
 				<div className={styles.head}>
+					<span className={`mist-word ${styles.mist}`} aria-hidden="true">
+						testimonials
+					</span>
 					<Reveal className={styles.headMain}>
 						<SectionHeading
 							id="reviews-title"
@@ -47,21 +49,17 @@ export default async function Reviews() {
 							label={t('label')}
 							title={t('title')}
 							lead={t('lead')}
+							align="center"
 						/>
 					</Reveal>
 
-					<Reveal delay={90} className={styles.scoreWrap}>
+					<Reveal delay={90}>
 						<aside className={styles.scoreLockup} aria-label={t('label')}>
-							<div className={styles.scoreHead}>
-								<p className={styles.score}>{t('rating')}</p>
-								<div className={styles.scoreMeta}>
-									<Stars
-										rating={salon.stats.rating}
-										className={styles.scoreStars}
-									/>
-									<p className={styles.scoreNote}>{t('basedOn')}</p>
-								</div>
-							</div>
+							<p className={styles.score}>{t('rating')}</p>
+							<Stars rating={salon.stats.rating} className={styles.scoreStars} />
+							<span className={styles.scoreDot} aria-hidden="true" />
+							<p className={styles.scoreNote}>{t('basedOn')}</p>
+							<span className={styles.scoreDot} aria-hidden="true" />
 							<a
 								className={`link-underline ${styles.scoreLink}`}
 								href={bookingUrl}
@@ -106,6 +104,9 @@ export default async function Reviews() {
 							<Reveal delay={40 + (index % 3) * 45} className={styles.fill}>
 								<figure className={styles.item}>
 									<div className={styles.itemTop}>
+										<span className={styles.quoteMark} aria-hidden="true">
+											“
+										</span>
 										<Stars rating={review.rating} />
 										<span className={styles.source}>
 											{sourceLabels[review.source]}
@@ -135,21 +136,6 @@ export default async function Reviews() {
 						</li>
 					))}
 				</ul>
-
-				<Reveal delay={80}>
-					<div className={styles.foot}>
-						<a
-							className="link-underline"
-							href={bookingUrl}
-							target="_blank"
-							rel="noopener noreferrer"
-						>
-							{t('more')}
-							<ArrowUpRight width={15} height={15} aria-hidden="true" />
-							<span className="visually-hidden"> — {tA11y('external')}</span>
-						</a>
-					</div>
-				</Reveal>
 			</div>
 		</section>
 	);

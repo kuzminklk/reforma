@@ -4,6 +4,7 @@
 	position: relative;
 	overflow: clip;
 	padding-block: var(--section-y);
+	background: var(--champagne-50);
 }
 
 /* Header ------------------------------------------------------------------- */
@@ -102,12 +103,12 @@
 
 .railReveal::before {
 	left: 0;
-	background: linear-gradient(90deg, var(--bg) 15%, transparent);
+	background: linear-gradient(90deg, var(--champagne-50) 15%, transparent);
 }
 
 .railReveal::after {
 	right: 0;
-	background: linear-gradient(270deg, var(--bg) 15%, transparent);
+	background: linear-gradient(270deg, var(--champagne-50) 15%, transparent);
 }
 
 .railViewport {

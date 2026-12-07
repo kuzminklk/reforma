@@ -34,7 +34,7 @@
 	overflow: hidden;
 	border: 1px solid var(--border);
 	border-radius: var(--radius-lg);
-	background: var(--surface);
+	background: var(--white);
 	box-shadow: var(--shadow-card);
 }
 
@@ -73,6 +73,10 @@
 
 .titleRule {
 	margin-block: 0.15rem 0.25rem;
+}
+
+.card[data-tone='rose'] .titleRule {
+	background: var(--rose-300);
 }
 
 .title {

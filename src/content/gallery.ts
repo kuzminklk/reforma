@@ -126,7 +126,7 @@ export const gallery = [
 		id: 'hair-wash',
 		src: '/images/v2/gallery/hair-wash.jpg',
 		width: 720,
-		height: 1024,
+		height: 880,
 		category: 'hair',
 		alt: 'Уход и мытьё головы в салоне',
 		caption: 'Уход и мытьё головы',

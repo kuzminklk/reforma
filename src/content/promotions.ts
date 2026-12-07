@@ -13,9 +13,9 @@ export interface PromotionSeed {
 export const transferPromotion: PromotionSeed = {
 	id: 'transfer',
 	image: {
-		src: '/images/v2/instagram/transfer.jpg',
-		width: 900,
-		height: 1200,
+		src: '/images/v2/studio/promo-transfer.jpg',
+		width: 1200,
+		height: 900,
 	},
 	title: 'Трансфер в подарок',
 	body: 'При записи на комплекс услуг от 200 BYN мы оплачиваем такси до салона: покажите стоимость поездки в приложении, и мы вычтем её из чека.',
@@ -25,9 +25,9 @@ export const transferPromotion: PromotionSeed = {
 export const certificatePromotion: PromotionSeed = {
 	id: 'certificate',
 	image: {
-		src: '/images/v2/promo/certificate.jpg',
-		width: 675,
-		height: 1200,
+		src: '/images/v2/studio/promo-certificate.jpg',
+		width: 1200,
+		height: 900,
 	},
 	title: 'Подарочный сертификат',
 	body: 'Подарите заботу: сертификат Reforma на любую сумму — для мамы, подруги или себя. Оформляем в салоне и онлайн.',

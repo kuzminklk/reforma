@@ -1,4 +1,4 @@
-/* Reviews — unboxed score lockup, featured serif story, open 3-column grid. */
+/* Reviews — Silke-inspired champagne band with mist wordmark & hairline cards. */
 
 .section {
 	position: relative;
@@ -6,73 +6,63 @@
 }
 
 .head {
-	display: grid;
-	gap: clamp(1.75rem, 4vw, 3rem);
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	gap: clamp(1.35rem, 2.8vw, 2rem);
+}
+
+.mist {
+	top: -0.2em;
+	left: 50%;
+	transform: translateX(-50%);
+	font-size: clamp(4.2rem, 11vw, 9.5rem);
 }
 
 .headMain {
+	position: relative;
+	z-index: 1;
 	min-width: 0;
 }
 
-@media (min-width: 960px) {
-	.head {
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: end;
-	}
-}
-
-/* Score lockup ------------------------------------------------------------- */
-
-.scoreWrap {
-	min-width: 0;
-}
+/* Inline rating lockup ----------------------------------------------------- */
 
 .scoreLockup {
-	display: grid;
-	justify-items: start;
-	gap: 0.9rem;
-	padding-top: 1rem;
-	border-top: 1px solid var(--border);
-}
-
-@media (min-width: 960px) {
-	.scoreLockup {
-		justify-items: end;
-		padding-top: 0;
-		border-top: 0;
-	}
-}
-
-.scoreHead {
+	position: relative;
+	z-index: 1;
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
-	gap: 1.1rem;
+	justify-content: center;
+	gap: 0.65rem 0.9rem;
 }
 
 .score {
 	font-family: var(--font-serif);
 	font-style: italic;
-	font-size: clamp(3.2rem, 5.2vw, 4.4rem);
+	font-size: clamp(1.9rem, 3vw, 2.4rem);
 	font-weight: 400;
-	line-height: 0.8;
-	letter-spacing: -0.03em;
+	line-height: 0.9;
 	color: var(--accent);
 	font-variant-numeric: tabular-nums;
 }
 
-.scoreMeta {
-	display: grid;
-	gap: 0.35rem;
+.scoreStars svg {
+	width: 0.85rem;
+	height: 0.85rem;
 }
 
-.scoreStars svg {
-	width: 0.9rem;
-	height: 0.9rem;
+.scoreDot {
+	width: 3px;
+	height: 3px;
+	border-radius: 50%;
+	background: var(--border-strong);
 }
 
 .scoreNote {
 	font-size: var(--fs-small);
-	line-height: 1.45;
 	color: var(--text-muted);
 }
 
@@ -83,44 +73,46 @@
 /* Featured story ----------------------------------------------------------- */
 
 .featuredWrap {
-	margin-top: clamp(2.75rem, 5vw, 4.25rem);
+	margin-top: clamp(2.5rem, 5vw, 3.75rem);
 }
 
 .featured {
 	display: grid;
-	gap: clamp(1.25rem, 2.5vw, 1.85rem);
+	gap: clamp(1.1rem, 2.2vw, 1.65rem);
 	margin: 0;
-	padding-block: clamp(2rem, 4vw, 3rem);
-	border-top: 1px solid var(--border);
-	border-bottom: 1px solid var(--border);
+	padding: clamp(1.75rem, 3.5vw, 2.75rem);
+	border: 1px solid rgb(22 17 16 / 11%);
+	border-radius: var(--radius-card);
+	background: rgb(255 255 255 / 45%);
 }
 
 .featuredTop {
 	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	gap: 1rem;
 }
 
 .featuredQuote {
 	margin: 0;
-	max-width: 48rem;
+	max-width: 54rem;
 	font-family: var(--font-serif);
 	font-style: italic;
 	font-weight: 400;
-	font-size: clamp(1.5rem, 2.5vw, 2.15rem);
-	line-height: 1.35;
+	font-size: clamp(1.4rem, 2.3vw, 1.95rem);
+	line-height: 1.38;
 	letter-spacing: -0.012em;
 	color: var(--text);
 	text-wrap: pretty;
 }
 
-/* Remaining reviews grid --------------------------------------------------- */
+/* Hairline cards grid ------------------------------------------------------ */
 
 .grid {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: clamp(2rem, 3.8vw, 3.25rem) clamp(1.75rem, 3.5vw, 3rem);
-	margin: clamp(2.25rem, 4vw, 3.25rem) 0 0;
+	gap: clamp(1rem, 2vw, 1.5rem);
+	margin: clamp(1.25rem, 2.5vw, 1.75rem) 0 0;
 	padding: 0;
 	list-style: none;
 }
@@ -148,20 +140,37 @@
 	display: flex;
 	flex: 1;
 	flex-direction: column;
-	gap: 0.95rem;
+	gap: 0.9rem;
 	margin: 0;
-	padding-top: 1.35rem;
-	border-top: 1px solid var(--border);
+	padding: clamp(1.35rem, 2.4vw, 1.85rem);
+	border: 1px solid rgb(22 17 16 / 11%);
+	border-radius: var(--radius-card);
+	background: rgb(255 255 255 / 38%);
+	transition:
+		background-color var(--dur-fast) var(--ease-out),
+		border-color var(--dur-fast) var(--ease-out);
+}
+
+.item:hover {
+	background: rgb(255 255 255 / 66%);
+	border-color: rgb(22 17 16 / 20%);
 }
 
 .itemTop {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
+	gap: 0.65rem;
+}
+
+.quoteMark {
+	font-family: var(--font-serif);
+	font-size: 1.7rem;
+	line-height: 0.6;
+	color: var(--accent);
 }
 
 .source {
+	margin-left: auto;
 	font-size: var(--fs-label);
 	font-weight: 600;
 	line-height: 1;
@@ -172,7 +181,7 @@
 
 .quote {
 	margin: 0;
-	font-size: var(--fs-body);
+	font-size: var(--fs-small);
 	line-height: 1.65;
 	color: var(--text);
 	text-wrap: pretty;
@@ -182,10 +191,11 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: baseline;
-	gap: 0.35rem 0.5rem;
+	gap: 0.35rem 0.45rem;
 	margin-top: auto;
-	padding-top: 0.35rem;
-	font-size: var(--fs-small);
+	padding-top: 0.75rem;
+	border-top: 1px solid var(--border);
+	font-size: var(--fs-label);
 	line-height: 1.45;
 	color: var(--text-muted);
 }
@@ -193,14 +203,4 @@
 .authorName {
 	font-weight: 600;
 	color: var(--text);
-}
-
-/* Footer bar --------------------------------------------------------------- */
-
-.foot {
-	display: flex;
-	justify-content: flex-start;
-	margin-top: clamp(2.5rem, 4.5vw, 3.75rem);
-	padding-top: clamp(1.5rem, 3vw, 2.25rem);
-	border-top: 1px solid var(--border);
 }

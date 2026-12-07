@@ -41,7 +41,7 @@ export default async function Gallery() {
 	return (
 		<section
 			id={sectionIds.works}
-			className={`section section--cream ${styles.section}`}
+			className={`section section--white ${styles.section}`}
 			aria-labelledby="works-title"
 		>
 			<div className="container">

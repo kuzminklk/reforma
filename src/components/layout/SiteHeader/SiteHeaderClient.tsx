@@ -53,10 +53,14 @@ export function SiteHeaderClient({
 	const triggerRef = useRef<HTMLButtonElement>(null);
 
 	useEffect(() => {
-		const update = () => setScrolled(window.scrollY > 14);
+		const update = () => setScrolled(window.scrollY > 4);
 		update();
 		window.addEventListener('scroll', update, {passive: true});
-		return () => window.removeEventListener('scroll', update);
+		window.addEventListener('hashchange', update, {passive: true});
+		return () => {
+			window.removeEventListener('scroll', update);
+			window.removeEventListener('hashchange', update);
+		};
 	}, []);
 
 	const closeMenu = useCallback((restoreFocus = true) => {
@@ -84,7 +88,13 @@ export function SiteHeaderClient({
 						<div className={styles.actions}>
 							<LocaleSwitcher className={styles.locale} />
 							<div className={styles.ctaSlot}>
-								<Button href={bookingHref} external arrow size="sm">
+								<Button
+									href={bookingHref}
+									external
+									variant="outline"
+									arrow
+									size="sm"
+								>
 									{bookLabel}
 								</Button>
 							</div>

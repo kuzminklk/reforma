@@ -72,10 +72,18 @@
 		transform var(--dur-fast) var(--ease-out);
 }
 
-.close:hover {
+@media (hover: hover) {
+	.close:hover {
+		border-color: var(--ink-950);
+		background: var(--ink-950);
+		color: var(--cream);
+	}
+}
+
+.close:focus-visible {
 	border-color: var(--ink-950);
-	background: var(--ink-950);
-	color: var(--cream);
+	outline: 2px solid var(--rose-600);
+	outline-offset: 2px;
 }
 
 /* Navigation -------------------------------------------------------------- */

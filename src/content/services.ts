@@ -617,17 +617,17 @@ export const additionalServices = [
 		id: 'brows',
 		title: 'Брови и ресницы',
 		lead: 'Коррекция и окрашивание бровей, ламинирование, наращивание ресниц — образ, который держится.',
-		image: '/images/v2/services/brows.jpg',
-		width: 789,
-		height: 1400,
+		image: '/images/v2/studio/service-brows.jpg',
+		width: 1200,
+		height: 900,
 	},
 	{
 		id: 'cosmetology',
 		title: 'Косметология',
 		lead: 'Уход за лицом и чистки у косметолога: кожа, которой не нужен фильтр.',
-		image: '/images/v2/services/cosmetology.jpg',
-		width: 640,
-		height: 1136,
+		image: '/images/v2/studio/service-cosmetology.jpg',
+		width: 1200,
+		height: 900,
 	},
 ] as const satisfies readonly AdditionalServiceSeed[];
 

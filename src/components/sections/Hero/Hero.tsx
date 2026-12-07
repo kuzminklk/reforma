@@ -1,7 +1,6 @@
 import {getLocale, getTranslations} from 'next-intl/server';
-import {Button} from '@/components/ui/Button';
 import {ArrowDown} from '@/components/ui/Icons';
-import {MaskReveal, Reveal} from '@/components/ui/Reveal';
+import {Reveal} from '@/components/ui/Reveal';
 import {Marquee} from '@/components/ui/Marquee';
 import {ParallaxMedia} from '@/components/ui/ParallaxMedia';
 import {Stars} from '@/components/ui/Stars';
@@ -12,9 +11,9 @@ import {sectionIds} from '@/lib/site';
 import styles from './Hero.module.css';
 
 /**
- * Opening composition: airy editorial typography paired with one clean arch
- * salon portrait, a subtle handwritten accent, and a whisper-light service
- * ribbon along the foot.
+ * Opening composition: Silke-inspired champagne stage with airy light-weight
+ * display typography, a delicate hairline circular booking CTA, a seamless
+ * studio beauty portrait with a soft mist wordmark, and a whisper-light ribbon.
  */
 export default async function Hero() {
 	const locale = (await getLocale()) as LocaleCode;
@@ -54,9 +53,14 @@ export default async function Hero() {
 
 					<Reveal delay={220}>
 						<div className={styles.actions}>
-							<Button href={bookingHref} external size="lg" arrow>
-								{t('cta')}
-							</Button>
+							<a
+								className="ring-cta"
+								href={bookingHref}
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								<span>{t('cta')}</span>
+							</a>
 							<a className="link-underline" href={`#${sectionIds.services}`}>
 								{t('secondary')}
 								<ArrowDown width={15} height={15} />
@@ -77,7 +81,7 @@ export default async function Hero() {
 				</div>
 
 				<div className={styles.media}>
-					<MaskReveal delay={120} className={styles.archWrap}>
+					<div className={styles.archWrap}>
 						<ParallaxMedia
 							src={heroImages.waves.src}
 							alt={t('imageAlt')}
@@ -85,11 +89,19 @@ export default async function Hero() {
 							height={heroImages.waves.height}
 							sizes="(max-width: 47.99rem) 92vw, (max-width: 63.99rem) 34rem, 42vw"
 							priority
-							strength={28}
+							strength={22}
 							className={styles.arch}
 							imageClassName={styles.archImage}
 						/>
-					</MaskReveal>
+					</div>
+
+					<span className={styles.mistVeil} aria-hidden="true" />
+					<span
+						className={`mist-word mist-word--light ${styles.mist}`}
+						aria-hidden="true"
+					>
+						reforma
+					</span>
 
 					<Reveal delay={240} className={styles.scriptWrap}>
 						<span className={`script ${styles.script}`} aria-hidden="true">

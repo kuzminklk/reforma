@@ -1,8 +1,9 @@
 /**
- * Editorial imagery references (v2 art direction).
+ * Editorial imagery references (v2/v3 art direction).
  *
- * Only images that the page actually renders are exported here so the asset
- * library stays honest: full credits for every file live in
+ * Combines real Reforma salon photography (team, portfolio works, Instagram
+ * feed, stylist works) with curated studio and stock editorial photography
+ * stored locally under `public/images/v2/studio/`. Full credits live in
  * `docs/content/image-credits.md`.
  */
 
@@ -12,14 +13,86 @@ export interface ImageRef {
 	height: number;
 }
 
-/** Salon photography from @reforma_salon. */
-export const heroWaves: ImageRef = {
-	src: '/images/v2/hero/hero-waves.jpg',
-	width: 1351,
-	height: 1800,
+/* Studio & curated stock editorial photography --------------------------- */
+
+export const studioHeroPortrait: ImageRef = {
+	src: '/images/v2/studio/hero-portrait.jpg',
+	width: 960,
+	height: 1280,
 };
 
-/** Licensed Unsplash atmosphere portrait, used as a small editorial detail. */
+export const studioSalonInterior: ImageRef = {
+	src: '/images/v2/studio/salon-interior.jpg',
+	width: 960,
+	height: 1200,
+};
+
+export const studioServiceHair: ImageRef = {
+	src: '/images/v2/studio/service-hair.jpg',
+	width: 1200,
+	height: 900,
+};
+
+export const studioServiceColoring: ImageRef = {
+	src: '/images/v2/studio/service-coloring.jpg',
+	width: 1200,
+	height: 900,
+};
+
+export const studioServiceNails: ImageRef = {
+	src: '/images/v2/studio/service-nails.jpg',
+	width: 1200,
+	height: 900,
+};
+
+export const studioServiceMassage: ImageRef = {
+	src: '/images/v2/studio/service-massage.jpg',
+	width: 1200,
+	height: 900,
+};
+
+export const studioServiceCosmetology: ImageRef = {
+	src: '/images/v2/studio/service-cosmetology.jpg',
+	width: 1200,
+	height: 900,
+};
+
+export const studioServiceBrows: ImageRef = {
+	src: '/images/v2/studio/service-brows.jpg',
+	width: 1200,
+	height: 900,
+};
+
+export const studioSpecialistEndospheres: ImageRef = {
+	src: '/images/v2/studio/specialist-endospheres.jpg',
+	width: 900,
+	height: 1200,
+};
+
+export const studioSpecialistMassage: ImageRef = {
+	src: '/images/v2/studio/specialist-massage.jpg',
+	width: 900,
+	height: 1200,
+};
+
+export const studioPromoTransfer: ImageRef = {
+	src: '/images/v2/studio/promo-transfer.jpg',
+	width: 1200,
+	height: 900,
+};
+
+export const studioPromoCertificate: ImageRef = {
+	src: '/images/v2/studio/promo-certificate.jpg',
+	width: 1200,
+	height: 900,
+};
+
+/* Real salon & existing editorial photography ---------------------------- */
+
+/** Salon photography from @reforma_salon. */
+export const heroWaves: ImageRef = studioHeroPortrait;
+
+/** Licensed Unsplash atmosphere portrait, kept as a catalogued reference. */
 export const heroMood: ImageRef = {
 	src: '/images/v2/hero/hero-mood.jpg',
 	width: 1067,
@@ -33,53 +106,12 @@ export const aboutTeam: ImageRef = {
 	height: 1800,
 };
 
-export const aboutInterior: ImageRef = {
-	src: '/images/v2/about/interior.jpg',
-	width: 900,
-	height: 1600,
-};
+export const aboutInterior: ImageRef = studioSalonInterior;
 
 export const aboutProcess: ImageRef = {
 	src: '/images/v2/about/process.jpg',
 	width: 720,
 	height: 972,
-};
-
-export const serviceHair: ImageRef = {
-	src: '/images/v2/services/hair.jpg',
-	width: 1050,
-	height: 1400,
-};
-
-export const serviceColoring: ImageRef = {
-	src: '/images/v2/services/coloring.jpg',
-	width: 1051,
-	height: 1400,
-};
-
-export const serviceNails: ImageRef = {
-	src: '/images/v2/services/nails.jpg',
-	width: 1050,
-	height: 1400,
-};
-
-/** Licensed Unsplash atmosphere photo for the massage category card. */
-export const serviceMassage: ImageRef = {
-	src: '/images/v2/services/massage.jpg',
-	width: 1400,
-	height: 933,
-};
-
-export const serviceCosmetology: ImageRef = {
-	src: '/images/v2/services/cosmetology.jpg',
-	width: 640,
-	height: 1136,
-};
-
-export const serviceBrows: ImageRef = {
-	src: '/images/v2/services/brows.jpg',
-	width: 789,
-	height: 1400,
 };
 
 /** Licensed Unsplash atmosphere photo used by the editorial interlude. */
@@ -96,20 +128,20 @@ export const brandLogo: ImageRef = {
 	height: 800,
 };
 
-export const contactMirror: ImageRef = {
-	src: '/images/v2/contact/mirror.jpg',
-	width: 900,
-	height: 1600,
-};
+export const contactMirror: ImageRef = studioSalonInterior;
 
 export const heroImages = {waves: heroWaves, mood: heroMood};
 export const aboutImages = {team: aboutTeam, interior: aboutInterior, process: aboutProcess};
 export const serviceImages = {
-	hair: serviceHair,
-	coloring: serviceColoring,
-	nails: serviceNails,
-	massage: serviceMassage,
-	cosmetology: serviceCosmetology,
-	brows: serviceBrows,
+	hair: studioServiceHair,
+	coloring: studioServiceColoring,
+	nails: studioServiceNails,
+	massage: studioServiceMassage,
+	cosmetology: studioServiceCosmetology,
+	brows: studioServiceBrows,
+};
+export const specialistAtmosphere = {
+	endospheres: studioSpecialistEndospheres,
+	massage: studioSpecialistMassage,
 };
 export const editorialImages = {hairBw: editorialHairBw};

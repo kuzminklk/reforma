@@ -16,7 +16,7 @@ import {ServiceTabs} from './ServiceTabs';
 import type {ServiceTabCategory, ServiceTabsCopy} from './ServiceTabs';
 import styles from './Services.module.css';
 
-/** Category id → v2 photography. ENDOSPHERES shares the cosmetology frame. */
+/** Category id → studio / curated editorial photography. */
 const categoryImages: Record<ServiceCategoryId, ImageRef> = {
 	hair: serviceImages.hair,
 	coloring: serviceImages.coloring,
@@ -37,8 +37,10 @@ function accentLastWord(title: string): ReactNode {
 }
 
 /**
- * Services: five clean photography category tabs over the complete 61-item
- * DIKIDI spa menu, then the two unpriced directions and the booking CTA.
+ * Services — Silke-inspired 3-band showcase:
+ * 1) Pure-white header + 3 horizontal pillar cards (Hair, Coloring, Nails)
+ * 2) Warm champagne "We Offer" hairline category rows + open white spa menu (61 items)
+ * 3) Dual 50/50 editorial split banners for Brows & Cosmetology
  */
 export default async function Services() {
 	const locale = (await getLocale()) as LocaleCode;
@@ -84,108 +86,103 @@ export default async function Services() {
 		freeLabel: tCommon('free'),
 		currencyLabel: tCommon('currency'),
 		externalLabel: tA11y('external'),
+		mistTitle: 'services',
+		scriptAccent: t('script'),
+		menuLead: t('lead'),
 	};
 
 	return (
-		<section id={sectionIds.services} className="section" aria-labelledby="services-title">
-			<div className="container">
-				<div className={styles.head}>
-					<Reveal delay={40}>
+		<section
+			id={sectionIds.services}
+			className={styles.section}
+			aria-labelledby="services-title"
+		>
+			<div className={styles.pillarsBand}>
+				<div className="container">
+					<Reveal delay={40} className={styles.headWrap}>
 						<SectionHeading
 							id="services-title"
 							index="02"
 							label={t('label')}
 							title={accentLastWord(t('title'))}
-							lead={t('lead')}
-							aside={tCommon('servicesCount')}
+							align="center"
 						/>
 					</Reveal>
 				</div>
+			</div>
 
-				<Reveal delay={120}>
-					<ServiceTabs categories={tabCategories} copy={copy} bookingUrl={bookingUrl} />
-				</Reveal>
+			<ServiceTabs categories={tabCategories} copy={copy} bookingUrl={bookingUrl} />
 
-				<div className={styles.extra}>
-					<Reveal delay={40}>
-						<div className={styles.extraHead}>
-							<h3 className={`serif-italic ${styles.extraTitle}`}>
-								{t('extraTitle')}
-							</h3>
-							<p className={styles.extraLead}>{t('extraLead')}</p>
-						</div>
-					</Reveal>
+			<div className={styles.splitBand}>
+				<div className={styles.splitGrid}>
+					{additionalServices.map((extra, index) => (
+						<a
+							key={extra.id}
+							className={`${styles.splitCard} image-zoom`}
+							href={salon.instagram}
+							target="_blank"
+							rel="noopener noreferrer"
+						>
+							<Image
+								src={extra.image}
+								alt={extra.title}
+								width={extra.width}
+								height={extra.height}
+								sizes="(max-width: 767px) 100vw, 50vw"
+								className={styles.splitImage}
+							/>
+							<span className={styles.splitVeil} aria-hidden="true" />
+							<span className={styles.splitContent}>
+								<span className={`script ${styles.splitIndex}`} aria-hidden="true">
+									{String(index + 1).padStart(2, '0')}
+								</span>
+								<span className={styles.splitTitle}>{extra.title}</span>
+								<span className={styles.splitBottom}>
+									<span className={styles.splitLead}>{extra.lead}</span>
+									<span className={styles.splitCta}>
+										{t('extraCta')}
+										<ArrowUpRight width={14} height={14} aria-hidden="true" />
+									</span>
+								</span>
+							</span>
+							<span className="visually-hidden"> {tA11y('external')}</span>
+						</a>
+					))}
+				</div>
+			</div>
 
-					<div className={styles.extraGrid}>
-						{additionalServices.map((extra, index) => (
-							<Reveal
-								key={extra.id}
-								delay={80 + index * 70}
-								className={styles.extraCell}
-							>
+			<div className={styles.footBand}>
+				<div className="container">
+					<Reveal delay={60}>
+						<div className={styles.footer}>
+							<div className={styles.notes}>
+								<p className={styles.note}>{t('note')}</p>
+								<p className={styles.priceNote}>{t('priceNote')}</p>
+							</div>
+							<div className={styles.actions}>
 								<a
-									className={styles.extraCard}
-									href={salon.instagram}
+									className={`link-underline ${styles.allLink}`}
+									href={bookingUrl}
 									target="_blank"
 									rel="noopener noreferrer"
 								>
-									<span className={styles.extraMedia}>
-										<Image
-											src={extra.image}
-											alt={extra.title}
-											width={extra.width}
-											height={extra.height}
-											sizes="(max-width: 639px) 100vw, 45vw"
-										/>
-									</span>
-									<span className={styles.extraBody}>
-										<span className={styles.extraCardTitle}>{extra.title}</span>
-										<span className={styles.extraCardLead}>{extra.lead}</span>
-										<span className={styles.extraCta}>
-											{t('extraCta')}
-											<ArrowUpRight
-												width={14}
-												height={14}
-												aria-hidden="true"
-											/>
-										</span>
-									</span>
+									{t('allServices')}
+									<ArrowUpRight width={15} height={15} aria-hidden="true" />
 									<span className="visually-hidden"> {tA11y('external')}</span>
 								</a>
-							</Reveal>
-						))}
-					</div>
+								<Button
+									className={styles.bookButton}
+									variant="primary"
+									href={bookingUrl}
+									external
+									arrow
+								>
+									{t('bookLabel')}
+								</Button>
+							</div>
+						</div>
+					</Reveal>
 				</div>
-
-				<Reveal delay={80}>
-					<div className={styles.footer}>
-						<div className={styles.notes}>
-							<p className={styles.note}>{t('note')}</p>
-							<p className={styles.priceNote}>{t('priceNote')}</p>
-						</div>
-						<div className={styles.actions}>
-							<a
-								className={`link-underline ${styles.allLink}`}
-								href={bookingUrl}
-								target="_blank"
-								rel="noopener noreferrer"
-							>
-								{t('allServices')}
-								<ArrowUpRight width={15} height={15} aria-hidden="true" />
-								<span className="visually-hidden"> {tA11y('external')}</span>
-							</a>
-							<Button
-								className={styles.bookButton}
-								variant="primary"
-								href={bookingUrl}
-								external
-								arrow
-							>
-								{t('bookLabel')}
-							</Button>
-						</div>
-					</div>
-				</Reveal>
 			</div>
 		</section>
 	);

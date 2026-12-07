@@ -76,7 +76,7 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
-	color: var(--text-faint);
+	color: var(--text-muted);
 	font-size: var(--fs-label);
 	letter-spacing: 0.08em;
 	text-transform: uppercase;

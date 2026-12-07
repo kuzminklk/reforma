@@ -18,7 +18,7 @@ export default async function About() {
 	return (
 		<section
 			id={sectionIds.about}
-			className={`section ${styles.about}`}
+			className={`section section--white ${styles.about}`}
 			aria-labelledby="about-title"
 		>
 			<div className={`container ${styles.inner}`}>

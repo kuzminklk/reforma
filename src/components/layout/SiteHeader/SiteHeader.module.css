@@ -15,8 +15,8 @@
 }
 
 .header[data-scrolled='true'] {
-	background: var(--sand-50);
-	background: color-mix(in srgb, var(--sand-50) 90%, transparent);
+	background: var(--white);
+	background: color-mix(in srgb, var(--white) 92%, transparent);
 	-webkit-backdrop-filter: blur(18px);
 	backdrop-filter: blur(18px);
 	border-bottom-color: var(--border);

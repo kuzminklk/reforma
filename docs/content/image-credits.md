@@ -70,6 +70,28 @@ These three files are used only as atmosphere (a hero detail card, the
 massage category card and the editorial interlude) and are not associated
 with a named master or a specific client.
 
+## Temporary studio & curated stock editorial photography (`public/images/v2/studio/`)
+
+Temporary editorial placeholders used until the on-location camera shoot of the
+salon is completed. Generated assets carry no third-party brands; Unsplash
+stock assets are free for commercial use under the Unsplash License and are
+stored locally under `public/images/v2/studio/`.
+
+| Site asset                          | Source / credit                                                                      | Role                                                       |
+| ----------------------------------- | ------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| `studio/hero-portrait.jpg`          | Studio beauty portrait (generated editorial asset)                                   | Hero editorial portrait                                    |
+| `studio/service-hair.jpg`           | Studio hair profile (generated editorial asset)                                      | Haircuts & styling service tab / card                      |
+| `studio/service-brows.jpg`          | Studio brow macro (generated editorial asset)                                        | Brows & lashes editorial banner                            |
+| `studio/service-nails.jpg`          | Studio manicure on travertine (generated editorial asset)                            | Nails service tab / card                                   |
+| `studio/service-massage.jpg`        | Studio wellness massage (generated editorial asset)                                  | Massage service tab                                        |
+| `studio/service-coloring.jpg`       | Unsplash (`photo-1522337360788-8b13dee7a37e`, warm waves from behind)                | Coloring service tab / card                                |
+| `studio/service-cosmetology.jpg`    | Unsplash (`photo-1779405762767-c8ce3efdd03e`, warm beauty portrait)                  | Cosmetology / ENDOSPHERES tab & banner                     |
+| `studio/salon-interior.jpg`         | Unsplash (`photo-1560066984-138dadb4c035`, hair salon interior with mirrors)         | About interior diptych & Contact arch atmosphere           |
+| `studio/specialist-massage.jpg`     | Unsplash (`photo-1608571423902-eed4a5ad8108`, amber botanical oil on pedestal)       | Massage specialist atmosphere frame (no client/work claim) |
+| `studio/specialist-endospheres.jpg` | Unsplash (`photo-1620916566398-39f1143ab7be`, body emulsion on organic linen)        | ENDOSPHERES specialist atmosphere frame (no work claim)    |
+| `studio/promo-transfer.jpg`         | Unsplash (`photo-1610099610040-ab19f3a5ec35`, Martin Katler — black luxury sedan)    | Complimentary transfer promotion card                      |
+| `studio/promo-certificate.jpg`      | Unsplash (`photo-1620843437920-ead942b3abd3`, cream ribbon envelope with pale roses) | Gift certificate promotion card                            |
+
 ## Fonts
 
 Manrope, Caveat and Cormorant Garamond are served through `next/font`

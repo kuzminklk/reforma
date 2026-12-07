@@ -82,7 +82,7 @@ export default async function Contact() {
 										alt={t('photoAlt')}
 										fill
 										sizes="(min-width: 960px) 36vw, (min-width: 640px) 72vw, 90vw"
-										style={{objectPosition: '50% 42%'}}
+										style={{objectPosition: '60% 50%'}}
 									/>
 									<span className="image-tint" aria-hidden="true" />
 								</div>

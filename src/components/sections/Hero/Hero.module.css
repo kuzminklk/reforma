@@ -1,4 +1,4 @@
-/* Hero — serene, uncluttered editorial stage on warm alabaster sand. */
+/* Hero — Silke-inspired champagne editorial stage with seamless studio portrait. */
 
 .hero {
 	position: relative;
@@ -8,13 +8,7 @@
 	min-height: 100svh;
 	padding-top: clamp(6.5rem, 11vh, 9rem);
 	overflow: clip;
-	background:
-		radial-gradient(
-			58rem 42rem at 85% 14%,
-			color-mix(in srgb, var(--rose-100) 42%, transparent),
-			transparent 68%
-		),
-		var(--sand-50);
+	background: var(--champagne-grad);
 }
 
 .inner {
@@ -22,7 +16,7 @@
 	z-index: 2;
 	display: grid;
 	flex: 1;
-	grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+	grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
 	column-gap: clamp(2.5rem, 6vw, 6rem);
 	row-gap: clamp(2rem, 4vh, 3rem);
 	align-items: center;
@@ -34,7 +28,7 @@
 .copy {
 	display: flex;
 	flex-direction: column;
-	gap: clamp(1.15rem, 2.4vh, 1.7rem);
+	gap: clamp(1.15rem, 2.3vh, 1.7rem);
 	max-width: 44rem;
 }
 
@@ -88,8 +82,8 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: clamp(1.1rem, 2.2vw, 2rem);
-	margin-top: clamp(0.25rem, 1vh, 0.85rem);
+	gap: clamp(1.35rem, 2.8vw, 2.4rem);
+	margin-top: clamp(0.4rem, 1.4vh, 1rem);
 }
 
 .proof {
@@ -97,7 +91,7 @@
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.65rem;
-	margin-top: clamp(0.6rem, 2vh, 1.5rem);
+	margin-top: clamp(0.5rem, 1.8vh, 1.25rem);
 	font-size: var(--fs-small);
 	color: var(--text-muted);
 }
@@ -121,7 +115,7 @@
 	position: relative;
 	align-self: center;
 	justify-self: end;
-	width: min(100%, 31rem);
+	width: min(100%, 31.5rem);
 }
 
 .archWrap {
@@ -129,21 +123,40 @@
 }
 
 .archImage {
-	object-position: 54% 26%;
+	object-position: 50% 16%;
 }
 
 .arch {
 	width: 100%;
-	aspect-ratio: 4 / 5;
-	border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 36% 36% var(--radius-lg)
+	aspect-ratio: 3 / 4;
+	border-radius: 50% 50% var(--radius-lg) var(--radius-lg) / 34% 34% var(--radius-lg)
 		var(--radius-lg);
-	box-shadow: var(--shadow-photo);
-	background: var(--sand-200);
+	background: var(--champagne-100);
+	box-shadow: 0 32px 72px -48px rgb(22 17 16 / 20%);
+}
+
+/* Gentle bottom mist blend so the portrait melts softly into the champagne stage. */
+.mistVeil {
+	position: absolute;
+	inset: auto 0 0;
+	height: 28%;
+	z-index: 2;
+	border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+	background: linear-gradient(180deg, transparent 0%, rgb(237 227 215 / 72%) 100%);
+	pointer-events: none;
+}
+
+.mist {
+	bottom: 0.6rem;
+	left: 50%;
+	z-index: 3;
+	transform: translateX(-50%);
+	font-size: clamp(4.2rem, 8.5vw, 7.2rem);
 }
 
 .scriptWrap {
 	position: absolute;
-	top: clamp(-2rem, -1.6vw, -0.75rem);
+	top: clamp(-2rem, -1.5vw, -0.75rem);
 	left: clamp(-2rem, -2.2vw, -0.4rem);
 	z-index: 4;
 	pointer-events: none;
@@ -153,7 +166,7 @@
 	display: inline-block;
 	font-size: clamp(2.3rem, 3.8vw, 3.5rem);
 	color: var(--rose-600);
-	opacity: 0.88;
+	opacity: 0.9;
 	transform: rotate(-6deg);
 }
 
@@ -165,7 +178,7 @@
 	padding-block: 1.05rem;
 	border-top: 1px solid var(--border);
 	border-bottom: 1px solid var(--border);
-	background: color-mix(in srgb, var(--cream) 72%, transparent);
+	background: color-mix(in srgb, var(--white) 86%, transparent);
 	color: var(--text-muted);
 }
 

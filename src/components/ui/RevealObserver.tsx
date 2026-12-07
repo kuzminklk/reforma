@@ -20,6 +20,24 @@ export function RevealObserver() {
 		};
 
 		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const pending = new Set<HTMLElement>();
+		let observer: IntersectionObserver | null = null;
+
+		const markRevealed = (node: HTMLElement) => {
+			reveal(node);
+			pending.delete(node);
+			observer?.unobserve(node);
+		};
+
+		const revealVisible = () => {
+			if (pending.size === 0) return;
+			const threshold = window.innerHeight * 1.15;
+			for (const node of Array.from(pending)) {
+				if (node.getBoundingClientRect().top < threshold) {
+					markRevealed(node);
+				}
+			}
+		};
 
 		if (reduced) {
 			nodes.forEach(reveal);
@@ -27,53 +45,83 @@ export function RevealObserver() {
 			// Reveal everything already in or above the viewport before observing the
 			// rest, so jumping down the page never leaves blank sections behind.
 			const viewportHeight = window.innerHeight;
-			const pending: HTMLElement[] = [];
 			for (const node of nodes) {
 				const rect = node.getBoundingClientRect();
-				if (rect.top < viewportHeight * 1.08) reveal(node);
-				else pending.push(node);
+				if (rect.top < viewportHeight * 1.1) reveal(node);
+				else pending.add(node);
 			}
 
-			if (pending.length > 0) {
-				const observer = new IntersectionObserver(
+			if (pending.size > 0) {
+				observer = new IntersectionObserver(
 					(entries) => {
 						for (const entry of entries) {
 							if (
 								!entry.isIntersecting &&
-								entry.boundingClientRect.top > window.innerHeight
+								entry.boundingClientRect.top > window.innerHeight * 1.1
 							) {
 								continue;
 							}
-							const node = entry.target as HTMLElement;
-							reveal(node);
-							observer.unobserve(node);
+							markRevealed(entry.target as HTMLElement);
 						}
 					},
-					{rootMargin: '0px 0px 100px 0px', threshold: 0.01},
+					{rootMargin: '0px 0px 120px 0px', threshold: 0.01},
 				);
-				pending.forEach((node) => observer.observe(node));
+				pending.forEach((node) => observer?.observe(node));
 			}
 		}
 
-		// Scroll progress rail (rAF throttled).
+		// Scroll progress rail and fast-jump reveal fallback (rAF throttled).
 		let frame = 0;
 		const updateProgress = () => {
 			frame = 0;
 			const max = document.documentElement.scrollHeight - window.innerHeight;
 			const value = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
 			root.style.setProperty('--scroll-progress', value.toFixed(4));
+			revealVisible();
 		};
 		const onScroll = () => {
 			if (frame) return;
 			frame = window.requestAnimationFrame(updateProgress);
 		};
+		const onHashChange = () => {
+			revealVisible();
+			window.requestAnimationFrame(updateProgress);
+		};
+		const onDocumentClick = (event: MouseEvent) => {
+			const target = event.target as HTMLElement | null;
+			const anchor = target?.closest<HTMLAnchorElement>('a[href*="#"]');
+			if (!anchor || pending.size === 0) return;
+			const hashIndex = anchor.href.indexOf('#');
+			if (hashIndex === -1) return;
+			const id = anchor.href.slice(hashIndex + 1);
+			const destination = id ? document.getElementById(id) : null;
+			if (!destination) return;
+			const destBottom = destination.getBoundingClientRect().bottom;
+			for (const node of Array.from(pending)) {
+				if (node.getBoundingClientRect().top <= destBottom + 200) {
+					markRevealed(node);
+				}
+			}
+		};
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === 'End' && pending.size > 0) {
+				Array.from(pending).forEach(markRevealed);
+			}
+		};
 		updateProgress();
 		window.addEventListener('scroll', onScroll, {passive: true});
 		window.addEventListener('resize', onScroll);
+		window.addEventListener('hashchange', onHashChange);
+		document.addEventListener('click', onDocumentClick);
+		window.addEventListener('keydown', onKeyDown);
 
 		return () => {
+			observer?.disconnect();
 			window.removeEventListener('scroll', onScroll);
 			window.removeEventListener('resize', onScroll);
+			window.removeEventListener('hashchange', onHashChange);
+			document.removeEventListener('click', onDocumentClick);
+			window.removeEventListener('keydown', onKeyDown);
 			if (frame) window.cancelAnimationFrame(frame);
 		};
 	}, []);

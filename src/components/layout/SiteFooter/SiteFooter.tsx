@@ -33,11 +33,9 @@ export default async function SiteFooter() {
 			<span className={styles.roseLine} aria-hidden="true" />
 			<div className="container">
 				<div className={styles.masthead}>
-					<div className={styles.wordmarkRow}>
-						<p className={styles.wordmark}>{salon.name}</p>
-					</div>
+					<p className={styles.wordmark}>{salon.name}</p>
 
-					<div className={styles.mastheadFoot}>
+					<div className={styles.mastheadRight}>
 						<p className={`serif ${styles.tagline}`}>{t('tagline')}</p>
 						<a className={styles.toTop} href={homeHref}>
 							<span>{t('toTop')}</span>

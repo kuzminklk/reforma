@@ -3,7 +3,7 @@
 .about {
 	position: relative;
 	overflow: clip;
-	background: var(--sand-50);
+	background: var(--white);
 }
 
 .inner {
@@ -119,7 +119,7 @@
 }
 
 .interiorFrame {
-	aspect-ratio: 3 / 4;
+	aspect-ratio: 4 / 5;
 }
 
 .teamImage,

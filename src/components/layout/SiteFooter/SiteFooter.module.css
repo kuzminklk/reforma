@@ -1,10 +1,10 @@
-/* SiteFooter — the dark continuation of the contact block. Oversized wordmark,
-   hairlines, navigation columns and a quiet bottom bar. */
+/* SiteFooter — Silke-inspired matte obsidian footer with balanced masthead,
+   airy navigation columns, and a quiet credit bar. */
 
 .footer {
 	position: relative;
 	overflow: clip;
-	padding-block: clamp(3.5rem, 7vw, 6rem) clamp(1.75rem, 3vw, 2.5rem);
+	padding-block: clamp(3.5rem, 6.5vw, 5.5rem) clamp(1.75rem, 3vw, 2.5rem);
 	background: var(--bg);
 	color: var(--text);
 }
@@ -18,8 +18,8 @@
 	background: linear-gradient(
 		90deg,
 		transparent 0%,
-		color-mix(in srgb, var(--accent) 48%, transparent) 18%,
-		color-mix(in srgb, var(--accent) 20%, transparent) 62%,
+		color-mix(in srgb, var(--accent) 44%, transparent) 18%,
+		color-mix(in srgb, var(--accent) 18%, transparent) 62%,
 		transparent 100%
 	);
 	pointer-events: none;
@@ -28,34 +28,30 @@
 /* Masthead ----------------------------------------------------------------- */
 
 .masthead {
-	position: relative;
-}
-
-.wordmarkRow {
-	position: relative;
-	padding-block-start: clamp(1.5rem, 3.5vw, 2.75rem);
-}
-
-.wordmark {
-	margin-inline-start: -0.05em;
-	color: var(--sand-50);
-	font-family: var(--font-display);
-	font-size: clamp(3.4rem, 24.5vw, 22rem);
-	font-weight: 400;
-	letter-spacing: -0.055em;
-	line-height: 0.74;
-	white-space: nowrap;
-}
-
-.mastheadFoot {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
-	gap: 1.1rem 2.5rem;
-	margin-block-start: clamp(1.5rem, 3vw, 2.5rem);
+	gap: 1.5rem 2.5rem;
 	padding-block-end: clamp(2.25rem, 4vw, 3.25rem);
 	border-block-end: 1px solid var(--border);
+}
+
+.wordmark {
+	color: var(--white);
+	font-family: var(--font-display);
+	font-size: clamp(2.4rem, 4.5vw, 3.8rem);
+	font-weight: 400;
+	letter-spacing: -0.04em;
+	line-height: 0.95;
+	white-space: nowrap;
+}
+
+.mastheadRight {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 1.25rem 2.5rem;
 }
 
 .tagline {
@@ -69,7 +65,7 @@
 .toTop {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.8rem;
+	gap: 0.75rem;
 	color: var(--text-muted);
 	font-size: var(--fs-label);
 	font-weight: 600;
@@ -86,11 +82,12 @@
 .toTopIcon {
 	display: grid;
 	place-items: center;
-	width: 3rem;
-	height: 3rem;
+	width: 2.75rem;
+	height: 2.75rem;
 	border: 1px solid var(--border-strong);
 	border-radius: 50%;
-	color: var(--text);
+	background: var(--white);
+	color: var(--ink-950);
 	transition:
 		background-color var(--dur) var(--ease-out),
 		border-color var(--dur) var(--ease-out),
@@ -112,7 +109,7 @@
 .columns {
 	display: grid;
 	gap: clamp(2rem, 3.5vw, 3rem);
-	padding-block: clamp(2.25rem, 4.5vw, 3.5rem);
+	padding-block: clamp(2.5rem, 4.5vw, 3.75rem);
 }
 
 @media (min-width: 640px) {
@@ -150,8 +147,8 @@
 	display: inline-flex;
 	align-items: center;
 	gap: 0.55rem;
-	min-height: 2.75rem;
-	padding: 0.55rem 0.95rem;
+	min-height: 2.65rem;
+	padding: 0.5rem 0.95rem;
 	border: 1px solid var(--border);
 	border-radius: var(--radius-pill);
 	color: var(--text-muted);
@@ -171,7 +168,7 @@
 
 .socialLink:hover {
 	border-color: var(--border-strong);
-	background: color-mix(in srgb, var(--sand-50) 6%, transparent);
+	background: color-mix(in srgb, var(--white) 6%, transparent);
 	color: var(--text);
 }
 
@@ -299,7 +296,7 @@
 .creditLink {
 	color: var(--text);
 	text-decoration: underline;
-	text-decoration-color: color-mix(in srgb, var(--cream) 28%, transparent);
+	text-decoration-color: color-mix(in srgb, var(--white) 28%, transparent);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.22em;
 	transition:
@@ -314,7 +311,7 @@
 }
 
 .creditSep {
-	color: color-mix(in srgb, var(--cream) 34%, transparent);
+	color: color-mix(in srgb, var(--white) 34%, transparent);
 	user-select: none;
 }
 

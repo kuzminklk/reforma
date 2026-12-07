@@ -1,17 +1,22 @@
-/* Design tokens v2 — warm sand editorial with the salon's rosewood signature. */
+/* Design tokens — Silke-inspired crisp white & warm champagne with rosewood accent. */
 
 :root {
 	/* Surface */
-	--sand-50: #fbf9f5;
-	--sand-100: #f4efe8;
-	--sand-200: #ebe3d8;
+	--white: #ffffff;
+	--champagne-50: #f9f6f1;
+	--champagne-100: #f4eee6;
+	--champagne-200: #ebe1d5;
+	--champagne-grad: linear-gradient(180deg, #f8f4ee 0%, #ede3d7 100%);
+	--sand-50: #ffffff;
+	--sand-100: #f5efe7;
+	--sand-200: #ebe1d5;
 	--sand-300: #dfd3c4;
 	--sand-400: #cbbba6;
-	--cream: #fffdf9;
-	--cream-warm: #faf6f0;
+	--cream: #ffffff;
+	--cream-warm: #faf7f2;
 
 	/* Ink */
-	--ink-950: #161110;
+	--ink-950: #141211;
 	--ink-900: #221b18;
 	--ink-800: #2f2622;
 	--ink-700: #3d322c;

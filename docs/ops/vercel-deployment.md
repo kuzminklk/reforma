@@ -26,7 +26,7 @@ Production is deployed and verified (2026-11-28, v2 redesign).
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Project         | `reforma-salon` — `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team `kuzminklk-projects`                                                                                                            |
 | Deployment      | `dpl_FxNrL5cofQvprUctTnjcdSEZdQiQ` — **READY**, target `production`, source `git` (push to `main`)                                                                                         |
-| Deployed commit | `ad7127c` — "feat(footer): credit Digital Belarus, the author and the source code"                                                                                                         |
+| Deployed commit | `4631cbd` — "feat(footer): credit Digital Belarus, the author and the source code"                                                                                                         |
 | Earlier builds  | v1 launch `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V`; v2 launch `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr`; v2 QA `dpl_9rgDX6KVc2S3VrWacBarE1jjdvoK`; rewritten history `dpl_H4QGCJLkZCyzo3aDsebb6D8x4jxo` |
 | Canonical URL   | **<https://reforma-salon.vercel.app>**                                                                                                                                                     |
 | Aliases         | `reforma-dun.vercel.app` (original generated domain), `reforma-6cckv7rt9-kuzminklk-projects.vercel.app`                                                                                    |
@@ -48,12 +48,21 @@ Verified after `READY`:
 
 ## Commit attribution
 
-Every commit in this repository carries the attribution trailers:
+Every AI-authored commit in this repository ends with `Agent` and `Model`
+attribution trailers after a blank line reflecting the harness and model that
+produced it:
 
 ```text
-Agent: DeepSeek Harness
-Model: DeepSeek V4.1 Flash Max
+Agent: Antigravity
+Model: Gemini 4 Neon (High)
 ```
+
+Historical commits carry the trailers for the harness/model used at the time:
+
+- `Agent: Antigravity` / `Model: Gemini 4 Neon (High, Orchestrator)` — aerial
+  editorial refinement and Silke-inspired redesign commits
+- `Agent: DeepSeek Harness` / `Model: DeepSeek V4.1 Flash (Max)` — initial v1
+  and v2 launch commits
 
 The production deployment recorded above is the last manually verified build;
 later documentation-only commits rebuild byte-identical site content and are

@@ -115,11 +115,11 @@ the QA report rather than silently ignored.
 - [x] Every image has appropriate localized alt text (49/49, 0 broken).
 - [x] No contrast failure in token-coloured text on flat surfaces (rose and ink
       pairs pass AA; the v1 About-stats defect was fixed with `--text-muted`).
-- [x] Text over photography meets AA after the `53eb82a` fix: gallery caption
+- [x] Text over photography meets AA after the `1ca1630` fix: gallery caption
       scrim reaches 88% at the caption line, Instagram veil 82%, cream text with
       soft shadows (worst case ≈17:1 over a white photo).
 - [x] The hero `h1` accessible name includes correct word spacing (fixed in
-      commit `3477208` and re-verified).
+      commit `537f11a` and re-verified).
 - [x] The faint token is not used for body copy.
 - [x] Reduced-motion emulation shows a static, complete page (reveals/mask
       reveals visible, marquee off, parallax untransformed, count-ups skipped,
@@ -145,21 +145,21 @@ disabling parallax, count-ups, marquees and reveals.
 Known issues (file references in the
 [v2 QA report](../qa/2026-11-28-v2-redesign.md)):
 
-- **D6 (fixed in `53eb82a`)** — gallery caption/category text and the Instagram
+- **D6 (fixed in `1ca1630`)** — gallery caption/category text and the Instagram
   date badge now use stronger scrims (88% / 82%), cream text and text shadows;
   re-verified by computed styles and refreshed screenshots.
-- **D9 (fixed in `12cebf7`)** — the sticky booking pill no longer treats itself
+- **D9 (fixed in `268e4a1`)** — the sticky booking pill no longer treats itself
   as a covering CTA; it is visible and focusable past the hero and leaves the
   tab order while hidden.
-- **D8 (fixed in `12cebf7`)** — the count-up renders the server-formatted string
+- **D8 (fixed in `268e4a1`)** — the count-up renders the server-formatted string
   first and finishes on it, so `/be` no longer logs React #418 and always ends
   on the correct BE value.
 - **D2** — the hero `h1` accessible name lost the space after the accent `<em>`;
-  fixed in commit `3477208` with an explicit `aria-label`, re-verified in the
+  fixed in commit `537f11a` with an explicit `aria-label`, re-verified in the
   Chrome accessibility tree (`Стиль, в котором вы узнаёте себя`,
   `Style that feels like you`, `Стыль, у якім вы пазнаеце сябе`).
 - **D1** — the count-up `StatCounter` used a fixed `ru-RU` formatter; fixed in
-  `3477208` by passing the active locale (EN `1,918`/`5.0`).
+  `537f11a` by passing the active locale (EN `1,918`/`5.0`).
 
 ## Out of scope
 

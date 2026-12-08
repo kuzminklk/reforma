@@ -29,7 +29,7 @@ stock portrait claimed to be the master.
 
 ### Technologies
 
-Development: Visual Studio Code, DeepSeek Harness and an Agent Team  
+Development: Visual Studio Code, Antigravity and DeepSeek Harness (Agent Team)  
 Framework: Next.js 16 (App Router), React 19, TypeScript (strict)  
 Internationalisation: next-intl 4 — Russian (`ru`), Belarusian (`be`), English (`en`)  
 Styling: hand-written CSS Modules, CSS custom properties and design tokens  
@@ -89,9 +89,9 @@ Belarusian and English translators, documents and QA).
 7. Translated the v2 additions and re-verified the build, three locales,
    responsive layout, interactions, accessibility and live deployment — see
    [docs/qa/2026-11-28-v2-redesign.md](docs/qa/2026-11-28-v2-redesign.md)
-8. Published v2 to Vercel: project `reforma-salon`, commit `f19d358`
+8. Published v2 to Vercel: project `reforma-salon`, commit `7563847`
    (deployment `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr`) and the QA-fix commit
-   `3477208` (accessible hero `h1` name + locale-aware stat formatting), live at
+   `537f11a` (accessible hero `h1` name + locale-aware stat formatting), live at
    <https://reforma-salon.vercel.app>
 
 ### Pages
@@ -121,8 +121,8 @@ no secondary route structure — this is intentionally a single-page site
   from 200 BYN) with the salon; the values are a November 2026 snapshot
 - Obtain written confirmation for publishing the 16 portfolio photos, the 10
   Instagram posts and the eight guest reviews
-- All v2 QA findings (D1–D9) were fixed in commits `3477208`, `53eb82a` and
-  `12cebf7` and re-verified; the open items are the client confirmations,
+- All v2 QA findings (D1–D9) were fixed in commits `537f11a`, `1ca1630` and
+  `268e4a1` and re-verified; the open items are the client confirmations,
   Lighthouse/axe-core and CI visual-regression checks listed below. See
   [docs/qa/2026-11-28-v2-redesign.md](docs/qa/2026-11-28-v2-redesign.md)
 - Replace the remaining stock atmosphere photographs with salon photography
@@ -267,11 +267,11 @@ The site is live on Vercel at **<https://reforma-salon.vercel.app>**: project
 `reforma-salon` (id `prj_t715xLpDXBN85zgz6pEkCq8bU7UP`, team
 `kuzminklk-projects`), git-connected to `kuzminklk/reforma` with production
 branch `main`. Production history: v1 deployment `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V`
-(commit `afd43f6`), QA-fix rebuilds `47d3fe4`/`7db2d25`, the v2 redesign deployment
-`dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` from commit `f19d358`, the v2 QA-fix build
-from `3477208`, and the final photography/contrast fix build
-`dpl_3nenbFh1BFrZm5BPDSFeRFrwL13b` from commit `53eb82a`, plus the D8/D9 fix
-build from commit `12cebf7` (READY; deployment id in the ops runbook). Each
+(commit `1c00c35`), QA-fix rebuilds `a6ba7ed`/`28aa261`, the v2 redesign deployment
+`dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` from commit `7563847`, the v2 QA-fix build
+from `537f11a`, and the final photography/contrast fix build
+`dpl_3nenbFh1BFrZm5BPDSFeRFrwL13b` from commit `1ca1630`, plus the D8/D9 fix
+build from commit `268e4a1` (READY; deployment id in the ops runbook). Each
 locale is statically prerendered (`generateStaticParams` over `ru`, `be`, `en`);
 there is no server function, no database and no required environment variable.
 Settings use the Next.js defaults detected by Vercel: build command `pnpm build`,
@@ -298,8 +298,8 @@ salon's own Instagram and DIKIDI material (captured 2026-11-28 from
 attribution in [docs/content/image-credits.md](docs/content/image-credits.md).
 Typefaces: Manrope, Caveat and Cormorant Garamond (SIL Open Font License), served
 through `next/font`. Maps links point to Google Maps; reviews and booking data
-come from DIKIDI and public review aggregators. Built with DeepSeek Harness and
-an Agent Team.
+come from DIKIDI and public review aggregators. Originally built with DeepSeek
+Harness and an Agent Team, and later refined with Antigravity.
 
 The footer closes with a small credit line: the site is part of the
 **Digital Belarus** project — «Цифровая Беларусь» in Russian, «Цыфровая

@@ -150,7 +150,7 @@ keyboard-operable menu, tabs, filters and lightbox (Escape, arrow keys, focus
 return), `alt` text for every meaningful image, `aria-hidden` on decorative
 SVG, and `prefers-reduced-motion` support. Target WCAG 2.2 AA. Do not remove the
 skip link; the hero `h1` builds its accessible name from `titleLine1`,
-`titleAccent` and `titleLine2` (fix `3477208` — keep it in sync when the title
+`titleAccent` and `titleLine2` (fix `537f11a` — keep it in sync when the title
 copy changes).
 
 **Performance.** No new runtime libraries without asking the Lead. Prefer CSS
@@ -187,7 +187,23 @@ the next-intl middleware in `src/proxy.ts`.
 **Licence.** Code is MIT (`LICENSE`); site copy and photography belong to the
 salon and may not be reused. Keep the MIT copyright line when copying code.
 
-**Git.** Small, descriptive English commits. Do not commit `.next*`,
+**Git.** Small, descriptive English commits, one change per commit, ending with
+attribution trailers after a blank line:
+
+```text
+Agent: Antigravity
+Model: Gemini 4 Neon (High)
+```
+
+Use the actual harness and model that produced the commit — noting the role such
+as `Orchestrator` only when running in plan/execute orchestration mode (earlier
+Antigravity orchestrator commits carry
+`Model: Gemini 4 Neon (High, Orchestrator)`; historical v1/v2 commits carry
+`Agent: DeepSeek Harness` / `Model: DeepSeek V4.1 Flash (Max)`). Add trailers
+with `git commit --trailer`, keep them as the final block with no duplicate
+entries when amending, and never put agent or model names into website copy,
+message catalogues or application code. Rewriting published history is allowed
+only when explicitly requested by the repository owner. Do not commit `.next*`,
 `node_modules`, `.pnpm-store`, `.env*`, local screenshots or generated test
 output. The repository is a submodule of `kuzminklk/artificial-intelligence` at
 `web/reforma`.
@@ -199,7 +215,9 @@ output. The repository is a submodule of `kuzminklk/artificial-intelligence` at
   responsive layout.
 - `docs/decisions` — architecture decision records (context, decision,
   consequences, alternatives); 0008 documents the v2 photography-led redesign
-  and supersedes the v1 design-language ADRs 0004/0005.
+  (superseding 0004/0005), 0009 records the aerial editorial refinement, and
+  0010 documents the Silke-inspired visual system and curated studio
+  photography.
 - `docs/design` — v2 redesign brief (Lead-owned), visual language, typography and
   the Silke reference screenshots.
 - `docs/content` — content provenance, image credits (Lead-owned) and open

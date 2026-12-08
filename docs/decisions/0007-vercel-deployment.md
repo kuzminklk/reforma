@@ -49,10 +49,10 @@ Deploy on Vercel as a Next.js project built from the repository:
 - Preview deployments make design review easy and keep production stable.
 - The canonical host is pinned deliberately (not environment-dependent).
   Production history: initial deployment `dpl_9hj69arhTrXBAcSiGwLu1FiM2j2V`
-  (commit `afd43f6`), canonical-pin rebuild `47d3fe4`, the v1 QA-fix build
-  `7db2d25`, and the v2 redesign deployment
-  `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` from commit `f19d358`, plus the v2 QA-fix
-  build from commit `3477208` (locale-aware stat formatting and an accessible
+  (commit `1c00c35`), canonical-pin rebuild `a6ba7ed`, the v1 QA-fix build
+  `28aa261`, and the v2 redesign deployment
+  `dpl_HxuhzjWqQ6uZ4ubrB1ntYSgwHxsr` from commit `7563847`, plus the v2 QA-fix
+  build from commit `537f11a` (locale-aware stat formatting and an accessible
   hero `h1` name) — all READY at <https://reforma-salon.vercel.app>. Adding a
   custom domain later means updating `NEXT_PUBLIC_SITE_URL` and deploying
   again.

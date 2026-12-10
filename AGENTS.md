@@ -195,11 +195,12 @@ Agent: Antigravity
 Model: Gemini 4 Neon (High)
 ```
 
-Use the actual harness and model that produced the commit — noting the role such
-as `Orchestrator` only when running in plan/execute orchestration mode (earlier
-Antigravity orchestrator commits carry
+Use the actual harness and model that produced the commit, with effort/tier
+qualifiers in parentheses. `Orchestrator` is reserved for Antigravity
+plan/execute runs (earlier Antigravity orchestrator commits carry
 `Model: Gemini 4 Neon (High, Orchestrator)`; historical v1/v2 commits carry
-`Agent: DeepSeek Harness` / `Model: DeepSeek V4.1 Flash (Max)`). Add trailers
+`Agent: DeepSeek Harness` / `Model: DeepSeek V4.1 Flash (Max)`) and is never
+added to a DeepSeek Harness trailer. Add trailers
 with `git commit --trailer`, keep them as the final block with no duplicate
 entries when amending, and never put agent or model names into website copy,
 message catalogues or application code. Rewriting published history is allowed

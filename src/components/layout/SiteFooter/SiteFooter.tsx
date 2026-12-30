@@ -25,8 +25,8 @@ export default async function SiteFooter() {
 	const homeHref = `#${sectionIds.hero}`;
 	const studioHref =
 		locale === 'en'
-			? 'https://digital-belarus.vercel.app/en'
-			: 'https://digital-belarus.vercel.app/';
+			? 'https://digital-belarus.by/en'
+			: 'https://digital-belarus.by/';
 
 	return (
 		<footer className={styles.footer} data-theme="dark">
